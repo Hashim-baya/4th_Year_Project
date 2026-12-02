@@ -74,6 +74,8 @@ flowchart LR
     BE --> FS[(File storage<br/>volume / S3-compatible)]
 ```
 
+*Figure 1. Deployment view (target).*
+
 For the defence, a **Docker Compose** local deployment (front end, back end, PostgreSQL) is the fallback when free-tier hosting is unreliable.
 
 Diagrams: [ARCHITECTURE_DIAGRAMS.md](ARCHITECTURE_DIAGRAMS.md), [DATA_FLOW_DIAGRAMS.md](DATA_FLOW_DIAGRAMS.md), [UML_DIAGRAMS.md](UML_DIAGRAMS.md).

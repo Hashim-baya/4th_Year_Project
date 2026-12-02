@@ -24,6 +24,8 @@ flowchart LR
     T -.->|leakage/collinearity warning| F
 ```
 
+*Figure 1. End-to-end workflow.*
+
 ## 2. Stage descriptions
 
 | # | Stage | Input | Output (persisted) | Gate to continue |
@@ -78,3 +80,5 @@ sequenceDiagram
     UI->>API: GET (read-only)
     API->>St: read artefacts
 ```
+
+*Figure 2. Swimlane view (who does what).*

@@ -225,6 +225,8 @@ erDiagram
     }
 ```
 
+*Figure 1. ER diagram.*
+
 `text_array` in the diagram denotes PostgreSQL `text[]`; `char64` denotes `char(64)`.
 
 ## 3. Key constraints

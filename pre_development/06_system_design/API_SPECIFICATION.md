@@ -78,6 +78,8 @@ Operation types: `drop_duplicates`, `resolve_key_conflicts`, `impute`, `drop_row
 | Disparity | GET | `/versions/{vid}/eda/disparity` | P90/P10, CV, gaps | `metric`, `group_by?` | metrics | Metric numeric, positive for ratios | 422 | A, V |
 | Trends | GET | `/versions/{vid}/eda/trends` | Year trends | `metric`, `group_by?` | series | — | 422 | A, V |
 
+**Chart export (FR-EDA-10, FR-RP-07) has no dedicated endpoint, by design.** PNG/SVG export happens in the browser, using the charting library's image export (Plotly). To add a chart to a report, the client passes the chart's *specification* (endpoint, parameters and dataset version) in `sources.charts` of `POST /reports`. The server then re-renders the chart from the stored data. Rendering from data rather than from an uploaded image keeps every report figure reproducible and tied to a dataset version. The endpoint count (70) is unchanged.
+
 ## 6. Feature engineering
 
 | Name | Method | Route | Purpose | Input | Output | Validation | Errors | Roles |

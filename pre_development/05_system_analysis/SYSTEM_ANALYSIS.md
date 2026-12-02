@@ -15,6 +15,8 @@ flowchart LR
     B -.->|versions overwritten| B
 ```
 
+*Figure 1. Existing problem analysis.*
+
 | Problem | Effect | Addressed by |
 |---|---|---|
 | Manual consolidation and cleaning | Slow; errors undetected; not reproducible | Validation engine, logged cleaning, versioning |
@@ -51,6 +53,8 @@ flowchart TB
     S --> AD[Administration]
     AD --> UA[Users, roles, audit]
 ```
+
+*Figure 2. Functional decomposition.*
 
 ### 2.3 Intended users
 Analysts (primary), Viewers (consumers) and Administrators. See §3.

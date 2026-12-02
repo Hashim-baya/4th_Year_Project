@@ -19,6 +19,8 @@ flowchart LR
     SYS -- "user lists, audit log,<br/>system status" --> AD
 ```
 
+*Figure 1. Context-level DFD (Level 0).*
+
 ## 2. Level 1 DFD
 
 ```mermaid
@@ -97,6 +99,8 @@ flowchart TB
     P1 & P3 & P6 & P7 & P9 -- audit events --> D9
     D9 -- audit log --> AD
 ```
+
+*Figure 2. Level 1 DFD.*
 
 ## 3. Data dictionary for flows (selected)
 

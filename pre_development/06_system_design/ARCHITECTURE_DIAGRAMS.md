@@ -54,6 +54,8 @@ flowchart TB
     Repo --> FS
 ```
 
+*Figure 1. System architecture.*
+
 ## 2. Back-end module dependency rules
 
 ```mermaid
@@ -66,6 +68,8 @@ flowchart LR
     core -. "must not import" .-x infra
     core -. "must not import" .-x api
 ```
+
+*Figure 2. Back-end module dependency rules.*
 
 The analytics core must not import from `api` or `infrastructure` (dotted lines ending in a cross). Enforce this with an import-linter rule in CI.
 

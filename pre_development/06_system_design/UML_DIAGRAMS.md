@@ -58,6 +58,8 @@ UC1 ..> AUTH : <<include>>
 @enduml
 ```
 
+*Figure 1. Use case diagram (PlantUML).*
+
 Mermaid approximation:
 
 ```mermaid
@@ -67,6 +69,8 @@ flowchart LR
     Vw([Viewer]) --- U3 & U5 & U9 & U12 & U13
     Ad([Administrator]) --- UA[Manage users & roles] & UB[View audit log]
 ```
+
+*Figure 2. Use case diagram (Mermaid approximation).*
 
 ## 2. Activity diagram — complete analytical workflow
 
@@ -97,6 +101,8 @@ flowchart TD
     cmp --> rep[Generate report]
     rep --> e((◉))
 ```
+
+*Figure 3. Activity diagram — complete analytical workflow.*
 
 ## 3. Sequence diagram — dataset upload and validation
 
@@ -145,6 +151,8 @@ sequenceDiagram
     UI-->>A: validation summary & issue list
 ```
 
+*Figure 4. Sequence diagram — dataset upload and validation.*
+
 ## 4. Sequence diagram — model training
 
 ```mermaid
@@ -186,6 +194,8 @@ sequenceDiagram
     UI-->>A: evaluation page
 ```
 
+*Figure 5. Sequence diagram — model training.*
+
 ## 5. Sequence diagram — prediction and classification
 
 ```mermaid
@@ -216,6 +226,8 @@ sequenceDiagram
         UI-->>U: ranked list / predicted vs actual
     end
 ```
+
+*Figure 6. Sequence diagram — prediction and classification.*
 
 ## 6. Component diagram
 
@@ -257,6 +269,8 @@ flowchart LR
     StoreC --> DB
     StoreC --> Files
 ```
+
+*Figure 7. Component diagram.*
 
 ## 7. Class diagram (domain and analytics core)
 
@@ -386,3 +400,5 @@ classDiagram
     User "1" --> "*" Report
     User "1" --> "*" AuditLog
 ```
+
+*Figure 8. Class diagram (domain and analytics core).*

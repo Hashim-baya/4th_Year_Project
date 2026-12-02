@@ -23,6 +23,8 @@ flowchart TD
     commit --> val
 ```
 
+*Figure 1. Activity diagram — data preparation (validation and cleaning loop).*
+
 ## 2. Activity diagram — modelling
 
 ```mermaid
@@ -47,6 +49,8 @@ flowchart TD
     act --> z((End))
 ```
 
+*Figure 2. Activity diagram — modelling.*
+
 ## 3. State diagram — dataset version
 
 ```mermaid
@@ -66,6 +70,8 @@ stateDiagram-v2
     SoftDeleted --> [*] : purge after retention period
 ```
 
+*Figure 3. State diagram — dataset version.*
+
 ## 4. State diagram — training job
 
 ```mermaid
@@ -79,3 +85,5 @@ stateDiagram-v2
     Active --> Archived : another model marked active
     Succeeded --> Archived : archive
 ```
+
+*Figure 4. State diagram — training job.*
