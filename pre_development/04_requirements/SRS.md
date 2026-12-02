@@ -3,6 +3,14 @@
 **System:** School-Level Performance and Resource Allocation Analytics System (SPRAAS)
 **Version:** 1.0 (pre-development baseline) · **Structure:** adapted from ISO/IEC/IEEE 29148:2018 (successor to IEEE 830)
 **Priority scheme:** MoSCoW: **M**ust / **S**hould / **C**ould / **W**on't (this release)
+**Status:** **approved baseline, v1.1.** The project supervisor approved the requirements together with the project scope, objectives, synthetic-dataset approach and underperformance definition. The approval was recorded on 2026-12-03 on the author's instruction.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-03 | Pre-development baseline |
+| 1.1 | 2026-12-03 | Supervisor approval recorded. FR-DC-02 refined: the conflict-resolution rule "keep the record consistent with its component totals" was added, because the dataset verification showed that "keep first" retains the inserted conflicting copy in 102 of 200 cases. References updated to OWASP Top 10:2025. No requirement was added or removed; the counts are unchanged |
+
+Any further change to an approved requirement must be recorded in this table and reflected in the RTM in the same commit.
 
 ---
 
@@ -20,14 +28,14 @@ SPRAAS is a web-based decision-support system for school-level (aggregate) educa
 | School-year record | One row describing one school in one academic year |
 | Dataset version | An immutable snapshot of a dataset (the original upload or the result of committed cleaning operations) |
 | Cleaning operation | A parameterised, logged transformation applied to a dataset version, producing a new version |
-| Underperformance | `mean_exam_score` below the 25th percentile of its academic-year × education-level cohort (configurable definition; see DS methodology) |
+| Underperformance | `mean_exam_score` below the 25th percentile of its academic-year × education-level cohort. **Supervisor-approved definition.** The system keeps it configurable so that an alternative (for example, an absolute threshold) can be analysed, but the approved definition is the default and is the one used for reported results |
 | Group split | A train/test partition where all records of a school fall on the same side |
 | Leakage | Use of information during training that would not be available at prediction time, or that is derived from the target |
 
 See also [PROJECT_GLOSSARY.md](../../docs/PROJECT_GLOSSARY.md).
 
 ### 1.4 References
-Project Initiation Document; Data Science Methodology; Dataset Schema (`dataset/schema/dataset_schema.json`); ISO/IEC/IEEE 29148:2018; WCAG 2.1; OWASP Top 10 (2021).
+Project Initiation Document; Data Science Methodology; Dataset Schema (`dataset/schema/dataset_schema.json`); ISO/IEC/IEEE 29148:2018; WCAG 2.1 (W3C, 2018); OWASP Top 10:2025 (OWASP Foundation, 2025). Full entries: [REFERENCES.md](../../docs/REFERENCES.md).
 
 ## 2. Overall description
 
@@ -94,7 +102,7 @@ Requirement format: **ID · Statement · Priority**. Acceptance criteria are giv
 | ID | Requirement | P |
 |---|---|---|
 | FR-DC-01 | The system shall provide missing-value strategies per column: leave, drop rows, impute (mean, median, mode, constant, group-wise median), and add a missing-indicator column. Rows with a missing **target** shall be excluded from supervised training rather than imputed by default. | M |
-| FR-DC-02 | The system shall remove exact duplicates and resolve key conflicts by rule (keep first, keep last, keep most complete) or by manual choice. | M |
+| FR-DC-02 | The system shall remove exact duplicates and resolve key conflicts by rule (keep the record consistent with its component totals, keep most complete, keep first, keep last) or by manual choice, and shall log the rule and the discarded values. | M |
 | FR-DC-03 | The system shall correct types: strip thousands separators, currency prefixes and % suffixes; convert text tokens (N/A, unknown, -, ?) to null; cast to the schema type. | M |
 | FR-DC-04 | The system shall standardise categorical and binary values (trim, case, synonym mapping table editable by the user, Yes/No normalisation). | M |
 | FR-DC-05 | The system shall normalise identifiers (school ID pattern repair, year extraction from formats such as "2019/2020", "FY2019"). | M |

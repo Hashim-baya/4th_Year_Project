@@ -73,18 +73,22 @@ An estimated **32 weeks** of part-time effort (about 15–20 h per week), includ
 | Potential sources | Ministry of Education statistical publications; KNBS; county education offices; the UNESCO UIS database (national aggregates); open data portals. Each must be checked for licence and granularity. |
 | Completeness, quality and consistency | Administrative data commonly has missing values, inconsistent labels and duplicates. The synthetic raw file reproduces these so that the tooling is ready for them. |
 | Access restrictions and privacy | School-level aggregates are lower risk than learner data, but school identities, and small-group counts such as special-needs numbers, can still be sensitive. Real data requires a data-sharing agreement and ethics approval. |
-| Suitability for regression and classification | Verified on the synthetic data: Linear Regression R² ≈ 0.64 (GroupKFold) and Logistic Regression ROC-AUC ≈ 0.89, both well above baselines, with no feature acting as a target proxy (max \|r\| = 0.66). See [validation_report.md](../../dataset/validation/validation_report.md). |
+| Suitability for regression and classification | Checked on the synthetic data with preliminary verification models: Linear Regression R² ≈ 0.64 (GroupKFold) and Logistic Regression ROC-AUC ≈ 0.89, both well above baselines, with no feature acting as a target proxy (max \|r\| = 0.66). These are preliminary synthetic-data results that confirm the data is learnable; they are not research findings. See [validation_report.md](../../dataset/validation/validation_report.md). |
 | **Challenges of synthetic data** | (1) Relationships are built in by design, so "findings" restate the generator's assumptions and are **not evidence about real schools**. (2) Distributions and effect sizes may not match reality. (3) Real data can have messier, unanticipated issues. (4) Risk of misrepresentation, mitigated by the provenance column, declarations and naming. (5) Examiners may question external validity, so this is stated as a limitation and the pipeline is designed to accept real data unchanged. |
 
 **Conclusion:** feasible for development and demonstration. Empirical claims require real data.
 
 ## 6. Conditions for proceeding
 
-1. Supervisor approval of the scope, the SRS and the use of synthetic data.
-2. Literature references verified ([LITERATURE_SEARCH_STRATEGY.md](../02_research/LITERATURE_SEARCH_STRATEGY.md) §9).
-3. If real data is pursued, an ethics and data-access decision is obtained before Phase C ends.
+| # | Condition | Status (2026-12-03) |
+|---|---|---|
+| 1 | Supervisor approval of the scope, the SRS and the use of synthetic data | **Met.** Approval of the scope, objectives, requirements, synthetic-dataset approach and underperformance definition recorded |
+| 2 | Literature references verified | **Met for bibliographic details and claims (abstract level).** Full-text reading continues in Phase A ([REFERENCES.md](../../docs/REFERENCES.md)) |
+| 3 | If real data is pursued, an ethics and data-access decision is obtained before Phase C ends | Open. Not required while the approved synthetic dataset is used |
 
 ## References
 
-- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.
-- W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*.
+- Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.
+- W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1* (W3C Recommendation, 5 June 2018). https://www.w3.org/TR/WCAG21/
+
+> Verified on 2026-12-03. See [REFERENCES.md](../../docs/REFERENCES.md).

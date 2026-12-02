@@ -50,6 +50,7 @@ Columns: **ID · Name · Objective · Preconditions · Input · Expected result 
 | TC-DM-03 | Inspection accuracy | Verify FR-DM-03 | Dataset uploaded | Open inspection | Null counts per column equal pandas `isna().sum()` on the same file | _ | _ |
 | TC-DM-04 | Metadata completeness | Verify FR-DM-04 | Dataset uploaded | GET dataset | All metadata fields present and non-null | _ | _ |
 | TC-DM-05 | Original immutability | Verify FR-DM-07, NFR-INT-01 | v1 exists | Commit a cleaning operation | v2 created; v1 SHA-256 unchanged; lineage v1 → v2 | _ | _ |
+| TC-DM-06 | Column mapping | Verify FR-DM-09 | Analyst | CSV whose headers differ from the schema (e.g., `County Name`, `Total Enrolment`) | Mapping step suggests the canonical columns; after confirmation the version uses canonical names; unmapped columns are listed | _ | _ |
 
 ### 6.2 Validation
 | ID | Name | Objective | Preconditions | Input | Expected result | Actual | Status |
@@ -70,7 +71,7 @@ Columns: **ID · Name · Objective · Preconditions · Input · Expected result 
 | ID | Name | Objective | Preconditions | Input | Expected result | Actual | Status |
 |---|---|---|---|---|---|---|---|
 | TC-DC-01 | Median imputation scope | FR-DC-01 | v1 | Impute `teacher_experience_average` with the median by level | Only NaNs in that column change; the log records 4,043 rows; target rows untouched | _ | _ |
-| TC-DC-02 | De-duplication | FR-DC-02 | v1 | Remove exact duplicates; resolve key conflicts (keep first) | 0 exact duplicates, 0 duplicate keys; 1,000 rows removed (logged) | _ | _ |
+| TC-DC-02 | De-duplication | FR-DC-02 | v1 (synthetic raw) | Remove exact duplicates; resolve key conflicts with the rule "consistent with component totals" (`total_teachers = trained_teachers + untrained_teachers`), falling back to "keep most complete" | 0 exact duplicates, 0 duplicate keys; 1,000 rows removed and logged; `total_teachers` equals the reference value in ≥ 194 of the 200 conflicting records ("keep first" would give only 98) | _ | _ |
 | TC-DC-03 | Numeric parsing | FR-DC-03 | v1 | Parse `annual_school_budget` | "1,234,500" → 1234500; "KES 1234500" → 1234500; "N/A" → NaN; ≥ 99% of formatted cells equal the reference | _ | _ |
 | TC-DC-04 | Category standardisation | FR-DC-04 | v1 | Apply the county and ownership mappings | 100% of injected variant cells equal the reference values | _ | _ |
 | TC-DC-05 | Identifier normalisation | FR-DC-05 | v1 | Normalise school_id and year | "sch-000074" → "SCH-000074"; "FY2019" → 2019; ≥ 99% match the reference | _ | _ |
@@ -86,6 +87,7 @@ Columns: **ID · Name · Objective · Preconditions · Input · Expected result 
 | TC-EDA-03 | Correlation | FR-EDA-04 | Reference | Pearson for 5 features | Equals `DataFrame.corr()` | _ | _ |
 | TC-EDA-04 | Group comparison | FR-EDA-06 | Reference | Median PTR by ownership | Public 37.1, Private 18.4 | _ | _ |
 | TC-EDA-05 | Disparity metrics | FR-EDA-08 | 5-row fixture | P90/P10, CV | Equal hand-calculated values | _ | _ |
+| TC-EDA-06 | Chart export | FR-EDA-10 | EDA chart displayed | Export as PNG and SVG; add to a report | Both files are valid images of the displayed chart; the report lists the chart with its caption and data version | _ | _ |
 
 ### 6.5 Feature engineering
 | ID | Name | Objective | Preconditions | Input | Expected result | Actual | Status |
@@ -106,8 +108,9 @@ Columns: **ID · Name · Objective · Preconditions · Input · Expected result 
 | TC-MT-04 | Group disjointness | FR-MT-04 | Trained model | Inspect the stored split | Intersection of train and test school IDs = ∅ | _ | _ |
 | TC-MT-05 | Group CV | FR-MT-05 | — | 5 folds | 5 fold results; mean ± SD reported | _ | _ |
 | TC-MT-06 | Metric correctness | FR-MT-07 | Fixture predictions | Compute metrics | Equal sklearn functions | _ | _ |
-| TC-MT-07 | Missing target excluded | FR-DC-01, BR-08 | Dataset with 1,517 missing targets | Train | Training rows exclude them; count reported | _ | _ |
+| TC-MT-07 | Missing target excluded | FR-DC-01, BR-08 | Cleaned version of the synthetic raw file (de-duplicated; 1,500 missing and 100 out-of-range scores, which are set to null by the cleaning rules → 1,600 null targets) | Train | Training and evaluation rows exclude the 1,600 rows; the count is reported | _ | _ |
 | TC-MT-08 | Reproducibility | NFR-REP-01 | Stored config | Retrain on the same version and seed | Metrics identical (≤ 1e-9) | _ | _ |
+| TC-MT-09 | Background training job | FR-MT-12 | Analyst | Start training; poll the job | Status moves queued → running → succeeded (or failed with a message); the UI stays responsive; the result links to the model | _ | _ |
 
 ### 6.7 Prediction, classification, comparison, reports, dashboard
 | ID | Name | Objective | Preconditions | Input | Expected result | Actual | Status |
@@ -116,6 +119,7 @@ Columns: **ID · Name · Objective · Preconditions · Input · Expected result 
 | TC-PR-02 | Predicted vs actual | FR-PR-03 | Run | View | Residual = actual − predicted | _ | _ |
 | TC-PR-03 | Missing features | FR-PR-06 | Version lacking a feature | Predict | 422 listing the missing columns | _ | _ |
 | TC-PR-04 | Extrapolation warning | FR-PR-06 | What-if | PTR = 250 | Warning shown; prediction labelled extrapolated | _ | _ |
+| TC-PR-05 | Single-school what-if | FR-PR-02 | Active LR and LogR models | Enter one school's indicators in the form | Predicted score and risk probability equal the model applied to the same row (tolerance 1e-9); inputs validated against the schema ranges | _ | _ |
 | TC-CL-01 | Probabilities | FR-CL-01 | Active LogR | Classify | All probabilities in [0, 1] | _ | _ |
 | TC-CL-02 | Threshold what-if | FR-CL-02 | Run | Threshold 0.3 → 0.7 | Recall decreases monotonically; confusion matrix sums to n | _ | _ |
 | TC-CL-03 | Evaluation display | FR-CL-03 | Model | Open evaluation | ROC, PR, confusion matrix and metrics present | _ | _ |

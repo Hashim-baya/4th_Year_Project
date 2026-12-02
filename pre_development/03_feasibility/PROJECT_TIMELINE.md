@@ -43,7 +43,7 @@ gantt
 | Milestone | Target week | Depends on |
 |---|---|---|
 | M0 Pre-development package complete | W0 | — |
-| M1 Proposal and SRS approved | W4 | M0 |
+| M1 Proposal and SRS approved (scope and SRS approval obtained; see note) | W4 | M0 |
 | M2 DS research findings (notebooks) | W11 | M1, dataset |
 | M3 Vertical slice (upload → validation, end-to-end) | W14 | M1 |
 | M4 Feature-complete back end | W18 | M3, M2 |
@@ -52,6 +52,8 @@ gantt
 | M7 Deployed demonstration | W25 | M6 |
 | M8 Final report submitted | W29 | M6 |
 | M9 Defence | W31–32 | M8 |
+
+**Note (2026-12-03).** The supervisor has approved the scope, objectives, requirements (SRS), synthetic-dataset approach and underperformance definition. M1 is therefore partly achieved. Still outstanding for M1: the full-text literature review (Chapter 2 draft) and the formal proposal document if the department requires one.
 
 Details are in [PROJECT_MILESTONES.md](../11_project_management/PROJECT_MILESTONES.md).
 
