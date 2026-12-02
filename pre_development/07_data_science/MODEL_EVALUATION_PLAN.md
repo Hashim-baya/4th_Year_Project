@@ -71,4 +71,4 @@ Compare models side by side: features, parameters, CV metrics ± SD, test metric
 Configuration · data version and hash · split details · baseline vs model table · CV ± SD · test with CIs · plots (predicted vs actual, residuals, ROC, PR, calibration, confusion matrix) · coefficients and CIs · subgroup table · leakage audit checklist · limitations statement.
 
 ## References
-- Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE, 10*(3), e0118432.
+- Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE, 10*(3), Article e0118432. https://doi.org/10.1371/journal.pone.0118432

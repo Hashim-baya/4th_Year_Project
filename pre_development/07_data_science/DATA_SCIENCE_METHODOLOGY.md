@@ -9,6 +9,45 @@ The methodology follows the CRISP-DM phases (Chapman et al., 2000), adapted to s
 
 All work in Phase C is done in Jupyter notebooks on a **copy** of the raw dataset. Reusable functions are then ported to the application's analytics core.
 
+**Approved basis.** The supervisor has approved the synthetic-dataset approach and the underperformance definition (bottom quartile of the academic-year × education-level cohort). Both are fixed inputs to this methodology.
+
+## 8.0 Research workflow and notebook plan
+
+```mermaid
+flowchart LR
+    A["1 Data understanding"] --> B["2 Data cleaning"]
+    B --> C["3 EDA"]
+    C --> D["4 Feature engineering"]
+    D --> E["5 Linear Regression"]
+    D --> F["6 Logistic Regression"]
+    E --> G["7 Model evaluation"]
+    F --> G
+    G --> H["8 Interpretation and reporting"]
+    G -. "issues found" .-> B
+    C -. "new feature ideas" .-> D
+```
+
+*Figure 1. Data science research workflow (Phase C). Dashed arrows are iteration paths.*
+
+| # | Notebook | Purpose | Main outputs | Answers |
+|---|---|---|---|---|
+| 01 | `notebooks/01_data_understanding.ipynb` | Load the raw file as text, compare it with the schema, profile types, missingness, duplicates and the panel structure (§8.1) | Schema-conformance table, missingness report, duplicate report, panel summary | Input to RQ5 |
+| 02 | `notebooks/02_data_cleaning.ipynb` | Apply the ordered cleaning rules (§8.2); write `cleaned_v1`; score cleaning against the reference file and the injection log **after** cleaning | Cleaned dataset + cleaning log; detection and correction rates per issue type | RQ5 |
+| 03 | `notebooks/03_exploratory_analysis.ipynb` | Distributions, disparities, correlations, group comparisons, trends (§8.3) | EDA figures and tables; disparity metrics | RQ1, RQ2 |
+| 04 | `notebooks/04_feature_engineering.ipynb` | Build and document the features; leakage and timing review; VIF (§8.4) | Feature table, feature registry | RQ2–RQ4 |
+| 05 | `notebooks/05_linear_regression.ipynb` | Fit and diagnose Linear Regression under Q-A (and Q-B as a secondary scenario) | Coefficients with CIs, residual diagnostics, CV metrics | RQ2, RQ3 |
+| 06 | `notebooks/06_logistic_regression.ipynb` | Fit Logistic Regression; choose the threshold on validation folds; calibration | Odds ratios, threshold policy, CV metrics | RQ4 |
+| 07 | `notebooks/07_model_evaluation.ipynb` | Hold-out test (used once), baselines, bootstrap CIs, subgroup analysis, leakage demonstration, the RQ5 data-quality comparison | Final evaluation tables | RQ3–RQ5 |
+| 08 | `notebooks/08_interpretation_and_reporting.ipynb` | Associational interpretation, limitations, figures and tables for Chapter 4 | Findings memo | All |
+
+Rules for all notebooks:
+- run top to bottom from a clean kernel;
+- set and print seeds and library versions;
+- read the raw file and never modify it;
+- open the reference file and the injection log only in notebooks 02 and 07, for scoring.
+
+Functions used for reported results move into a tested module before the results are final.
+
 ---
 
 ## 8.1 Data understanding
@@ -37,7 +76,7 @@ All work in Phase C is done in Jupyter notebooks on a **copy** of the raw datase
 | Categorical missing values | Recover from redundant fields first (county from the sub-county prefix; urban/rural from geographical_location). Otherwise use an explicit "Unknown" category. |
 | Target missing values | Rows with a missing `mean_exam_score` (and therefore a missing label) are **excluded** from training and evaluation. They can still receive predictions. Reason: imputing the target fabricates outcomes and biases evaluation. |
 | Structural missing values | `previous_year_mean_score` and `enrollment_growth_rate` for new schools: keep as NaN, add an `is_new_school` indicator, and impute inside the pipeline only when the feature is used. |
-| Duplicates | Remove exact duplicates. For key conflicts, keep the most complete record (or the first) and log the conflicting values. |
+| Duplicates | Remove exact duplicates. For key conflicts, keep the copy consistent with its component totals (e.g., `total_teachers = trained_teachers + untrained_teachers`), then the most complete copy, and log the conflicting values. Do **not** rely on file order: in the synthetic raw file the inserted conflicting copy comes first in 102 of 200 cases. |
 | Type correction | Strip "KES", "%", thousands separators and padding; tokens ("N/A", "unknown", "-", "?", "nil", "not reported") and sentinels (−999, 9999) become NaN; cast to the schema type. |
 | Invalid values | Negative counts, zero teachers or classrooms, scores outside [0, 100] and availability > 100 → NaN (with a log entry). No guessing. |
 | Outlier investigation | Flag with IQR (1.5×) and robust z (MAD > 3.5) **within groups and on log scales**. Use panel context: a value about 10× or 1000× the school's other years is a likely entry error, so correct it when unambiguous, otherwise set it to NaN. Genuine extremes are kept. Winsorisation is only a modelling choice, documented separately. |
@@ -92,7 +131,7 @@ Baselines, group and temporal CV, confidence intervals, subgroup error analysis.
 | Permutation importance | Model-agnostic check of global importance | Misleading with correlated features |
 | SHAP | Unnecessary for linear models: linear SHAP values equal the local contributions above under independence assumptions (Lundberg & Lee, 2017). Use only if a non-linear comparison model is added. | Cost, and the risk of an aura of false precision |
 
-**Correlation ≠ causation.** Coefficients describe associations in observational (here, synthetic) data. Confounders such as the unobserved school-quality factor, reverse causality (high performers may attract resources) and selection make causal interpretation invalid without a causal design (Shmueli, 2010). The UI and reports must state this next to every coefficient display.
+**Correlation ≠ causation.** Coefficients describe associations in observational-type (here, synthetic) data. Confounders such as the unobserved school-quality factor, reverse causality (high performers may attract resources) and selection make causal interpretation invalid without a causal design (Shmueli, 2010). The UI and reports must state this next to every coefficient display.
 
 ## 8.9 Analytical outputs
 
@@ -108,6 +147,6 @@ Baselines, group and temporal CV, confidence intervals, subgroup error analysis.
 | Analytical reports | PDF: data quality, model evaluation, comparison, analysis summary, each with limitations and the synthetic declaration | All |
 
 ## References
-- Chapman, P., et al. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*. SPSS.
-- Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems, 30*.
-- Shmueli, G. (2010). To explain or to predict? *Statistical Science, 25*(3), 289–310.
+- Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C., & Wirth, R. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*. SPSS Inc.
+- Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In *Advances in Neural Information Processing Systems 30* (pp. 4765–4774). Curran Associates.
+- Shmueli, G. (2010). To explain or to predict? *Statistical Science, 25*(3), 289–310. https://doi.org/10.1214/10-STS330

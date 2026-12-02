@@ -68,7 +68,7 @@ Rules for the report and the system:
 | **Internal validity of model evaluation** (leakage) | Group split by `school_id` (Q-A); temporal split for forecasting (Q-B); preprocessing inside the pipeline; target-derived and identifier columns blocked; de-duplication before splitting ([ML_DATA_PREPARATION_PLAN.md](../07_data_science/ML_DATA_PREPARATION_PLAN.md) §6). A leakage demonstration (random vs group split) is reported |
 | **Statistical conclusion validity** | Baselines; mean ± SD across folds; bootstrap CIs on the test set; effect sizes rather than p-values alone; awareness of multiple comparisons in EDA |
 | **Construct validity** | Indicators follow documented formulas; the infrastructure composite covers five of the seven SDG 4.a.1 service types (a stated limitation); the mean examination score captures only part of school quality |
-| **External validity** | None claimed for real schools. The generator's distributions are plausible but not calibrated to official statistics ([DATASET_GENERATION_REPORT.md](../../dataset/documentation/DATASET_GENERATION_REPORT.md) §8) |
+| **External validity** | None claimed for real schools. The generator's distributions are plausible but not calibrated to official statistics ([DATASET_GENERATION_REPORT.md](../../dataset/documentation/DATASET_GENERATION_REPORT.md) §5) |
 | **Reliability / reproducibility** | Fixed seeds; recorded library versions; the dataset regenerates byte-for-byte with the documented seed on the same platform; the LF-normalised SHA-256 hashes in the [integrity report](../../dataset/validation/dataset_integrity_report.md) allow cross-platform checks; notebook functions moved into tested modules |
 
 ## 7. Evaluation of the artefact

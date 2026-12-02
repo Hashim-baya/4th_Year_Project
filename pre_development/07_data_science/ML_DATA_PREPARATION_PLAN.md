@@ -49,14 +49,14 @@ Seeds are fixed (e.g., 42) and recorded. The test set is used **once**, for the 
 
 | Rule | Detail |
 |---|---|
-| L1 | Never use `mean_exam_score`, `performance_category` or `underperformance_status` as features for either target. |
+| L1 | **Target leakage:** never use `mean_exam_score`, `performance_category` or `underperformance_status` as features for either target. |
 | L2 | No feature derived from the target (e.g., a school's mean score across all years, or the cohort rank). |
 | L3 | Do not use `school_id`, `record_id` or `school_name` as features; using an ID memorises schools. |
 | L4 | `previous_year_mean_score` is used only in Q-B, with a temporal split. |
 | L5 | Fit preprocessing (imputation, scaling, encoding, target encoding of county) on training folds only. |
 | L6 | Aggregate features (e.g., county medians) are computed from training data only. |
 | L7 | Timing: features must be available before the examination. `annual_resource_expenditure` (end-of-year) is excluded by default. |
-| L8 | The underperformance label is defined from **all** scores of a cohort *before* splitting. This is a label definition (like a policy threshold), not a learned parameter. Model thresholds are tuned on validation folds only. |
+| L8 | The underperformance label is defined from **all** scores of a cohort *before* splitting, as the supervisor-approved definition specifies. This is a label definition (like a policy threshold), not a learned parameter. Model thresholds are tuned on validation folds only. For a deployed model scoring a *new* year, the cohort quartile is computed from that year's reported scores when they exist; before they exist, the model's probability is the only signal and must be presented as such. |
 | L9 | De-duplicate **before** splitting. Duplicates across splits are a direct leak. |
 
 ## 7. Preprocessing
@@ -71,7 +71,7 @@ Seeds are fixed (e.g., 42) and recorded. The test set is used **once**, for the 
 
 ## 8. Regression preparation
 - Target: `mean_exam_score` (non-null, within [0, 100]) after cleaning.
-- Inspect the target distribution (approximately symmetric; bounded at 0 and 100, with clipping at 0 in 24 rows). No transformation is needed.
+- Inspect the target distribution (approximately symmetric, skewness 0.02; bounded at 0 and 100; 3 rows clipped at 0 and 24 rows at or below 10). No transformation is needed.
 
 ## 9. Classification preparation
 - Target: `underperformance_status` ∈ {0, 1}. Recompute it after cleaning with the documented cohort rule, so that it is consistent with the cleaned scores.
@@ -86,15 +86,33 @@ See [MODEL_EVALUATION_PLAN.md](MODEL_EVALUATION_PLAN.md).
 - Store the pipeline object (joblib) with its configuration and the dataset version hash.
 - A notebook-to-module rule: any function used for reported results lives in a tested module.
 
-## 12. Verified baseline on the synthetic reference data (sanity check)
+## 12. Preliminary synthetic-data results (verification baseline)
 
-From `validate_dataset.py` (GroupKFold, resource and context features, no lag):
+**Status: preliminary results on synthetic data. They are not research findings.** They were produced by `model_suitability()` in `dataset/scripts/validate_dataset.py` to check that the dataset is learnable without leakage. Re-running the validator on 2026-12-03 reproduced them exactly.
+
+**Procedure (as implemented):**
+
+| Item | Setting |
+|---|---|
+| Data | The clean **reference** file (not the cleaned raw file): all 100,000 rows for the GroupKFold models; for the temporal check, the 97,801 rows that have a lagged score (65,933 train, 31,868 test) |
+| Features | 9 resource indicators (PTR, TPR, pupils per classroom, trained-teacher ratio, infrastructure score, teacher availability, teacher experience, log funding per pupil, log enrollment) + one-hot ownership, urban/rural, education level, region. No identifiers, no target-derived columns, no lag |
+| Validation | 5-fold `GroupKFold` by `school_id`; `StandardScaler` inside the pipeline; metrics averaged across folds |
+| Models | `LinearRegression`; `LogisticRegression(class_weight="balanced", max_iter=2000)` at threshold 0.5; `DummyRegressor` and `DummyClassifier(most_frequent)` baselines |
+| Temporal check | Train ≤ 2021, test 2022–2024, *with* `previous_year_mean_score` (one-step-ahead forecasting of known schools) |
+
+**Results:**
 - Linear Regression: R² = 0.641, MAE = 5.60, RMSE = 7.01 (mean baseline R² ≈ 0, RMSE = 11.70).
 - Logistic Regression (balanced): ROC-AUC = 0.893, recall = 0.81, precision = 0.58, F1 = 0.68 (majority-class accuracy 0.75).
 - Q-B temporal with lag: R² = 0.721, MAE = 4.92.
 
-These confirm learnability without leakage-level performance. They are verification baselines, not research results.
+These confirm learnability without leakage-level performance. **Caveats** that keep them from being findings:
+
+1. The noise in the generator was set so that resources explain only part of the score variance. R² ≈ 0.64 is a design property of the synthetic data.
+2. The models were fitted on the clean reference file, not on the cleaned raw file that Phase C will use. RQ5 measures that difference.
+3. The threshold of 0.5 with balanced weights is not the approved threshold policy (recall ≥ 0.80 chosen on validation folds), and no hold-out test or confidence intervals were computed.
+
+Phase C must reproduce the analysis on the cleaned raw data, with the full protocol, before any figure is reported in Chapter 4.
 
 ## References
-- Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining. *ACM TKDD, 6*(4), Article 15.
-- Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929.
+- Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. *ACM Transactions on Knowledge Discovery from Data, 6*(4), Article 15. https://doi.org/10.1145/2382577.2382579
+- Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography, 40*(8), 913–929. https://doi.org/10.1111/ecog.02881

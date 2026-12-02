@@ -41,7 +41,7 @@
 |---|---|
 | Classification objective | Estimate P(school is underperforming | features), to prioritise schools for **further investigation** |
 | Target definition | `underperformance_status` = 1 if `mean_exam_score` < the 25th percentile of the (year × level) cohort |
-| Threshold justification | A relative quartile definition, fixed before modelling and not tuned (see the [Dataset Generation Report §3.6](../../dataset/documentation/DATASET_GENERATION_REPORT.md#36-underperformance-target)). Sensitivity analysis: the bottom 20% and 30%, and an absolute cut-off of 40 |
+| Threshold justification | **Supervisor-approved** relative quartile definition, fixed before modelling and not tuned (see the [Dataset Generation Report §3.6](../../dataset/documentation/DATASET_GENERATION_REPORT.md#36-underperformance-target)). It flags the lowest quarter of comparable schools (same year and level), which suits screening for review; it does not identify schools below an absolute standard. Sensitivity analysis: the bottom 20% and 30%, and an absolute cut-off of 40 |
 | Predictors | Same as Linear Regression (Q-A), never including the score or its bands |
 | Estimator | `LogisticRegression(penalty="l2", C tuned on {0.01, 0.1, 1, 10}, solver="lbfgs", max_iter=2000)` |
 | Preprocessing | Same pipeline |
