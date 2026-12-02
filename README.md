@@ -12,7 +12,7 @@ A planned web-based **decision-support** platform for analysing school-level edu
 
 The system supports, and never automates, resource-allocation decisions.
 
-> **Current stage: pre-development.** This repository contains the complete pre-development package: research, requirements, design, the data science methodology, and a validated synthetic dataset. **No application code (front end, back end, API, database migrations) has been written yet.** See the [readiness report](pre_development/13_readiness/PRE_DEVELOPMENT_READINESS_REPORT.md) for what remains before development starts.
+> **Current stage: pre-development finalised; next is Data Science experimentation.** This repository contains the approved pre-development package for an Egerton University final-year project: research, requirements, design, the data science methodology, and a validated synthetic dataset. The supervisor has approved the scope, objectives, requirements, the synthetic-dataset approach and the underperformance definition. **No application code (front end, back end, API, database migrations) has been written yet.** The next step is `notebooks/01_data_understanding.ipynb`. See the [readiness report](pre_development/13_readiness/PRE_DEVELOPMENT_READINESS_REPORT.md).
 
 ## Synthetic data notice
 
@@ -36,15 +36,15 @@ The system supports, and never automates, resource-allocation decisions.
 │   ├── 10_testing/             test & QA plan
 │   ├── 11_project_management/  implementation plan, risks, milestones, dev environment
 │   ├── 12_academic_documentation/ final report structure
-│   └── 13_readiness/           pre-development readiness report
+│   └── 13_readiness/           readiness, audit and completion reports
 ├── dataset/
 │   ├── raw/                    working dataset with intentional quality issues (101,000 × 61)
 │   ├── reference/              clean ground truth (100,000 × 61) + injection log — verification only
 │   ├── schema/                 dataset_schema.json
-│   ├── scripts/                generate_dataset.py, validate_dataset.py, schema_definition.py
+│   ├── scripts/                generate_dataset.py, validate_dataset.py, verify_dataset_integrity.py, schema_definition.py
 │   ├── documentation/          data dictionary, generation/quality reports, preview, usage guide
-│   └── validation/             validation_report.md and JSON results
-└── docs/                       documentation index, glossary, checklist
+│   └── validation/             validation and integrity reports, JSON results
+└── docs/                       documentation index, glossary, checklist, references
 ```
 
 Full index: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md).

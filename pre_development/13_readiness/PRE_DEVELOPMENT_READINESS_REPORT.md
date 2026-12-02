@@ -1,72 +1,88 @@
 # Pre-Development Readiness Report
 
-**Assessment date:** 2026-12-03 · **Assessor:** project team (AI-assisted preparation; requires supervisor review)
+**Project:** School-Level Performance and Resource Allocation Analytics System (SPRAAS), Egerton University
+**Assessment date:** 2026-12-03 (final pre-development assessment; supersedes the earlier conditional assessment)
+**Prepared by:** the project author, with AI-assisted preparation. The supervisor's approvals listed in §1 were recorded on the author's instruction.
 
-**Rule applied.** An item is not marked COMPLETE merely because a document exists. COMPLETE means the deliverable was produced *and verified*. Items that depend on human approval or external evidence are marked as such.
+**Rule applied.** An item is not marked COMPLETE merely because a document exists. COMPLETE means the deliverable was produced *and verified*, and the evidence column says how. Items that depend on human approval or external evidence are marked as such.
 
-Status legend: **COMPLETE** · **NEEDS REVIEW** (produced, awaiting human or academic review) · **INCOMPLETE** (work remains) · **BLOCKING** (development must not start until resolved)
+Status legend: **COMPLETE** · **PENDING** (work or evidence still outstanding; the column "Needed before" says when it matters) · **BLOCKING** (the named phase must not start until resolved)
 
-## 1. Readiness checklist
+## 1. Approvals
 
-| # | Area | Item | Status | Evidence / comment |
-|---|---|---|---|---|
-| 1 | Problem definition | Problem statement, scope, objectives | NEEDS REVIEW | PID, Problem Analysis. Kenya-specific contextual claims are explicitly marked "requires verification" |
-| 2 | Problem definition | Supervisor approval of scope and title | **BLOCKING** | No approval recorded yet. Required before Phase D (MoSCoW scope, decision-support framing, optional subtitle) |
-| 3 | Research objectives | General and specific objectives, RQs, alignment matrix | NEEDS REVIEW | RESEARCH_QUESTIONS_AND_OBJECTIVES.md; awaiting supervisor confirmation |
-| 4 | Literature review | Framework, search strategy | COMPLETE | 22 themes, databases, keywords, criteria, verification register |
-| 5 | Literature review | Seed references verified against sources | INCOMPLETE | 29 well-known seed references listed in the literature framework (plus legal and software citations in the verification register); **none yet checked against the originals** (DOIs, pages, claims). Not blocking for coding, but blocking for report submission |
-| 6 | Literature review | Written review (Chapter 2) | INCOMPLETE | Planned for Phase A (W0–W4) |
-| 7 | Literature review | Research gap confirmed | NEEDS REVIEW | Supported gaps G1–G3 vs candidate gaps C1–C5 pending the search |
-| 8 | Requirements | SRS (75 Must / 31 Should / 5 Could FRs; 23 NFRs with measurable criteria) | NEEDS REVIEW | Internally consistent (counts verified by script); needs supervisor sign-off (see item 2) |
-| 9 | Requirements | RTM | COMPLETE | Every Must and Should FR traces to an objective and a test case |
-| 10 | Requirements | Use cases (13) | COMPLETE | Full specifications with alternative and exception flows |
-| 11 | Dataset | Synthetic dataset generated (100,000 reference / 101,000 raw rows × 61 columns) | COMPLETE | Files exist; generation run in 14.6 s; byte-identical on re-run with the same seed |
-| 12 | Dataset | Dataset validated | COMPLETE | `validate_dataset.py`: reference 43/43 checks PASS; raw problems detected in 33 checks and matched against the injection log |
-| 13 | Dataset quality | Intentional issues documented with ground truth | COMPLETE | 114,740 logged injections across 32 types; quality report |
-| 14 | Dataset | Realism vs real Kenyan data | NEEDS REVIEW | Distributions are plausible by design but **not calibrated** to official statistics (documented limitation) |
-| 15 | Dataset | Decision on seeking real data | INCOMPLETE | A supervisor decision is needed by W4. Synthetic data is sufficient to proceed with development |
-| 16 | Data science methodology | Cleaning, EDA, features, LR, LogR, evaluation, explainability plans | COMPLETE | 07_data_science (5 documents) |
-| 17 | Data science methodology | Learnability and leakage sanity check | COMPLETE | GroupKFold baselines: LR R² 0.64, LogR ROC-AUC 0.89; max \|r\| feature–target 0.66 (no proxy) |
-| 18 | Data science methodology | Underperformance definition accepted | NEEDS REVIEW | Cohort bottom-quartile rule justified and documented; the supervisor should confirm it versus an absolute threshold |
-| 19 | Architecture | Architecture, components, technology responsibilities | COMPLETE | Modular monolith plus SPA; storage strategy justified |
-| 20 | Architecture | Diagrams render correctly | NEEDS REVIEW | Mermaid and PlantUML written by hand; **not yet render-checked** in a Mermaid viewer (GitHub or VS Code preview) |
-| 21 | UI/UX planning | Page specifications, sitemap, wireframes | COMPLETE | 13 pages specified with empty, error and loading states and accessibility |
-| 22 | UI/UX planning | Validated with users | INCOMPLETE | No stakeholder or proxy walkthrough yet. Recommended before Phase F |
-| 23 | Database planning | Conceptual and logical design, ERD, constraints, normalisation | COMPLETE | DATABASE_DESIGN.md (17 tables, 3NF with justified snapshots) |
-| 24 | API planning | Endpoint specification | COMPLETE | 70 endpoints with inputs, outputs, validation and errors |
-| 25 | Security | Security, privacy and ethics plan | COMPLETE | Upload hardening, RBAC + object-level authorisation, PII screening, responsible-ML controls |
-| 26 | Security | Ethics requirements confirmed with the university | NEEDS REVIEW | Usability testing with people may require ethics clearance; check procedures |
-| 27 | Testing | Test strategy and sample test cases | COMPLETE | 85 sample test cases with IDs traced in the RTM |
-| 28 | Project management | Plan, milestones, risk register, environment plan | COMPLETE | 32-week estimate with a 3-week buffer; 17 risks |
-| 29 | Project management | Mapping of the plan to the real academic calendar | INCOMPLETE | Week numbers are relative; real deadlines unknown |
-| 30 | Technical feasibility | Stack suitability | COMPLETE | Dataset-scale operations measured (generation ≈ 15 s, validation with CV ≈ 24 s) |
-| 31 | Technical feasibility | Application Python version | NEEDS REVIEW | The machine has Python 3.15.2. Recommend a 3.12 or 3.13 venv for the application (package support) |
-| 32 | Technical feasibility | PDF library choice (WeasyPrint vs ReportLab) | NEEDS REVIEW | WeasyPrint needs native libraries on Windows; decide in a Phase D spike |
-| 33 | Academic feasibility | Report structure | NEEDS REVIEW | Proposed template; **university guidelines not yet obtained** |
-| 34 | Repository | Version control of the outputs | COMPLETE | Committed to the local branch `pre-development` in 12 staged commits (not pushed). The CSVs (38 MB, 38 MB, 6.5 MB) are tracked with normal Git (below GitHub's 50 MB warning and 100 MB limit); `.gitattributes` marks `*.csv` as `-text`, so their bytes and hashes survive checkout on any OS. Pushing and merging into `main` await the author's review |
+The supervisor has approved the following. They are the fixed basis for the next phases.
 
-## 2. Blocking issues
+| Approved item | Recorded in |
+|---|---|
+| Project scope | [PID](../01_project_initiation/PROJECT_INITIATION_DOCUMENT.md) v1.1 |
+| General and specific objectives, research questions | [RESEARCH_QUESTIONS_AND_OBJECTIVES.md](../02_research/RESEARCH_QUESTIONS_AND_OBJECTIVES.md) |
+| Requirements (SRS v1.1: 111 FRs — 75 Must / 31 Should / 5 Could — and 23 NFRs) | [SRS.md](../04_requirements/SRS.md) revision history |
+| Synthetic-dataset approach | [DATASET_GENERATION_REPORT.md](../../dataset/documentation/DATASET_GENERATION_REPORT.md) §3.6, PID |
+| Underperformance definition: below the 25th percentile of the academic-year × education-level cohort | DATASET_GENERATION_REPORT.md §3.6 item 5; [MODELING_PLAN.md](../07_data_science/MODELING_PLAN.md) |
 
-| ID | Issue | Why it blocks | Resolution |
+The written approval itself (e.g., meeting minutes or an e-mail) should be filed with the project records. No approval document, signature or date beyond the recorded 2026-12-03 instruction has been created in this repository.
+
+## 2. Readiness checklist
+
+| # | Area | Item | Status | Evidence / comment | Needed before |
+|---|---|---|---|---|---|
+| 1 | Problem definition | Problem statement, scope, objectives | COMPLETE | Approved (§1). Kenya-specific claims that lack a verified source remain marked "requires verification" in PROBLEM_ANALYSIS.md | — |
+| 2 | Research objectives | General and specific objectives, RQs, alignment matrix | COMPLETE | Approved; SO1 corrected to the 18 substantive literature themes | — |
+| 3 | Research methodology | Research approach, design, validity, ethics | COMPLETE | New [RESEARCH_METHODOLOGY.md](../02_research/RESEARCH_METHODOLOGY.md): pragmatism, design-science research (Hevner et al., 2004; Peffers et al., 2007), CRISP-DM, methods per RQ, correlation vs prediction vs causation | — |
+| 4 | Literature | Framework and search strategy | COMPLETE | Themes, databases, keywords, criteria | — |
+| 5 | Literature | Cited references verified | COMPLETE (bibliographic + abstract level) | 44 entries in [REFERENCES.md](../../docs/REFERENCES.md) checked against Crossref and publisher records; 5 attributed claims corrected; OWASP 2021 → 2025; 3 DOIs deliberately omitted because they could not be confirmed | — |
+| 6 | Literature | Full-text reading of sources; page numbers for quotations | PENDING | Normal Phase A literature work | Writing Chapter 2 |
+| 7 | Literature | Open bibliographic points: Coleman et al. (1966) co-author list; Harris et al. (2020) author order | PENDING | Flagged in REFERENCES.md §3 | Final reference list |
+| 8 | Literature | Sources still to find: SUS instrument and its benchmark of 68, Kenyan official statistics, EMIS/World Bank, early-warning and dashboard studies, related systems | PENDING | REFERENCES.md §4. No dependent claim may enter the report until sourced | Writing Chapters 1–2; Phase H |
+| 9 | Literature | Chapter 2 written | PENDING | Phase A | Report submission |
+| 10 | Requirements | SRS, RTM, 13 use cases | COMPLETE | Approved. Script check: every Must/Should FR traces to an objective and a test case; 0 untraced | — |
+| 11 | Dataset | Synthetic dataset (reference 100,000 × 61; raw 101,000 × 61; log 114,740 entries) | COMPLETE | Regenerated byte-for-byte from seed 20251203 on 2026-12-03 | — |
+| 12 | Dataset | Validation | COMPLETE | `validate_dataset.py`: reference 43/43 PASS; raw problems detected as intended | — |
+| 13 | Dataset | Independent integrity verification | COMPLETE | New `verify_dataset_integrity.py`: 31/31 PASS; every raw–reference difference is logged and every log entry matches ([report](../../dataset/validation/dataset_integrity_report.md)) | — |
+| 14 | Dataset | Realism vs real Kenyan data | Accepted limitation | Plausible but not calibrated to official statistics; documented in all dataset reports and the methodology | — |
+| 15 | Data science | Methodology, ML preparation, features, modelling, evaluation plans | COMPLETE | Linear Regression (MAE, RMSE, R², residual diagnostics, coefficients with CIs); Logistic Regression (precision, recall, F1, accuracy, ROC-AUC, PR-AUC, confusion matrix, class imbalance, validation-chosen threshold); leakage rules (identifiers, repeated school-years, group and temporal validation, unseen vs known schools); no causal claims | — |
+| 16 | Data science | Notebook plan | COMPLETE | Notebooks 01–08 defined in DATA_SCIENCE_METHODOLOGY.md §8.0 | — |
+| 17 | Data science | Preliminary results labelled as such | COMPLETE | R² 0.64 and ROC-AUC 0.89 are labelled "preliminary synthetic-data results" everywhere, with their procedure and caveats (ML_DATA_PREPARATION_PLAN.md §12) | — |
+| 18 | Data science | Python environment | COMPLETE | Python 3.15.2 with numpy, pandas, scikit-learn, scipy, statsmodels, matplotlib, seaborn and JupyterLab verified. `pyarrow` (optional, Parquet) and `plotly` not installed | — |
+| 19 | Design | Architecture, database (17 tables), API (70 endpoints), roles (Analyst / Viewer / Administrator) | COMPLETE | Script checks: ERD entities = table list; 70 unique endpoints; role names consistent | — |
+| 20 | Design | Diagrams | PENDING (render check) | 27 Mermaid diagrams and 1 PlantUML diagram pass a static syntax check and have numbered captions. **Not rendered**: no Node.js or Java on this machine, and an online renderer was not used, to avoid publishing project content without consent | Inserting figures into the report |
+| 21 | UI/UX | Page specs, sitemap, wireframes | COMPLETE | 13 pages | — |
+| 22 | UI/UX | Validation with users | PENDING | Stakeholder or proxy walkthrough | Phase F |
+| 23 | Security | Security, privacy and ethics plan | COMPLETE | OWASP Top 10:2025; Data Protection Act, 2019 | — |
+| 24 | Ethics | **E1:** Egerton University ethics procedure for usability sessions | PENDING | Not yet obtained. Usability tests are gated on it in the test plan | **BLOCKING for Phase H usability sessions only** |
+| 25 | Testing | Strategy and 89 sample test cases | COMPLETE | All traced in the RTM | — |
+| 26 | Project management | Plan, milestones, risk register, environment plan | COMPLETE | Updated 2026-12-03 (M1 partly met; risk log entries) | — |
+| 27 | Project management | Plan mapped to Egerton's academic calendar | PENDING | Weeks are relative; real deadlines not known | Phase A end |
+| 28 | Academic | Report structure and formatting | PENDING (guidelines) | Proposed structure + proposed formatting defaults (Times New Roman 12 pt, …) in FINAL_REPORT_STRUCTURE.md §A; **Egerton University guidelines not yet obtained** | Writing any chapter |
+| 29 | Technical | Python 3.12 for the application | PENDING | Registered with the launcher but fails to start; repair or reinstall 3.12/3.13 | **BLOCKING for Phase D only** |
+| 30 | Technical | PDF library choice | PENDING | Phase D spike (WeasyPrint vs ReportLab) | Phase F |
+| 31 | Repository | Version control | COMPLETE (local) | Branch `pre-development`, staged commits; nothing pushed. Pushing and merging into `main` await the author's authorisation | — |
+
+## 3. Blocking issues
+
+| ID | Issue | Blocks | Resolution |
 |---|---|---|---|
-| B1 | **No supervisor approval of scope, requirements and use of synthetic data** | Starting implementation against unapproved requirements risks rework and academic non-compliance | Present the PID, SRS (MoSCoW), the dataset strategy and the underperformance definition at the next supervisor meeting; record the approval (and any changes) in the SRS revision history |
+| ~~B1~~ | Supervisor approval of scope, requirements, synthetic data and the underperformance definition | — | **Resolved** 2026-12-03 (§1) |
+| E1 | Egerton University ethics procedure not obtained | Usability sessions with participants (Phase H) | Ask the department or the university's research office; follow the procedure before recruiting participants |
+| T1 | Python 3.12 installation broken | Application environment (Phase D) | Repair or reinstall Python 3.12 or 3.13; create the application venv |
 
-No *technical* blocking issues were identified.
-
-## 3. Items that block later milestones (not development start)
-- Reference verification (item 5): must be complete before the report chapters are finalised.
-- University report guidelines (item 33): must be obtained before writing Chapter 1.
-- Ethics confirmation (item 26): must be in place before usability sessions (Phase H).
+Nothing blocks Phase C.
 
 ## 4. Overall assessment
 
-**Status: NOT YET READY. Conditionally ready, pending one blocking item (B1).**
-
-The technical foundation is in place and verified: requirements, design, data science methodology, and a validated, reproducible 100k-record dataset with ground truth for cleaning evaluation. Software development can begin as soon as the supervisor approves the scope and requirements (B1). Items marked NEEDS REVIEW should be addressed during Phase A (W0–W4) in parallel with the Phase D project setup.
+| Next activity | Verdict |
+|---|---|
+| **Data Science experimentation (Phase C, Jupyter notebooks)** | **READY.** The approved definitions, the verified dataset, the documented methodology with leakage controls, and a working Python environment are all in place. Start with `notebooks/01_data_understanding.ipynb` |
+| **Application development (Phases D–G)** | **Not started, by design.** It may start after Phase C has produced the tested analytics-core functions, as the implementation plan sequences it. Before it starts: resolve T1 (Python 3.12/3.13) and complete the diagram render check |
+| **Usability evaluation (Phase H)** | Blocked by E1 |
+| **Report writing** | Can start for Chapter 3 drafts. Formatting and final structure must wait for the Egerton guidelines (item 28) |
 
 ## 5. Recommended immediate next steps
-1. Supervisor meeting: approve the scope, SRS and dataset strategy; confirm the underperformance definition (resolves B1, items 3, 8, 18).
-2. Render-check all Mermaid and PlantUML diagrams and fix any syntax issues (item 20).
-3. Start literature verification in Zotero (items 5–7).
-4. Obtain the university report guidelines and the ethics procedure (items 26, 33).
-5. Review the `pre-development` branch commit by commit, then merge it into `main` and push when satisfied (item 34).
+
+1. Create `notebooks/01_data_understanding.ipynb`: load the raw file as text, compare it with the schema, and profile types, missingness, duplicates and the panel structure (DATA_SCIENCE_METHODOLOGY.md §8.1). Record library versions in the first cell.
+2. Render-check the diagrams (VS Code Markdown preview with a Mermaid extension, or GitHub after an authorised push) and fix any rendering problem.
+3. Obtain Egerton University's report guidelines and ethics procedure (items 24, 28).
+4. Continue the literature work: full-text reading, the open points in item 7 and the sources in item 8.
+5. Review the `pre-development` branch, then decide whether to merge into `main` and push.
+
+See also: [DOCUMENTATION_AUDIT_REPORT.md](DOCUMENTATION_AUDIT_REPORT.md) for the audit findings and how each was resolved.
