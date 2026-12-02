@@ -23,9 +23,11 @@ flowchart TD
     Dash --> Me["/account"]
 ```
 
+*Figure 1. Sitemap.*
+
 ## 2. Primary navigation (left sidebar)
 
-| Order | Item | Analyst | Viewer | Admin |
+| Order | Item | Analyst | Viewer | Administrator |
 |---|---|---|---|---|
 | 1 | Dashboard | ✔ | ✔ | — |
 | 2 | Datasets | ✔ | ✔ (shared, read-only) | ✔ (all, delete) |

@@ -17,8 +17,8 @@ Application tests are **not implemented** in this phase. This plan defines the s
 | Front end | Component behaviour, forms, states (empty, error, loading) | Vitest, RTL, MSW (mock API) | Phase F |
 | End-to-end | Full user workflows in a browser | Playwright | Phase G/H |
 | Performance | PERF NFRs on 100k–150k rows | pytest-benchmark; Locust (concurrency) | Phase H |
-| Security | OWASP checks, authorisation, upload hardening, dependency audit | OWASP ZAP baseline, pip-audit, npm audit, custom tests | Phase H |
-| Usability | SUS, task success | Moderated sessions | Phase H |
+| Security | OWASP Top 10:2025 checks, authorisation, upload hardening, dependency and supply-chain audit (A03:2025) | OWASP ZAP baseline, pip-audit, npm audit, custom tests | Phase H |
+| Usability | SUS, task success | Moderated sessions (**only after Egerton University's ethics procedure is confirmed and informed consent is obtained**; see [SECURITY_PRIVACY_AND_ETHICS.md](../09_security/SECURITY_PRIVACY_AND_ETHICS.md) §12) | Phase H |
 | Accessibility | WCAG 2.1 AA | axe-core (Playwright), manual keyboard pass | Phase H |
 | Regression | Re-run the full automated suite on every PR | GitHub Actions CI | Continuous |
 | Acceptance | "Must" requirements against acceptance criteria with the supervisor | Checklist + demo script | Phase H end |
@@ -141,13 +141,13 @@ Columns: **ID · Name · Objective · Preconditions · Input · Expected result 
 | TC-UA-01 | Login | FR-UA-01 | User exists | Valid / invalid credentials | 200 / 401; 6th attempt within 1 minute gives 429 | _ | _ |
 | TC-UA-02 | Role enforcement | FR-UA-02 | Viewer token | POST /models | 403 | _ | _ |
 | TC-UA-03 | Object-level access | FR-UA-02 | Analyst B | GET Analyst A's unshared dataset | 404/403 (no information leak) | _ | _ |
-| TC-UA-04 | User management | FR-UA-03 | Admin | Deactivate the last admin | 409 | _ | _ |
+| TC-UA-04 | User management | FR-UA-03 | Administrator | Deactivate the last Administrator account | 409 | _ | _ |
 | TC-UA-05 | Audit entries | FR-UA-04 | — | Upload, commit, train | 3 audit rows with user, action, entity | _ | _ |
 | TC-SEC-01 | Password storage | NFR-SEC-01 | — | Inspect the DB | Argon2id or bcrypt hashes only | _ | _ |
 | TC-SEC-02 | Token expiry | NFR-SEC-01 | — | Expired token | 401 | _ | _ |
 | TC-SEC-03 | Malicious upload | NFR-SEC-02 | — | ZIP renamed .csv; 1 GB file | Rejected; no file persisted | _ | _ |
-| TC-SEC-04 | SQL injection | OWASP A03 | — | `q=' OR 1=1--` on search | Treated as a literal; no error leak | _ | _ |
-| TC-SEC-05 | XSS in cell values | OWASP A03 | CSV with `<script>` in school_name | View preview | Rendered as text | _ | _ |
+| TC-SEC-04 | SQL injection | OWASP A05:2025 (Injection) | — | `q=' OR 1=1--` on search | Treated as a literal; no error leak | _ | _ |
+| TC-SEC-05 | XSS in cell values | OWASP A05:2025 (Injection) | CSV with `<script>` in school_name | View preview | Rendered as text | _ | _ |
 | TC-SEC-06 | CSV injection | NFR-SEC-02 | Value `=HYPERLINK(...)` | Export CSV | Cell prefixed with `'` | _ | _ |
 | TC-SEC-07 | PII column rejection | NFR-PRIV-01 | CSV with `pupil_name`, `date_of_birth` | Upload | 422 `PII_COLUMN_DETECTED` | _ | _ |
 | TC-SEC-08 | Scans | NFR-SEC-03 | Release build | ZAP baseline, pip-audit, npm audit | 0 High/Critical | _ | _ |
@@ -156,7 +156,7 @@ Columns: **ID · Name · Objective · Preconditions · Input · Expected result 
 | TC-PERF-03 | UI responsiveness | NFR-PERF-03 | 10 concurrent users (Locust) | Dashboard and EDA requests | p95 ≤ 2 s | _ | _ |
 | TC-PERF-04 | Training time | NFR-PERF-04 | — | LR and LogR, 5-fold, 100k | ≤ 60 s each | _ | _ |
 | TC-PERF-05 | Prediction time | NFR-PERF-05 | — | 100k rows | ≤ 10 s | _ | _ |
-| TC-USE-01 | SUS | NFR-USE-01 | 5–8 participants | Standard SUS after the tasks | Mean ≥ 68 | _ | _ |
+| TC-USE-01 | SUS | NFR-USE-01 | 5–8 consenting participants; ethics procedure confirmed | Standard SUS after the tasks | Mean ≥ 68 | _ | _ |
 | TC-USE-02 | Task completion | NFR-USE-01 | Same | 6 core tasks | ≥ 90% unaided completion | _ | _ |
 | TC-ACC-01 | Accessibility scan | NFR-ACC-01 | All pages | axe-core + keyboard pass | 0 serious or critical issues; every chart has a table view | _ | _ |
 | TC-E2E-01 | Full pipeline | All Must | Fresh system | Upload raw → validate → clean (recipe) → EDA → features → train LR and LogR → predict → classify → compare → report | Completes without error; report downloadable | _ | _ |

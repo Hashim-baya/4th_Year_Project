@@ -31,7 +31,7 @@
 
 ## 4. Authentication and authorisation
 - **Authentication:** email + password; Argon2id hashing; minimum 12-character passwords; login rate limiting (5 per minute per IP) and progressive lockout; short-lived access tokens (≤ 15–60 min) and rotating refresh tokens in httpOnly, Secure, SameSite cookies.
-- **Authorisation:** role-based (Analyst, Viewer, Administrator) **plus** object-level checks (dataset owner or shared user) on every endpoint. This prevents IDOR (OWASP A01). Default deny.
+- **Authorisation:** role-based (Analyst, Viewer, Administrator) **plus** object-level checks (dataset owner or shared user) on every endpoint. This prevents IDOR (OWASP A01:2025 Broken Access Control). Default deny.
 - **Separation of duties:** Administrators manage users but do not gain analytical access to every dataset by default.
 
 ## 5. API security
@@ -86,13 +86,23 @@
 - Periodic re-evaluation is recommended when new data arrives (distribution shift).
 
 ## 12. Research ethics (academic project)
-- Synthetic data only during development: no human-subject data.
-- Usability testing with participants requires informed consent, anonymised notes, and the university's ethics procedure.
-- Any future real-data use requires ethics approval, a data-sharing agreement, and a data-protection assessment.
+- **Approved data basis:** the supervisor has approved the synthetic-dataset approach. Development and Data Science experimentation use synthetic data only, so they involve no human-subject or personal data.
+- **Usability testing** with participants requires informed consent, anonymised notes and **Egerton University's ethics procedure**. That procedure (whether departmental approval or a formal ethics-committee review is needed for low-risk usability sessions) has **not yet been obtained**. Usability sessions must not start until it is confirmed and any required clearance is granted.
+- Any future real-data use requires ethics approval, a data-sharing agreement and a data-protection assessment under the Data Protection Act, 2019. The Office of the Data Protection Commissioner has issued guidance for the education sector, which should be reviewed if real data is pursued (to be cited only after it has been read).
+
+| Ethics item | Status (2026-12-03) |
+|---|---|
+| Synthetic-data approach | Approved by the supervisor |
+| Experimentation on synthetic data | No ethics clearance needed (no human participants, no personal data) |
+| Usability sessions with participants | **Pending:** Egerton University procedure to be obtained and followed |
+| Real data | Not planned; would require approval, a data-sharing agreement and a data-protection assessment |
 
 ## References
-- OWASP Foundation. (2021). *OWASP Top 10: 2021*.
-- OWASP Foundation. *File Upload Cheat Sheet* and *CSV Injection* guidance (OWASP Cheat Sheet Series).
-- Baker, R. S., & Hawn, A. (2022). Algorithmic bias in education. *International Journal of Artificial Intelligence in Education, 32*, 1052–1092.
-- Slade, S., & Prinsloo, P. (2013). Learning analytics: Ethical issues and dilemmas. *American Behavioral Scientist, 57*(10), 1510–1529.
-- Republic of Kenya. (2019). *The Data Protection Act, 2019* (No. 24 of 2019). *(verify on Kenya Law)*
+- Baker, R. S., & Hawn, A. (2022). Algorithmic bias in education. *International Journal of Artificial Intelligence in Education, 32*(4), 1052–1092. https://doi.org/10.1007/s40593-021-00285-9
+- OWASP Foundation. (2025). *OWASP Top 10:2025*. https://owasp.org/Top10/2025/
+- OWASP Foundation. (n.d.-a). *CSV injection*. Retrieved December 3, 2026, from https://owasp.org/www-community/attacks/CSV_Injection
+- OWASP Foundation. (n.d.-b). *File upload cheat sheet*. OWASP Cheat Sheet Series. Retrieved December 3, 2026, from https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+- Republic of Kenya. (2019). *Data Protection Act* (No. 24 of 2019). Kenya Law. https://new.kenyalaw.org/akn/ke/act/2019/24
+- Slade, S., & Prinsloo, P. (2013). Learning analytics: Ethical issues and dilemmas. *American Behavioral Scientist, 57*(10), 1510–1529. https://doi.org/10.1177/0002764213479366
+
+> Verified on 2026-12-03. The package previously cited OWASP Top 10:2021, which the 2025 edition has superseded; category references now use the 2025 numbering. See [REFERENCES.md](../../docs/REFERENCES.md).
