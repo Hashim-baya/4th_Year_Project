@@ -86,36 +86,19 @@ Record a quality rating (High / Medium / Low) for each included source.
 
 ## 9. Reference verification register
 
-**Rule:** no reference, DOI or claim is cited until it has been checked against the original source. All sources named in the pre-development documents are **well-known publications provided as seeds**. Each must still be confirmed (authors, year, title, venue, volume and pages, DOI), and the specific claim checked against the text.
+**Rule:** no reference, DOI or claim is cited until it has been checked against the original source.
 
-| Reference (short) | Used for | Status | Checked by / date |
-|---|---|---|---|
-| United Nations (2015) A/RES/70/1 | SDG 4 targets | To confirm | |
-| UNESCO (2016) Incheon Declaration & FFA | SDG 4 framework | To confirm | |
-| Hanushek (1997, 2003) | Mixed resource evidence | To confirm | |
-| Hedges, Laine & Greenwald (1994) | Positive associations (meta-analysis) | To confirm | |
-| Glewwe et al. (2013) | LMIC resource review | To confirm | |
-| Glewwe, Kremer & Moulin (2009) | Kenya textbooks | To confirm | |
-| Duflo, Dupas & Kremer (2015) | Kenya PTR experiment | To confirm | |
-| Coleman et al. (1966) | School effects | To confirm | |
-| Baker & Yacef (2009); Romero & Ventura (2010, 2020) | EDM | To confirm | |
-| Shmueli (2010) | Explain vs predict | To confirm | |
-| Kaufman et al. (2012) | Leakage | To confirm | |
-| Roberts et al. (2017) | Grouped and temporal CV | To confirm | |
-| Hosmer et al. (2013); James et al. (2021); Hastie et al. (2009) | Methods | To confirm | |
-| Saito & Rehmsmeier (2015) | PR curves | To confirm | |
-| Rubin (1976); Little & Rubin (2019) | Missing data | To confirm | |
-| Wang & Strong (1996) | Data quality | To confirm | |
-| Tukey (1977); Wickham (2014) | EDA, tidy data | To confirm | |
-| Slade & Prinsloo (2013); Baker & Hawn (2022) | Ethics, bias | To confirm | |
-| Power (2002) | DSS | To confirm | |
-| Chapman et al. (2000) | CRISP-DM | To confirm | |
-| Jordon et al. (2022) | Synthetic data | To confirm | |
-| Kuhn & Johnson (2019) | Feature engineering | To confirm | |
-| Kitchenham & Charters (2007) | Review method | To confirm | |
-| Kenya Data Protection Act (2019); Basic Education Act (2013) | Legal context | To confirm on Kenya Law | |
-| Pedregosa et al. (2011); McKinney (2010); Harris et al. (2020) | Software citations | To confirm | |
+**Status (2026-12-03):** all works cited in the pre-development package were checked against Crossref, publisher, catalogue and official records. They are bibliographically verified, and the claims attributed to them agree with their abstracts or official summaries. The checks led to the following corrections:
+
+- incomplete titles completed and DOIs and pages added;
+- the Slade & Prinsloo (2013) pages corrected (1510–1529, per Crossref);
+- the Glewwe et al. (2013) and Duflo, Dupas & Kremer (2015) claims reworded to match the findings;
+- OWASP Top 10:2021 replaced by OWASP Top 10:2025.
+
+Open points: confirm the Coleman et al. (1966) co-author list on the title page, and the Harris et al. (2020) author order. The full register, with notes for each reference, is in [REFERENCES.md](../../docs/REFERENCES.md).
+
+**Remaining duty in Phase A:** read each source in full before citing it in the report. Record page numbers for direct quotations. Add new sources from the structured search to the register using the same checks.
 
 ## References
 
-- Kitchenham, B., & Charters, S. (2007). *Guidelines for performing systematic literature reviews in software engineering* (EBSE Technical Report EBSE-2007-01). Keele University and Durham University.
+- Kitchenham, B., & Charters, S. (2007). *Guidelines for performing systematic literature reviews in software engineering* (Version 2.3, EBSE Technical Report EBSE-2007-01). Keele University and Durham University.

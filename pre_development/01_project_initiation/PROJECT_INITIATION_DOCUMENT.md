@@ -3,15 +3,21 @@
 **Project title:** School-Level Performance and Resource Allocation Analytics System
 **Project type:** Final-year Computer Science project (Software Engineering + Data Science)
 **SDLC phase:** Pre-development (initiation, research, requirements, design, dataset preparation)
-**Document status:** Draft v1.0 for supervisor review
+**Document status:** v1.1, approved baseline
+**Approval:** the project supervisor approved the project scope, objectives, requirements, synthetic-dataset approach and underperformance definition. The approval was recorded in this repository on 2026-12-03 on the author's instruction. File the supervisor's written confirmation (e-mail or signed form) with the project records; no signature is reproduced here.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-12-03 | Pre-development baseline submitted for review |
+| 1.1 | 2026-12-03 | Supervisor approval recorded; references verified; assumption A3 updated |
 
 ---
 
 ## 1. Project background
 
-Education systems allocate scarce resources, such as teachers, classrooms, textbooks, infrastructure and funding, across many schools. How these resources are distributed affects whether learners have equitable opportunities to learn. United Nations Sustainable Development Goal 4 (SDG 4) commits countries to "ensure inclusive and equitable quality education" (United Nations, 2015). Several of its global indicators are school-level resource measures. Examples include indicator 4.a.1 (schools with access to electricity, internet, computers, drinking water and sanitation) and indicator 4.c.1 (proportion of teachers with the minimum required qualifications).
+Education systems allocate scarce resources, such as teachers, classrooms, textbooks, infrastructure and funding, across many schools. How these resources are distributed affects whether learners have equitable opportunities to learn. United Nations Sustainable Development Goal 4 (SDG 4) commits countries to "ensure inclusive and equitable quality education" (United Nations, 2015). Several of its global indicators are school-level resource measures. Examples include indicator 4.a.1, the proportion of schools offering basic services by type of service (electricity, internet and computers for pedagogical purposes, adapted infrastructure for learners with disabilities, basic drinking water, single-sex basic sanitation and basic handwashing facilities), and indicator 4.c.1, the proportion of teachers with the minimum required qualifications, which is measured as the share of teachers who have received at least the minimum organised teacher training required nationally (UNESCO Institute for Statistics, n.d.-a, n.d.-b).
 
-School-level administrative data, such as enrollment, staffing, facilities, finance and examination results, is routinely collected in many countries. Turning such data into actionable insight is hard. Data is often incomplete or inconsistent, analysis is done manually in spreadsheets, and the relationship between resources and outcomes is complex and confounded. The research literature on whether, and which, school resources are associated with learning outcomes is extensive and mixed (e.g., Hanushek, 1997; Hedges, Laine & Greenwald, 1994; Glewwe et al., 2013). That mix is itself an argument for careful, transparent and reproducible analysis rather than simple rules of thumb.
+School-level administrative data, such as enrollment, staffing, facilities, finance and examination results, is routinely collected in many countries. Turning such data into actionable insight is hard. Data is often incomplete or inconsistent, analysis is done manually in spreadsheets, and the relationship between resources and outcomes is complex and confounded. The research literature on whether, and which, school resources are associated with learning outcomes is extensive and mixed (e.g., Hanushek, 1997; Hedges et al., 1994; Glewwe et al., 2013). That mix is itself an argument for careful, transparent and reproducible analysis rather than simple rules of thumb.
 
 This project builds a web-based decision-support platform. It guides a user through the complete analytical workflow on school-level data: upload, validation, cleaning, exploratory analysis, feature engineering, Linear Regression for performance prediction, Logistic Regression for underperformance risk classification, school comparison and reporting.
 
@@ -120,7 +126,7 @@ See [STAKEHOLDER_ANALYSIS.md](STAKEHOLDER_ANALYSIS.md). Primary users are educat
 |---|---|---|
 | A1 | Users can supply school-level data as CSV in (or mappable to) the documented schema. | A column-mapping step becomes a requirement. |
 | A2 | Resource indicators are recorded before examinations in the same year (annual census timing). | Same-year resource features would leak future information; the feature timing must be redefined. |
-| A3 | Synthetic data is acceptable for development and demonstration, with any real-data use subject to approval. | Real data acquisition and ethics approval move onto the critical path. |
+| A3 | Synthetic data is acceptable for development, experimentation and demonstration (**confirmed: approved by the supervisor**). Any real-data use remains subject to approval. | — (confirmed). If real data is later pursued, data access and ethics approval move onto the critical path. |
 | A4 | Linear and Logistic Regression are sufficient for the project's explanatory and predictive aims. | Additional models are added only as comparison baselines. |
 | A5 | Free hosting tiers are adequate for a demonstration deployment. | Local or containerised demonstration is used instead. |
 
@@ -152,9 +158,11 @@ The project *supports evidence-based planning* towards these targets. It does no
 
 ## References
 
-- Glewwe, P., Hanushek, E. A., Humpage, S., & Ravina, R. (2013). School resources and educational outcomes in developing countries: A review of the literature from 1990 to 2010. In P. Glewwe (Ed.), *Education policy in developing countries*. University of Chicago Press.
-- Hanushek, E. A. (1997). Assessing the effects of school resources on student performance: An update. *Educational Evaluation and Policy Analysis, 19*(2), 141–164.
-- Hedges, L. V., Laine, R. D., & Greenwald, R. (1994). Does money matter? A meta-analysis of studies of the effects of differential school inputs on student outcomes. *Educational Researcher, 23*(3), 5–14.
-- United Nations. (2015). *Transforming our world: The 2030 Agenda for Sustainable Development* (A/RES/70/1).
+- Glewwe, P., Hanushek, E. A., Humpage, S., & Ravina, R. (2013). School resources and educational outcomes in developing countries: A review of the literature from 1990 to 2010. In P. Glewwe (Ed.), *Education policy in developing countries* (pp. 13–64). University of Chicago Press.
+- Hanushek, E. A. (1997). Assessing the effects of school resources on student performance: An update. *Educational Evaluation and Policy Analysis, 19*(2), 141–164. https://doi.org/10.3102/01623737019002141
+- Hedges, L. V., Laine, R. D., & Greenwald, R. (1994). An exchange: Part I: Does money matter? A meta-analysis of studies of the effects of differential school inputs on student outcomes. *Educational Researcher, 23*(3), 5–14. https://doi.org/10.3102/0013189X023003005
+- UNESCO Institute for Statistics. (n.d.-a). *Proportion of schools offering basic services, by type of service* [SDG indicator 4.a.1]. Retrieved December 3, 2026, from https://uis.unesco.org/node/3297506
+- UNESCO Institute for Statistics. (n.d.-b). *Proportion of teachers with the minimum required qualifications, by education level* [SDG indicator 4.c.1]. Retrieved December 3, 2026, from https://uis.unesco.org/node/3297543
+- United Nations General Assembly. (2015). *Transforming our world: The 2030 Agenda for Sustainable Development* (A/RES/70/1). United Nations.
 
-> Bibliographic details are given from well-known publications. Confirm each entry (pages, DOI) in the original database before final submission. See the verification register in [LITERATURE_SEARCH_STRATEGY.md](../02_research/LITERATURE_SEARCH_STRATEGY.md).
+> Verified on 2026-12-03 against publisher, Crossref and catalogue records. See the verification register in [REFERENCES.md](../../docs/REFERENCES.md).

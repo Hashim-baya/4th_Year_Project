@@ -1,5 +1,7 @@
 # Research Topic, Questions and Objectives
 
+**Status:** approved. The project supervisor approved the project scope, objectives, requirements, synthetic-dataset approach and underperformance definition. The approval was recorded on 2026-12-03 on the author's instruction.
+
 ## 1. Research topic refinement
 
 **Primary title (retained):** *School-Level Performance and Resource Allocation Analytics System*
@@ -9,7 +11,7 @@
 1. "Resource allocation" might suggest that the system *allocates* resources. It supports allocation *decisions*.
 2. The methods (regression and classification) and the decision-support framing are not visible in the title.
 
-**Recommendation (optional, for supervisor decision).** Keep the original title. If the department prefers descriptive titles, consider this subtitle:
+**Decision.** The original title is retained. The supervisor's recorded approval covers the scope and objectives; it does not mention the optional subtitle below. Use the subtitle only if the department requires a more descriptive title:
 
 > *School-Level Performance and Resource Allocation Analytics System: A Regression-Based Decision-Support Platform for Identifying Resource Disparities and Schools at Risk of Underperformance*
 
@@ -24,7 +26,7 @@
 | RQ5 | How do data-quality problems affect the reliability of educational analytics and model results? | Detection and correction rates against the reference dataset; change in model metrics between raw-minimal, cleaned and reference data | SO2 |
 | RQ6 | How can a web-based decision-support system make this workflow accessible and usable for education stakeholders while communicating limitations? | Requirements coverage (RTM), acceptance tests passed, task completion rate, SUS score | SO6 |
 
-**Note on synthetic data.** Because development uses synthetic data, answers to RQ1–RQ4 obtained on it demonstrate **methodology and system capability**. They are not empirical findings about Kenyan schools. If real data is obtained (subject to approval), the same pipeline can answer them empirically.
+**Note on synthetic data.** Because development and experimentation use the approved synthetic dataset, answers to RQ1–RQ4 obtained on it demonstrate **methodology and system capability**. They are not empirical findings about Kenyan schools. If real data is obtained (subject to approval), the same pipeline can answer them empirically.
 
 ## 3. Research objectives
 
@@ -36,7 +38,7 @@ To develop and evaluate a web-based decision-support system that analyses school
 
 | ID | Specific objective | Measurable indicator of achievement |
 |---|---|---|
-| SO1 | To review literature on school resources and performance, educational data mining, and regression-based prediction and risk classification, and to derive a conceptual framework. | A literature review covering the 15 themes in the framework; a conceptual framework diagram; ≥ 30 verified sources |
+| SO1 | To review literature on school resources and performance, educational data mining, and regression-based prediction and risk classification, and to derive a conceptual framework. | A literature review covering the 18 substantive themes (§2.2–2.19) of the [literature framework](LITERATURE_REVIEW_FRAMEWORK.md); a conceptual framework diagram; ≥ 30 verified sources |
 | SO2 | To prepare a documented school-level dataset and to design and implement validation and cleaning procedures with an audit trail. | Schema, data dictionary and validator delivered; ≥ 95% of injected issues in the cleanable categories detected; cleaning log reproduces the cleaned dataset |
 | SO3 | To analyse resource disparities and resource–performance associations through EDA and statistical testing. | Disparity tables and plots for ≥ 5 resource indicators across ≥ 4 groupings; correlation matrix with CIs |
 | SO4 | To develop and evaluate a Linear Regression model that predicts school mean examination score. | MAE, RMSE and R² reported under group and temporal validation; better than the mean baseline; residual diagnostics documented |

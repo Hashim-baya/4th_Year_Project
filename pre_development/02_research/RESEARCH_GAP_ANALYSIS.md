@@ -6,7 +6,7 @@
 
 | ID | Gap | Basis | How the project responds |
 |---|---|---|---|
-| G1 | **Resource–achievement relationships are context-dependent and mixed**, so generic allocation rules are weakly supported. Context-specific, transparent analysis is needed. | Reviews report inconsistent associations (Hanushek, 1997, 2003) alongside positive meta-analytic findings (Hedges et al., 1994) and stronger evidence for basic inputs in LMICs (Glewwe et al., 2013). | Provides a tool for context-specific, reproducible analysis rather than fixed rules. |
+| G1 | **Resource–achievement relationships are context-dependent and mixed**, so generic allocation rules are weakly supported. Context-specific, transparent analysis is needed. | Reviews report inconsistent associations (Hanushek, 1997, 2003) alongside positive meta-analytic findings (Hedges et al., 1994). In developing countries, most measured inputs show insignificant effects in high-quality studies, with a few exceptions such as desks and teachers' subject knowledge (Glewwe et al., 2013). | Provides a tool for context-specific, reproducible analysis rather than fixed rules. |
 | G2 | **Predictive models in education risk invalid evaluation and over-interpretation** (explaining vs predicting confusion, leakage). | Shmueli (2010); Kaufman et al. (2012); Roberts et al. (2017). | Builds group and temporal validation and leakage controls into the system design. |
 | G3 | **Ethical and bias risks of educational prediction** need explicit mitigation. | Slade & Prinsloo (2013); Baker & Hawn (2022). | Decision-support framing, subgroup error analysis and human oversight. |
 

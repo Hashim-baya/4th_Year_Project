@@ -42,7 +42,7 @@ The system's variables map onto SDG 4 monitoring dimensions: facilities (4.a.1),
 | Dimension | Assessment |
 |---|---|
 | Technical | All components use mature, free, well-documented tools. Linear and Logistic Regression are computationally light. |
-| Data | The synthetic dataset removes dependence on restricted data for development. Real data can be integrated later if approved. |
+| Data | The supervisor-approved synthetic dataset removes dependence on restricted data for development and experimentation. Real data can be integrated later, subject to approval and ethics clearance. |
 | Scope control | Clear in-scope and out-of-scope boundaries (PID §7), MoSCoW prioritisation in the SRS, and optional "Could" features. |
 | Time | An estimated 32-week plan with buffer ([PROJECT_TIMELINE.md](../03_feasibility/PROJECT_TIMELINE.md)). |
 | Skills | Python, data analysis, web development and databases are taught in typical CS curricula. Learning risks are listed in the risk register. |
@@ -51,6 +51,8 @@ The system's variables map onto SDG 4 monitoring dimensions: facilities (4.a.1),
 
 ## References
 
-- Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C., & Wirth, R. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*. SPSS.
-- ISO/IEC/IEEE. (2018). *ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering*.
-- United Nations. (2015). *Transforming our world: The 2030 Agenda for Sustainable Development* (A/RES/70/1).
+- Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C., & Wirth, R. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*. SPSS Inc.
+- ISO/IEC/IEEE. (2018). *Systems and software engineering — Life cycle processes — Requirements engineering* (ISO/IEC/IEEE Standard No. 29148:2018). International Organization for Standardization.
+- United Nations General Assembly. (2015). *Transforming our world: The 2030 Agenda for Sustainable Development* (A/RES/70/1). United Nations.
+
+> Verified on 2026-12-03. See [REFERENCES.md](../../docs/REFERENCES.md).

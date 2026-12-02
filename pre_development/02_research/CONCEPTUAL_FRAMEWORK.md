@@ -15,7 +15,7 @@ flowchart LR
         S["School characteristics<br/>level, ownership, type,<br/>enrollment size"]
         P["Prior performance<br/>(previous-year score)<br/>— forecasting scenario only"]
     end
-    subgraph MOD["Moderating process: data pipeline"]
+    subgraph MOD["Analytical process: data pipeline"]
         Q["Data quality<br/>validation & cleaning"]
         FE["Feature engineering<br/>ratios, composites,<br/>encodings"]
     end
@@ -52,12 +52,12 @@ flowchart LR
 
 - **Teaching resources:** teacher supply (pupil–teacher ratio), qualification (trained-teacher ratio), presence (availability) and experience.
 - **Learning materials:** core textbook availability per pupil.
-- **Infrastructure:** physical capacity and condition, and basic services. The services follow the SDG 4.a.1 dimensions (electricity, internet, computers, water, sanitation), summarised in a documented composite score.
+- **Infrastructure:** physical capacity and condition, and basic services. The services cover five of the seven SDG 4.a.1 service types (electricity, internet, computers, drinking water, sanitation), summarised in a documented composite score. The dataset has no handwashing or disability-adaptation variables, so it cannot represent indicator 4.a.1 completely.
 - **Finance:** funding per pupil and how budgets are allocated.
 
-**Contextual variables.** Geography and school characteristics are associated with *both* resources and performance, so they act as potential confounders. Including them as controls avoids attributing location or ownership differences to individual resources. Prior performance is included **only** in the forecasting scenario (predicting next year for known schools), because it captures persistent unobserved school factors.
+**Contextual variables.** Geography and school characteristics are associated with *both* resources and performance, so they act as potential confounders (control variables). Including them as controls avoids attributing location or ownership differences to individual resources. Prior performance is included **only** in the forecasting scenario (predicting next year for known schools), because it captures persistent unobserved school factors.
 
-**Data quality and feature engineering (pipeline moderators).** The reliability of every downstream estimate depends on how data errors are handled (RQ5) and on how features are constructed. Feature construction must use only information available at prediction time.
+**Data quality and feature engineering (analytical process).** These are processing stages, not variables. They are deliberately *not* called moderators, which in statistics are variables that change the strength of a relationship. The reliability of every downstream estimate depends on how data errors are handled (RQ5) and on how features are constructed. Feature construction must use only information available at prediction time.
 
 **Dependent variables.**
 
