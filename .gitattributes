@@ -1,0 +1,5 @@
+# Keep dataset files byte-identical across platforms (documented hashes, reproducibility).
+*.csv  -text
+*.json text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
