@@ -38,6 +38,8 @@ gantt
     Buffer                                         :crit, buf, 29, 32
 ```
 
+*Figure 1. Project Gantt chart (relative weeks; no calendar dates are assumed).*
+
 ## 2. Milestones
 
 | Milestone | Target week | Depends on |

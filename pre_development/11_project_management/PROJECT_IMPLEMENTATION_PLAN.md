@@ -21,8 +21,9 @@
 ## Phase A — Academic research and documentation
 | Item | Detail |
 |---|---|
-| Activities | Refine the research problem; run the literature search and verification; write the literature review; finalise objectives and RQs; write the proposal; supervisor sign-off of the SRS |
-| Deliverables | Approved proposal; Chapter 2 draft; verified reference list; signed-off SRS v1.x |
+| Status (2026-12-03) | **Supervisor approval obtained** for the scope, objectives, requirements (SRS v1.1), synthetic-dataset approach and underperformance definition. Seed references verified bibliographically and at abstract level ([REFERENCES.md](../../docs/REFERENCES.md)). Remaining: the structured search, full-text reading, the Chapter 2 draft and the Egerton University report guidelines |
+| Activities | Refine the research problem; run the literature search and verification; write the literature review; finalise objectives and RQs; write the proposal; supervisor sign-off of the SRS (done) |
+| Deliverables | Approved proposal; Chapter 2 draft; verified reference list; signed-off SRS v1.x (v1.1 approved) |
 | Dependencies | Pre-development package (this repository) |
 | Risks | Unverifiable references; scope disagreements |
 | Completion criteria | Supervisor approval; ≥ 30 verified sources; reference verification register complete |
@@ -30,17 +31,18 @@
 ## Phase B — Dataset preparation
 | Item | Detail |
 |---|---|
-| Activities | ✔ Synthetic dataset generated, validated and documented. **Remaining:** decide whether to seek real data (sources, permissions, ethics); if pursued, map the real schema to the canonical one |
+| Activities | ✔ Synthetic dataset generated, validated, independently integrity-checked (31/31) and documented. ✔ Synthetic-dataset approach approved by the supervisor. **Optional:** seeking real data is not required for the approved scope; if pursued, it needs permissions and ethics clearance, and the real schema must be mapped to the canonical one |
 | Deliverables | ✔ Raw and reference CSVs, schema, dictionary, generator, validator, reports. Real-data decision memo |
-| Dependencies | Supervisor guidance on real data |
+| Dependencies | — (approval obtained) |
 | Risks | Real-data access delays (mitigation: the synthetic data is sufficient for all deliverables) |
-| Completion criteria | Decision recorded by W4 |
+| Completion criteria | ✔ Met: the approved synthetic dataset is the basis for Phases C–H |
 
 ## Phase C — Data science research (Jupyter)
 | Item | Detail |
 |---|---|
 | Activities | Data understanding → cleaning (scored against the reference) → EDA and disparity analysis → feature engineering → Linear Regression → Logistic Regression → evaluation (group, temporal, subgroup, leakage demonstration) → findings |
-| Deliverables | Notebooks 01–06; cleaning-accuracy table; EDA figures; model evaluation tables; a findings memo; **the analytics-core functions extracted into a Python package with unit tests** |
+| Deliverables | Notebooks 01–08 as listed in [DATA_SCIENCE_METHODOLOGY.md §8.0](../07_data_science/DATA_SCIENCE_METHODOLOGY.md#80-research-workflow-and-notebook-plan), starting with `notebooks/01_data_understanding.ipynb`; cleaning-accuracy table; EDA figures; model evaluation tables; a findings memo; **the analytics-core functions extracted into a Python package with unit tests** |
+| Entry criteria | ✔ Approved scope and underperformance definition; ✔ verified dataset (validator 43/43 on the reference file; integrity check 31/31); ✔ methodology documented; ✔ Python environment with pandas, scikit-learn, statsmodels and JupyterLab available ([DEVELOPMENT_ENVIRONMENT_PLAN.md](DEVELOPMENT_ENVIRONMENT_PLAN.md) §1a) |
 | Dependencies | Phase B; the DS methodology documents |
 | Risks | Notebook code not portable; leakage mistakes |
 | Completion criteria | Models beat baselines under group CV; the leakage audit passes; the core functions have ≥ 80% coverage |

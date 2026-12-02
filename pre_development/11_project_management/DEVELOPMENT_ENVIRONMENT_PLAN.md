@@ -1,6 +1,6 @@
 # Development Environment Plan
 
-This plan documents the environment to set up in Phase D. **Nothing here has been installed or created yet**, apart from what the dataset scripts already use.
+This plan documents the environment to set up in Phase D. **Nothing here has been installed or created yet**, apart from what the dataset scripts already use. §1a records the environment verified for Phase C (Data Science experimentation).
 
 ## 1. Runtime versions
 
@@ -11,6 +11,17 @@ This plan documents the environment to set up in Phase D. **Nothing here has bee
 | PostgreSQL | **16** (≥ 15) | Locally through Docker; managed in deployment |
 | Git | ≥ 2.40 | — |
 | Docker Desktop | Optional but recommended | PostgreSQL locally; Compose fallback deployment |
+
+## 1a. Verified environment for Phase C (2026-12-03)
+
+| Item | Found on the development machine |
+|---|---|
+| Python | 3.15.2 (default). The Python launcher also lists 3.12, but it **fails to start** ("not a valid Win32 application"); repair or reinstall it before Phase D |
+| Data science packages (3.15.2) | numpy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.11.2, seaborn 0.13.2 |
+| Notebooks | JupyterLab 4.6.6, Notebook 7.6.5, ipykernel 7.4.0 |
+| Not installed | `pyarrow` (needed only to save cleaned versions as Parquet; CSV can be used instead) and `plotly` (only for interactive charts) |
+
+**Conclusion:** Phase C can start on the existing Python 3.15.2 installation. For reproducibility, create a project virtual environment (`python -m venv .venv`) and record `pip freeze` in the notebooks' first cell. Install `pyarrow` only if Parquet output is wanted.
 
 ## 2. Tools
 - **Git + GitHub:** repository, Issues and Projects (backlog), Actions (CI).
@@ -89,7 +100,7 @@ Provide a `.env.example`; add `.env` to `.gitignore`.
 ├── pre_development/        # this package (SDLC phases 1–14)
 ├── dataset/                # synthetic data, schema, scripts, documentation, validation
 ├── docs/                   # index, glossary, checklist, ADRs, user manual (later)
-├── notebooks/              # Phase C research (later)
+├── notebooks/              # Phase C research: 01_data_understanding.ipynb … 08_interpretation_and_reporting.ipynb
 ├── backend/                # FastAPI app (Phase D — not created yet)
 └── frontend/               # Next.js app (Phase F — not created yet)
 ```

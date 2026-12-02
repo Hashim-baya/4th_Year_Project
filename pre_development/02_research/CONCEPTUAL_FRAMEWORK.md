@@ -46,6 +46,8 @@ flowchart LR
     Y -->|"cohort 25th percentile rule"| U
 ```
 
+*Figure 1. Conceptual framework: school resources (independent variables), context (control variables), the analytical process, the models, the dependent variables and the decision-support outputs.*
+
 ## 2. Explanation
 
 **Independent variables.** Four resource domains are hypothesised to be associated with academic performance:

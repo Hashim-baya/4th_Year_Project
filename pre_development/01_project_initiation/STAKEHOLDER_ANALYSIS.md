@@ -41,6 +41,8 @@ quadrantChart
     Learners and communities: [0.75, 0.15]
 ```
 
+*Figure 1. Stakeholder power–interest grid (positions are qualitative judgements).*
+
 ## 3. Engagement plan
 
 | Stakeholder group | Engagement method | Frequency | Purpose |
