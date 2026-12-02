@@ -58,7 +58,8 @@ Full index: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md).
 | Columns | 61: identification, geography, enrollment, teachers, infrastructure, textbooks, finance, derived indicators, exam score, underperformance label |
 | Quality issues | 114,740 injected and logged issues across 32 types (missing values, duplicates, format, categorical, logical, outliers, …) |
 | Verified | Reference dataset passes 43/43 validation checks; generation is byte-reproducible with seed 20251203 |
-| Learnability (GroupKFold) | Linear Regression R² ≈ 0.64; Logistic Regression ROC-AUC ≈ 0.89. Verification baselines, not research findings |
+| Learnability (GroupKFold) | Linear Regression R² ≈ 0.64; Logistic Regression ROC-AUC ≈ 0.89. Preliminary synthetic-data verification results, not research findings |
+| Integrity | Raw, reference and injection log mutually consistent (31/31 checks); every injected change is logged |
 
 ### Regenerate and validate
 
@@ -66,13 +67,14 @@ Full index: [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md).
 pip install numpy pandas scikit-learn          # scikit-learn only needed for validation's model checks
 python dataset/scripts/generate_dataset.py     # ≈ 15 s; writes raw, reference, log, schema, dictionary
 python dataset/scripts/validate_dataset.py --write-preview dataset/documentation/DATASET_PREVIEW.md
+python dataset/scripts/verify_dataset_integrity.py   # cross-checks raw vs reference vs injection log
 ```
 
 Options: `--n-records 50000..150000`, `--seed`, `--output-dir`. Run `--help` for details.
 
 ### Dataset version control
 
-The CSV files are tracked with normal Git: raw and reference are about 38 MB each, and the injection log is 6.5 MB, all below GitHub's 50 MB warning and 100 MB limit. `.gitattributes` marks `*.csv` as `-text`, so line-ending conversion never alters their bytes. If a larger dataset is generated (for example, 150,000 rows is about 57 MB per file), either track `*.csv` with Git LFS (`git lfs track "dataset/**/*.csv"`) or omit the CSVs and regenerate them from the committed script and seed. The two approaches give identical files.
+The CSV files are tracked with normal Git: raw and reference are about 38 MB each, and the injection log is 6.5 MB, all below GitHub's 50 MB warning and 100 MB limit. The files were written on Windows and use CRLF line endings. `.gitattributes` marks `*.csv` as `-text`, so Git stores and checks them out byte-for-byte on every platform. If a larger dataset is generated (for example, 150,000 rows is about 57 MB per file), either track `*.csv` with Git LFS (`git lfs track "dataset/**/*.csv"`) or omit the CSVs and regenerate them from the committed script and seed. Regeneration on Windows reproduces the files byte-for-byte. On Linux or macOS the content is identical but the line endings are LF, so compare the LF-normalised SHA-256 hashes in [dataset_integrity_report.md](dataset/validation/dataset_integrity_report.md) rather than raw byte hashes.
 
 ## Planned technology stack
 

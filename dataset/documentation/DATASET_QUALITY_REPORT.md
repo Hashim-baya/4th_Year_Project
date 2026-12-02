@@ -102,7 +102,7 @@ Recomputing from components flags: PTR 857, funding per pupil 703, infrastructur
 |---|---|---|
 | 1 | Preserve the raw file; work on a copy or a new version | Auditability |
 | 2 | Normalise `academic_year` (extract the first 4-digit year) and `school_id` (regex `(\d+)` → `SCH-{:06d}`; trim, upper case) | Keys must be clean before de-duplication |
-| 3 | Remove exact duplicates; resolve key conflicts (keep the first, or the most complete; log the choice) | Avoid double counting |
+| 3 | Remove exact duplicates. Resolve key conflicts by keeping the copy that is consistent with its component totals (`total_teachers = trained_teachers + untrained_teachers`), then the most complete copy; log the rule and the discarded values. **Do not rely on "keep first"**: the inserted conflicting copy comes first in 102 of the 200 conflicting groups | Avoid double counting without keeping the wrong value |
 | 4 | Parse numerics: strip "KES", "%", thousands separators; convert tokens and sentinels (−999/9999) to NaN | Correct types |
 | 5 | Standardise categories with a mapping table; normalise Yes/No | Consistent grouping |
 | 6 | Repair geography: recover a missing county from the sub-county prefix; recover urban/rural from geographical_location; flag sub-county/county conflicts | Uses redundant information |
@@ -122,7 +122,8 @@ Use the reference dataset and the injection log **only after cleaning**, to meas
 | Size | 100k records and 11k schools: enough for stable CV estimates and subgroup analysis |
 | Cleaning demonstration | 32 issue types with exact ground truth |
 | EDA | Rich categorical structure (level, ownership, region, county, location) and skewed and bounded numerics |
-| Regression | Linear Regression R² 0.64 ± (GroupKFold) vs a mean baseline of 0.00. Realistic non-linearities and confounding for residual analysis |
-| Classification | Logistic Regression ROC-AUC 0.89, recall 0.81 (balanced weights), vs majority accuracy 0.75. Classes are not separable |
+| Regression | Preliminary verification model: Linear Regression R² 0.64 (5-fold GroupKFold mean) vs a mean baseline of 0.00. Realistic non-linearities and confounding for residual analysis |
+| Classification | Preliminary verification model: Logistic Regression ROC-AUC 0.89, recall 0.81 (balanced weights, threshold 0.5), vs majority accuracy 0.75. Classes are not separable |
 | Leakage traps for teaching | `performance_category` (target band), `previous_year_mean_score` (lag), repeated schools, and composite-plus-component collinearity |
-| Limitation | Synthetic. Results demonstrate methods, not facts about Kenyan schools. |
+| Limitation | Synthetic. Results demonstrate methods, not facts about Kenyan schools. The preliminary model results reflect the generator's parameters (its noise was set so the data is learnable but not trivially so); they are not research findings. |
+| Integrity | The raw file, the reference file and the injection log are mutually consistent: 31 of 31 checks in [dataset_integrity_report.md](../validation/dataset_integrity_report.md) |

@@ -30,7 +30,7 @@ Panel structure: 80% of simulated schools exist from 2015. The remaining 20% ope
 
 ```mermaid
 flowchart LR
-    A[Static school attributes<br/>+ latent quality q (hidden)<br/>+ latent resource index r] --> B[Annual panel simulation<br/>vectorised over schools]
+    A["Static school attributes<br/>+ latent quality q, hidden<br/>+ latent resource index r"] --> B["Annual panel simulation<br/>vectorised over schools"]
     B --> C[Derived indicators<br/>documented formulas]
     C --> D[Exam score =<br/>resources + hidden factors + noise]
     D --> E[Flatten active school-years,<br/>trim to N, define label]
@@ -40,6 +40,8 @@ flowchart LR
     H --> I[(Raw CSV)]
     G --> J[(Injection log)]
 ```
+
+*Figure 1. Dataset generation pipeline.*
 
 ### 3.2 Static school attributes
 | Attribute | Generation |
@@ -99,13 +101,13 @@ clipped to [0, 100], rounded to 2 dp
 ```
 
 Design intentions:
-- **Imperfect predictability:** the hidden q, the AR(1) shocks and ε account for a large share of the variance. Measured: Linear Regression with resource features reaches R² ≈ 0.64 under GroupKFold, not ≈ 1.
+- **Imperfect predictability:** the hidden q, the AR(1) shocks and ε account for a large share of the variance. Measured: Linear Regression with resource features reaches R² ≈ 0.64 under GroupKFold, not ≈ 1. This level of predictability is a **consequence of the generator's parameters**: the noise terms were set during development so that the data is learnable but not trivially predictable. It is therefore not an empirical finding, and the preliminary model results must be reported as properties of the synthetic data.
 - **Non-linearity:** the log PTR effect and the saturating textbook effect, which a linear model approximates only partially (useful for residual-analysis teaching).
 - **Confounding:** q affects both resources (through r) and scores. Regression coefficients therefore do not equal the generating "effects". This illustrates why associations are not causal.
 - **Persistence:** `previous_year_mean_score` correlates with the current score (r = 0.80).
 - The scale is a synthetic standardised 0–100 measure, **not** equivalent to KCPE, KCSE, KPSEA or any official grading.
 
-Clipping produces a few zero scores (24 rows in 0–10). Mean 51.4, SD 11.7, skewness 0.02.
+Clipping at 0 affects 3 rows, and 24 rows have scores of 10 or below. Mean 51.4, SD 11.7, skewness 0.02 (verified 2026-12-03).
 
 ### 3.6 Underperformance target
 `underperformance_status = 1` if `mean_exam_score` < the 25th percentile of its **(academic_year × education_level) cohort**, else 0.
@@ -115,6 +117,7 @@ Justification:
 2. Cohorting by year neutralises year-to-year scale shifts. Cohorting by level avoids comparing primary with secondary results.
 3. The quartile is fixed **before** any modelling and was **not tuned** for model performance. It yields a moderately imbalanced target (24.98% positive) that is realistic for a screening task.
 4. It is a synthetic analytical definition, **not** an official Kenyan designation. An absolute-threshold alternative (e.g., score < 40) is recommended as a sensitivity analysis.
+5. **The project supervisor has approved this definition** (recorded 2026-12-03). It is the default for all reported results.
 
 `performance_category` (Excellent ≥ 70, Good 55–69.99, Average 40–54.99, Below average < 40) is a descriptive band and a direct function of the target (leakage: high).
 
@@ -179,3 +182,29 @@ python dataset/scripts/validate_dataset.py --write-preview dataset/documentation
 ```
 
 Outputs are deterministic for a given seed, size and library major versions. Different NumPy versions *may* change random streams. Record versions alongside results (`dataset/validation/generation_summary.json` does this automatically).
+
+**Verified on 2026-12-03.** Regenerating with the default seed (NumPy 2.5.5, pandas 3.1.1, Python 3.15.2, Windows) reproduced the raw file, the reference file, the injection log, the schema and the data dictionary byte-for-byte. Only the run time recorded in `generation_summary.json` differed.
+
+**Line endings.** pandas writes CSV files with the operating system's line separator. The committed CSVs were written on Windows, so they use CRLF line endings, and `.gitattributes` (`*.csv -text`) stores them byte-exact. On Linux or macOS the generator writes LF line endings: the content is identical but the byte hash differs. To compare files across platforms, use the **LF-normalised SHA-256** in [dataset_integrity_report.md](../validation/dataset_integrity_report.md).
+
+**Independent integrity check.** `python dataset/scripts/verify_dataset_integrity.py` cross-checks the raw file, the reference file and the injection log without reusing the generator or the validator. See §7.
+
+## 7. Independent integrity verification (2026-12-03)
+
+`verify_dataset_integrity.py` passed 31 of 31 checks. Key results:
+
+| Check | Result |
+|---|---|
+| Shapes | Reference 100,000 × 61; raw 101,000 × 61; column order identical to the schema |
+| Coverage | 11,081 schools; 47 counties (identical to the schema list); 8 former provinces; academic years 2015–2024; 1–10 records per school (median 10) |
+| Keys | `record_id` and (`school_id`, `academic_year`) unique in the reference |
+| Linkage | Every raw row maps to a reference record through `record_id`, and every reference record is present in the raw file |
+| Duplicates | 800 exact and 200 conflicting duplicates, matching the log. Conflicting copies differ from their original only in `total_teachers` |
+| Log completeness | The 113,740 raw cells that differ from the reference are **exactly** the 113,740 cell-level log entries. No change is unlogged |
+| Log accuracy | Every logged original value equals the reference value, and every logged injected value equals the raw value |
+| Issue types | 32 distinct types in the log |
+| Provenance | Every row in both files is labelled `SYNTHETIC` |
+| Dictionary | All 61 columns are documented in `DATA_DICTIONARY.md` |
+
+**Finding relevant to cleaning.** Duplicates were inserted at random positions, so the inserted conflicting copy comes *before* its original row in 102 of the 200 cases. A "keep first" rule therefore keeps the wrong `total_teachers` value for 102 records. The rule "keep the copy where `total_teachers = trained_teachers + untrained_teachers`" selects the original row in 194 of the 200 groups; in the other 6, another injected issue breaks the sum. The cleaning guidance in the [quality report](DATASET_QUALITY_REPORT.md) and the requirement FR-DC-02 were updated accordingly.
+

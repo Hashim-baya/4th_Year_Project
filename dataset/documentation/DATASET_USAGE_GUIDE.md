@@ -72,6 +72,16 @@ key = raw.dropna(subset=["school_id"]).duplicated(subset=["school_id", "academic
 raw.loc[raw["school_id"].notna()][key].sort_values(["school_id", "academic_year"]).head()
 ```
 
+**Resolving conflicting duplicates.** Duplicates were inserted at random positions, so **do not assume the first occurrence is the original**: for 102 of the 200 conflicting records, the inserted copy comes first. Prefer the copy that is internally consistent:
+
+```python
+t = pd.to_numeric(raw["total_teachers"], errors="coerce")
+consistent = t == pd.to_numeric(raw["trained_teachers"], errors="coerce") + pd.to_numeric(raw["untrained_teachers"], errors="coerce")
+# within each duplicated key, keep the consistent copy (then the most complete one), and log the rule
+```
+
+This rule recovers the original `total_teachers` value in 194 of the 200 cases ([integrity report](../validation/dataset_integrity_report.md)).
+
 ## 8. Begin exploratory data analysis
 
 ```python
