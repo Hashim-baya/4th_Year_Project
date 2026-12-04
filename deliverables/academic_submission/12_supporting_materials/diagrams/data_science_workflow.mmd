@@ -1,0 +1,11 @@
+flowchart LR
+    A["1 Data understanding"] --> B["2 Data cleaning"]
+    B --> C["3 EDA"]
+    C --> D["4 Feature engineering"]
+    D --> E["5 Linear Regression"]
+    D --> F["6 Logistic Regression"]
+    E --> G["7 Model evaluation"]
+    F --> G
+    G --> H["8 Interpretation and reporting"]
+    G -. "issues found" .-> B
+    C -. "new feature ideas" .-> D

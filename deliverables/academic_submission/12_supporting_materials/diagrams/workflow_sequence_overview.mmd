@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor An as Analyst
+    participant UI as Web UI
+    participant API as API & services
+    participant St as Storage (DB + files)
+    actor Vw as Viewer
+    An->>UI: upload CSV
+    UI->>API: POST /datasets
+    API->>St: save version 1 + metadata
+    An->>UI: validate, clean (iterate)
+    UI->>API: validation / cleaning requests
+    API->>St: runs, logs, version N
+    An->>UI: EDA, features, train, evaluate
+    API->>St: feature set, model versions
+    An->>UI: set active models, run predictions
+    API->>St: prediction & classification runs
+    An->>UI: generate report, share dataset
+    Vw->>UI: open dashboard / comparison / report
+    UI->>API: GET (read-only)
+    API->>St: read artefacts

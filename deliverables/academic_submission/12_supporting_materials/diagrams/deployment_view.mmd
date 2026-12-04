@@ -1,0 +1,5 @@
+flowchart LR
+    B[Browser] -- HTTPS --> FE[Next.js app<br/>Vercel / Node host]
+    FE -- HTTPS REST /api/v1 --> BE[FastAPI app<br/>Uvicorn/Gunicorn<br/>Render / Railway / VM]
+    BE --> PG[(PostgreSQL<br/>managed or container)]
+    BE --> FS[(File storage<br/>volume / S3-compatible)]

@@ -16,7 +16,7 @@ These are common academic defaults. Replace any item that the official guideline
 | Headings | Chapter titles 14 pt bold, centred, upper case (e.g., "CHAPTER ONE: INTRODUCTION"); level-2 headings 12 pt bold (e.g., "1.1 Background"); level-3 headings 12 pt bold italic (e.g., "1.1.1 …"). Numbered decimally within each chapter |
 | Line spacing | 1.5 for body text; single for tables, figure captions, block quotations and the reference list (with one blank line between references) |
 | Paragraphs | Justified; 6 pt after each paragraph, or a first-line indent of 0.5 in; not both |
-| Margins | Left 1.5 in (binding); top, right and bottom 1 in |
+| Margins | 1 in on all sides (the default used in the academic submission package, `deliverables/academic_submission/`). If the guidelines require a binding margin, use 1.5 in on the left |
 | Paper | A4, single-sided |
 | Page numbers | Lower-case roman numerals (i, ii, …) on the preliminary pages, with the title page counted but not numbered; arabic numerals from 1 at Chapter One; bottom centre |
 | Tables | Numbered by chapter (Table 3.1, Table 3.2, …); caption **above** the table; source line below the table where applicable |

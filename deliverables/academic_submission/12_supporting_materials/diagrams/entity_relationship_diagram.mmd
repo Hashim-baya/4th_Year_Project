@@ -1,0 +1,197 @@
+erDiagram
+    USERS ||--o{ DATASETS : owns
+    USERS ||--o{ DATASET_SHARES : "is granted"
+    DATASETS ||--o{ DATASET_SHARES : "shared via"
+    DATASETS ||--|{ DATASET_VERSIONS : has
+    DATASET_VERSIONS |o--o{ DATASET_VERSIONS : "parent of"
+    DATASET_VERSIONS ||--o{ VALIDATION_RUNS : "validated by"
+    VALIDATION_RUNS ||--o{ VALIDATION_ISSUES : reports
+    DATASET_VERSIONS ||--o{ CLEANING_OPERATIONS : "input to"
+    DATASET_VERSIONS ||--o{ FEATURE_SETS : "basis of"
+    FEATURE_SETS ||--|{ FEATURE_SET_ITEMS : contains
+    FEATURE_DEFINITIONS ||--o{ FEATURE_SET_ITEMS : "used in"
+    FEATURE_SETS ||--o{ MODELS : "trains"
+    MODELS ||--o{ PREDICTION_RUNS : "used by"
+    DATASET_VERSIONS ||--o{ PREDICTION_RUNS : "scored in"
+    PREDICTION_RUNS ||--|{ PREDICTION_RESULTS : produces
+    PREDICTION_RESULTS ||--o{ REVIEW_NOTES : "annotated by"
+    USERS ||--o{ REVIEW_NOTES : writes
+    USERS ||--o{ REPORTS : generates
+    USERS ||--o{ JOBS : submits
+    USERS ||--o{ AUDIT_LOGS : "performs"
+
+    USERS {
+        uuid id PK
+        citext email UK
+        text password_hash
+        text full_name
+        text role "analyst|viewer|admin"
+        bool is_active
+        timestamptz created_at
+    }
+    DATASETS {
+        uuid id PK
+        text name
+        text description
+        text source_note
+        bool is_synthetic
+        uuid owner_id FK
+        uuid head_version_id FK
+        timestamptz created_at
+        timestamptz deleted_at "soft delete"
+    }
+    DATASET_SHARES {
+        uuid dataset_id PK,FK
+        uuid user_id PK,FK
+        text permission "read"
+        timestamptz granted_at
+    }
+    DATASET_VERSIONS {
+        uuid id PK
+        uuid dataset_id FK
+        int version_no
+        uuid parent_version_id FK
+        text storage_uri
+        char64 sha256
+        int n_rows
+        int n_cols
+        jsonb column_profile
+        text created_by_action "upload|cleaning|revert"
+        uuid created_by FK
+        timestamptz created_at
+    }
+    VALIDATION_RUNS {
+        uuid id PK
+        uuid version_id FK
+        text status
+        jsonb config
+        jsonb quality_scores
+        uuid started_by FK
+        timestamptz started_at
+        timestamptz finished_at
+        text error_message
+    }
+    VALIDATION_ISSUES {
+        bigint id PK
+        uuid run_id FK
+        text check_code
+        text severity "error|warning|info"
+        text column_name
+        int affected_count
+        jsonb sample_row_ids
+        text recommendation
+    }
+    CLEANING_OPERATIONS {
+        bigint id PK
+        uuid input_version_id FK
+        uuid output_version_id FK
+        int sequence_no
+        text op_type
+        jsonb params
+        text_array columns
+        int rows_affected
+        uuid performed_by FK
+        timestamptz performed_at
+    }
+    FEATURE_DEFINITIONS {
+        uuid id PK
+        text name
+        int def_version
+        text formula
+        text_array inputs
+        text timing "pre_exam|post_exam"
+        bool leakage_flag
+        text description
+    }
+    FEATURE_SETS {
+        uuid id PK
+        uuid version_id FK
+        jsonb null_counts
+        uuid created_by FK
+        timestamptz created_at
+    }
+    FEATURE_SET_ITEMS {
+        uuid feature_set_id PK,FK
+        uuid feature_definition_id PK,FK
+    }
+    MODELS {
+        uuid id PK
+        text task "regression|classification"
+        text algorithm "linear_regression|logistic_regression"
+        uuid feature_set_id FK
+        text target
+        jsonb target_definition
+        text_array features
+        jsonb preprocessing
+        text split_strategy "group|temporal|random"
+        int n_folds
+        int seed
+        jsonb hyperparameters
+        numeric decision_threshold
+        jsonb metrics
+        jsonb baseline_metrics
+        jsonb coefficients
+        text artefact_uri
+        jsonb library_versions
+        text status
+        bool is_active
+        uuid created_by FK
+        timestamptz created_at
+    }
+    JOBS {
+        uuid id PK
+        text job_type
+        uuid entity_id
+        text status
+        int progress_pct
+        text error_message
+        uuid submitted_by FK
+        timestamptz created_at
+        timestamptz finished_at
+    }
+    PREDICTION_RUNS {
+        uuid id PK
+        uuid model_id FK
+        uuid version_id FK
+        jsonb summary
+        uuid created_by FK
+        timestamptz created_at
+    }
+    PREDICTION_RESULTS {
+        bigint id PK
+        uuid run_id FK
+        text school_id
+        smallint academic_year
+        numeric predicted_score
+        numeric probability
+        smallint predicted_class
+        numeric actual_value
+        jsonb top_contributions
+        bool extrapolation_flag
+    }
+    REVIEW_NOTES {
+        bigint id PK
+        bigint prediction_result_id FK
+        uuid author_id FK
+        text decision "monitor|investigate|no_action"
+        text note
+        timestamptz created_at
+    }
+    REPORTS {
+        uuid id PK
+        text report_type
+        jsonb sources
+        text storage_uri
+        uuid generated_by FK
+        timestamptz generated_at
+    }
+    AUDIT_LOGS {
+        bigint id PK
+        uuid user_id FK
+        text action
+        text entity_type
+        text entity_id
+        jsonb details
+        inet ip_address
+        timestamptz created_at
+    }

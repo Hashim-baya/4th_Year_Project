@@ -1,0 +1,51 @@
+@startuml
+left to right direction
+actor Analyst
+actor Viewer
+actor Administrator
+rectangle "School Performance & Resource Allocation Analytics System" {
+  usecase "UC-01 Upload dataset" as UC1
+  usecase "UC-02 Validate dataset" as UC2
+  usecase "UC-03 Review validation results" as UC3
+  usecase "UC-04 Clean dataset" as UC4
+  usecase "UC-05 Conduct EDA" as UC5
+  usecase "UC-06 Engineer features" as UC6
+  usecase "UC-07 Train Linear Regression" as UC7
+  usecase "UC-08 Train Logistic Regression" as UC8
+  usecase "UC-09 Evaluate models" as UC9
+  usecase "UC-10 Predict performance" as UC10
+  usecase "UC-11 Classify underperforming schools" as UC11
+  usecase "UC-12 Compare schools" as UC12
+  usecase "UC-13 Generate reports" as UC13
+  usecase "Manage users & roles" as UCA
+  usecase "View audit log" as UCB
+  usecase "Authenticate" as AUTH
+}
+Analyst --> UC1
+Analyst --> UC2
+Analyst --> UC3
+Analyst --> UC4
+Analyst --> UC5
+Analyst --> UC6
+Analyst --> UC7
+Analyst --> UC8
+Analyst --> UC9
+Analyst --> UC10
+Analyst --> UC11
+Analyst --> UC12
+Analyst --> UC13
+Viewer --> UC3
+Viewer --> UC5
+Viewer --> UC9
+Viewer --> UC12
+Viewer --> UC13
+Administrator --> UCA
+Administrator --> UCB
+UC1 ..> UC2 : <<include>> (optional auto-run)
+UC4 ..> UC2 : <<include>> re-validation
+UC7 ..> UC6 : <<include>>
+UC8 ..> UC6 : <<include>>
+UC10 ..> UC9 : <<extend>> uses active model
+UC11 ..> UC9 : <<extend>> uses active model
+UC1 ..> AUTH : <<include>>
+@enduml

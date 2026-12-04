@@ -1,0 +1,8 @@
+flowchart LR
+    A[School returns /<br/>census data] --> B[Spreadsheet<br/>consolidation]
+    B --> C[Manual checks<br/>ad hoc]
+    C --> D[Pivot tables /<br/>simple charts]
+    D --> E[Narrative report]
+    E --> F[Allocation decision]
+    C -.->|errors missed| D
+    B -.->|versions overwritten| B

@@ -1,0 +1,8 @@
+flowchart LR
+    api[api / routers] --> services
+    services --> core[analytics core]
+    services --> infra[infrastructure: repositories, file store, jobs]
+    infra --> db[(PostgreSQL)]
+    infra --> files[(Files)]
+    core -. "must not import" .-x infra
+    core -. "must not import" .-x api

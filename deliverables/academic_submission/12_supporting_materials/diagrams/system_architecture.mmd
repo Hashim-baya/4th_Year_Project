@@ -1,0 +1,49 @@
+flowchart TB
+    User([Analyst / Viewer / Administrator])
+
+    subgraph FE["Frontend — Next.js · React · TypeScript · Tailwind · Plotly.js"]
+        Pages["Pages: Dashboard · Datasets · Validation · Cleaning · EDA ·<br/>Features · Training · Evaluation · Predictions · Compare · Reports · Admin"]
+        Client["Typed API client (generated from OpenAPI)"]
+        Pages --> Client
+    end
+
+    subgraph BE["Backend API — FastAPI (Python)"]
+        Routers["Routers /api/v1 + Auth & RBAC dependencies + Pydantic schemas"]
+        subgraph SVC["Service layer"]
+            DSvc[Dataset service]
+            VSvc[Validation service]
+            CSvc[Cleaning service]
+            ESvc[EDA service]
+            FSvc[Feature engineering service]
+            MSvc[ML training & evaluation service]
+            PSvc[Prediction & classification service]
+            CmpSvc[Comparison service]
+            RSvc[Reporting service]
+            USvc[User & audit service]
+        end
+        subgraph CORE["Analytics core (pure pandas / NumPy / scikit-learn)"]
+            Schema[Schema & rules]
+            Checks[Validation checks]
+            Ops[Cleaning operations]
+            Stats[Statistics & disparity]
+            Feat[Feature definitions]
+            Models[Pipelines: LinearRegression / LogisticRegression]
+        end
+        Jobs["Job runner (background tasks)"]
+        Repo["Repositories (SQLAlchemy) & File store adapter"]
+        Routers --> SVC
+        SVC --> CORE
+        SVC --> Jobs
+        SVC --> Repo
+        Jobs --> CORE
+    end
+
+    subgraph DATA["Persistence"]
+        PG[("PostgreSQL<br/>metadata · lineage · logs ·<br/>models · predictions · users · audit")]
+        FS[("Dataset storage<br/>Parquet versions · joblib models ·<br/>PDF reports · chart images")]
+    end
+
+    User -->|HTTPS| Pages
+    Client -->|REST/JSON| Routers
+    Repo --> PG
+    Repo --> FS

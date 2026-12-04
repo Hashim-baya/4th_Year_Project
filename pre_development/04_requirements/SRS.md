@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 
 **System:** School-Level Performance and Resource Allocation Analytics System (SPRAAS)
-**Version:** 1.0 (pre-development baseline) · **Structure:** adapted from ISO/IEC/IEEE 29148:2018 (successor to IEEE 830)
+**Version:** 1.1 (approved baseline; 1.0 was the pre-development baseline) · **Structure:** adapted from ISO/IEC/IEEE 29148:2018 (successor to IEEE 830)
 **Priority scheme:** MoSCoW: **M**ust / **S**hould / **C**ould / **W**on't (this release)
 **Status:** **approved baseline, v1.1.** The project supervisor approved the requirements together with the project scope, objectives, synthetic-dataset approach and underperformance definition. The approval was recorded on 2026-12-03 on the author's instruction.
 

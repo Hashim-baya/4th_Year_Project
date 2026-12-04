@@ -1,0 +1,19 @@
+flowchart LR
+    U([Upload]) --> V{Validate}
+    V -->|issues| C[Clean]
+    C -->|new version| V
+    V -->|acceptable quality| E[EDA]
+    E --> F[Feature<br/>engineering]
+    F --> T[Model<br/>training]
+    T --> EV{Evaluate}
+    EV -->|not acceptable| F
+    EV -->|acceptable → mark active| P[Predict<br/>scores]
+    EV --> K[Classify<br/>risk]
+    P --> CMP[Compare<br/>schools]
+    K --> CMP
+    CMP --> R[Report]
+    E --> R
+    V --> R
+    EV --> R
+    E -.->|data problem found| C
+    T -.->|leakage/collinearity warning| F

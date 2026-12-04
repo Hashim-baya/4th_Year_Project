@@ -1,0 +1,36 @@
+flowchart LR
+    subgraph Client
+        WebUI["«component» Web UI"]
+        Charts["«component» Chart library (Plotly.js)"]
+        ApiClient["«component» API client"]
+        WebUI --> Charts
+        WebUI --> ApiClient
+    end
+    subgraph Server
+        Gateway["«component» REST API (FastAPI)"]
+        Auth["«component» Auth & RBAC"]
+        DatasetC["«component» Dataset management"]
+        QualityC["«component» Data quality (validation + cleaning)"]
+        AnalyticsC["«component» Analytics (EDA, features)"]
+        MLC["«component» ML (training, evaluation, prediction)"]
+        DecisionC["«component» Decision support (compare, dashboard)"]
+        ReportC["«component» Reporting (PDF/CSV)"]
+        JobC["«component» Job runner"]
+        StoreC["«component» Persistence adapters"]
+    end
+    DB[("«datastore» PostgreSQL")]
+    Files[("«datastore» File storage")]
+
+    ApiClient -- "REST/JSON (IApi)" --> Gateway
+    Gateway --> Auth
+    Gateway --> DatasetC & QualityC & AnalyticsC & MLC & DecisionC & ReportC
+    QualityC --> DatasetC
+    AnalyticsC --> DatasetC
+    MLC --> AnalyticsC
+    DecisionC --> MLC
+    ReportC --> QualityC & MLC & DecisionC
+    MLC --> JobC
+    QualityC --> JobC
+    DatasetC & QualityC & AnalyticsC & MLC & DecisionC & ReportC & Auth --> StoreC
+    StoreC --> DB
+    StoreC --> Files

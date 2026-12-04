@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor A as Analyst
+    participant UI as UI
+    participant API as FastAPI /models
+    participant MS as ModelService
+    participant J as JobRunner
+    participant FE as Feature core
+    participant ML as Modelling core (sklearn)
+    participant FS as FileStore
+    participant DB as PostgreSQL
+
+    A->>UI: configure task, features, split, CV, params
+    UI->>API: POST /api/v1/models (config)
+    API->>MS: validate_config(config)
+    MS->>MS: leakage guard (block target-derived features), check feature set exists
+    alt invalid config
+        MS-->>API: 422 with reasons
+        API-->>UI: error
+    else valid
+        MS->>DB: INSERT model(status=queued), jobs row
+        MS->>J: enqueue train(model_id)
+        API-->>UI: 202 {model_id}
+        J->>FS: load version parquet
+        J->>FE: build features (registry definitions)
+        J->>ML: make pipeline (impute→scale→encode→estimator)
+        J->>ML: GroupKFold CV / temporal split (seeded)
+        ML-->>J: fold metrics, baseline metrics
+        J->>ML: fit final model on full training partition, evaluate hold-out
+        ML-->>J: metrics, coefficients, (CIs, VIF)
+        J->>FS: save model.joblib
+        J->>DB: UPDATE model(status=succeeded, metrics JSONB, metadata), audit_log
+    end
+    UI->>API: GET /api/v1/models/{model_id}
+    API-->>UI: status + metrics
+    UI-->>A: evaluation page

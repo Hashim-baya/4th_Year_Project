@@ -1,0 +1,25 @@
+flowchart TD
+    s((●)) --> up[Upload CSV]
+    up --> chk{File valid?}
+    chk -- no --> err[Show error] --> s2((◉))
+    chk -- yes --> val[Validate]
+    val --> q{Errors?}
+    q -- yes --> cl[Clean → new version] --> val
+    q -- no --> eda[EDA]
+    eda --> back{Data issue found?}
+    back -- yes --> cl
+    back -- no --> fe[Engineer features]
+    fe --> fork{{fork}}
+    fork --> lr[Train Linear Regression]
+    fork --> lg[Train Logistic Regression]
+    lr --> join{{join}}
+    lg --> join
+    join --> ev[Evaluate vs baselines]
+    ev --> acc{Acceptable?}
+    acc -- no --> fe
+    acc -- yes --> act[Mark models active]
+    act --> pr[Predict scores] & cf[Classify risk]
+    pr --> cmp[Compare schools]
+    cf --> cmp
+    cmp --> rep[Generate report]
+    rep --> e((◉))

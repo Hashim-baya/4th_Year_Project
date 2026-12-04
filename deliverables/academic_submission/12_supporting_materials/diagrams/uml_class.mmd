@@ -1,0 +1,124 @@
+classDiagram
+    direction LR
+    class User {
+      +UUID id
+      +str email
+      +Role role
+      +bool is_active
+    }
+    class Dataset {
+      +UUID id
+      +str name
+      +bool is_synthetic
+      +UUID owner_id
+      +UUID head_version_id
+      +share(user, permission)
+    }
+    class DatasetVersion {
+      +UUID id
+      +int version_no
+      +str sha256
+      +str storage_uri
+      +int n_rows
+      +int n_cols
+      +UUID parent_version_id
+      +load() DataFrame
+    }
+    class ValidationRun {
+      +UUID id
+      +RunStatus status
+      +dict quality_scores
+      +run(df, schema, config)
+    }
+    class ValidationIssue {
+      +str check_code
+      +Severity severity
+      +str column
+      +int affected_count
+      +list sample_rows
+    }
+    class CleaningOperation {
+      <<abstract>>
+      +str op_type
+      +dict params
+      +preview(df) PreviewResult
+      +apply(df) DataFrame
+    }
+    class ImputeOperation
+    class StandardiseCategoryOperation
+    class DeduplicateOperation
+    class TypeCorrectionOperation
+    class OutlierActionOperation
+    class FeatureDefinition {
+      +str name
+      +str formula
+      +list inputs
+      +str availability_timing
+      +bool leakage_flag
+      +compute(df) Series
+    }
+    class FeatureSet {
+      +UUID id
+      +list feature_ids
+    }
+    class ModelConfig {
+      +Task task
+      +str target
+      +list features
+      +SplitStrategy split
+      +int folds
+      +int seed
+      +dict hyperparams
+      +float threshold
+    }
+    class TrainedModel {
+      +UUID id
+      +ModelStatus status
+      +dict metrics
+      +dict coefficients
+      +bool is_active
+      +predict(df)
+    }
+    class PredictionRun {
+      +UUID id
+      +UUID model_id
+      +UUID version_id
+    }
+    class PredictionResult {
+      +str school_id
+      +int academic_year
+      +float predicted_score
+      +float probability
+      +int predicted_class
+      +float actual
+    }
+    class Report {
+      +ReportType type
+      +str storage_uri
+      +dict sources
+    }
+    class AuditLog {
+      +str action
+      +str entity
+      +datetime at
+    }
+
+    User "1" --> "*" Dataset : owns
+    Dataset "1" *-- "1..*" DatasetVersion
+    DatasetVersion "0..1" <-- "*" DatasetVersion : parent
+    DatasetVersion "1" --> "*" ValidationRun
+    ValidationRun "1" *-- "*" ValidationIssue
+    DatasetVersion "1" --> "*" CleaningOperation : produced child via
+    CleaningOperation <|-- ImputeOperation
+    CleaningOperation <|-- StandardiseCategoryOperation
+    CleaningOperation <|-- DeduplicateOperation
+    CleaningOperation <|-- TypeCorrectionOperation
+    CleaningOperation <|-- OutlierActionOperation
+    FeatureSet "*" o-- "*" FeatureDefinition
+    DatasetVersion "1" --> "*" FeatureSet
+    TrainedModel "1" *-- "1" ModelConfig
+    FeatureSet "1" --> "*" TrainedModel
+    TrainedModel "1" --> "*" PredictionRun
+    PredictionRun "1" *-- "*" PredictionResult
+    User "1" --> "*" Report
+    User "1" --> "*" AuditLog

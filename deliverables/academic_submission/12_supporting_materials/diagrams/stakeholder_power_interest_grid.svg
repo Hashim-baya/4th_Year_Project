@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="547.2pt" height="518.4pt" viewBox="0 0 547.2 518.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T02:08:28.039240</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 518.4 
+L 547.2 518.4 
+L 547.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.240273 493.8575 
+L 522.86256 493.8575 
+L 522.86256 25.536328 
+L 24.240273 25.536328 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 273.551417 259.696914 
+L 522.86256 259.696914 
+L 522.86256 25.536328 
+L 273.551417 25.536328 
+z
+" clip-path="url(#p82d33f7632)" style="fill: #e3ecf8; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 24.240273 259.696914 
+L 273.551417 259.696914 
+L 273.551417 25.536328 
+L 24.240273 25.536328 
+z
+" clip-path="url(#p82d33f7632)" style="fill: #eef4e8; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 24.240273 493.8575 
+L 273.551417 493.8575 
+L 273.551417 259.696914 
+L 24.240273 259.696914 
+z
+" clip-path="url(#p82d33f7632)" style="fill: #f4f4f4; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 273.551417 493.8575 
+L 522.86256 493.8575 
+L 522.86256 259.696914 
+L 273.551417 259.696914 
+z
+" clip-path="url(#p82d33f7632)" style="fill: #fbf1e3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <text style="font-size: 10px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: middle" x="273.551417" y="505.137773" transform="rotate(-0 273.551417 505.137773)">Low interest   →   High interest</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_2">
+     <text style="font-size: 10px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: middle" x="18.135586" y="259.696914" transform="rotate(-90 18.135586 259.696914)">Low influence   →   High influence</text>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 24.240273 493.8575 
+L 24.240273 25.536328 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 522.86256 493.8575 
+L 522.86256 25.536328 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 24.240273 493.8575 
+L 522.86256 493.8575 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 24.240273 25.536328 
+L 522.86256 25.536328 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3a4a5e" x="398.206988" y="47.594264" transform="rotate(-0 398.206988 47.594264)">Manage closely</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3a4a5e" x="148.895845" y="47.594264" transform="rotate(-0 148.895845 47.594264)">Keep satisfied</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3a4a5e" x="148.895845" y="477.492923" transform="rotate(-0 148.895845 477.492923)">Monitor</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3a4a5e" x="398.206988" y="477.492923" transform="rotate(-0 398.206988 477.492923)">Keep informed</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mcf5e7ecede" d="M 0 3.24037 
+C 0.859356 3.24037 1.683631 2.898944 2.291288 2.291288 
+C 2.898944 1.683631 3.24037 0.859356 3.24037 0 
+C 3.24037 -0.859356 2.898944 -1.683631 2.291288 -2.291288 
+C 1.683631 -2.898944 0.859356 -3.24037 0 -3.24037 
+C -0.859356 -3.24037 -1.683631 -2.898944 -2.291288 -2.291288 
+C -2.898944 -1.683631 -3.24037 -0.859356 -3.24037 0 
+C -3.24037 0.859356 -2.898944 1.683631 -2.291288 2.291288 
+C -1.683631 2.898944 -0.859356 3.24037 0 3.24037 
+z
+" style="stroke: #ffffff; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="448.069217" y="72.368445" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="323.413645" y="95.784504" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="473.000331" y="166.03268" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="373.275874" y="142.616621" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="398.206988" y="283.112973" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="348.34476" y="259.696914" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="423.138103" y="329.94509" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="373.275874" y="306.529031" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_9">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="223.689188" y="283.112973" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="PathCollection_10">
+    <g clip-path="url(#p82d33f7632)">
+     <use xlink:href="#mcf5e7ecede" x="398.206988" y="423.609324" style="fill: #2f5597; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: middle" x="273.551417" y="19.536328" transform="rotate(-0 273.551417 19.536328)">Stakeholder power vs interest</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: end" x="439.094016" y="72.824262" transform="rotate(-0 439.094016 72.824262)">Academic supervisor</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="332.388847" y="96.240321" transform="rotate(-0 332.388847 96.240321)">Examiners</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: end" x="464.02513" y="166.488409" transform="rotate(-0 464.02513 166.488409)">Planning officers</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="382.251075" y="143.072438" transform="rotate(-0 382.251075 143.072438)">Education administrators</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="407.18219" y="283.56879" transform="rotate(-0 407.18219 283.56879)">Researchers</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="357.319961" y="260.152643" transform="rotate(-0 357.319961 260.152643)">County stakeholders</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="432.113304" y="330.400907" transform="rotate(-0 432.113304 330.400907)">School administrators</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="382.251075" y="306.98476" transform="rotate(-0 382.251075 306.98476)">Data analysts</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="232.664389" y="283.568702" transform="rotate(-0 232.664389 283.568702)">System administrators</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Arial', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; text-anchor: start" x="407.18219" y="424.065141" transform="rotate(-0 407.18219 424.065141)">Learners and communities</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p82d33f7632">
+   <rect x="24.240273" y="25.536328" width="498.622287" height="468.321172"/>
+  </clipPath>
+ </defs>
+</svg>

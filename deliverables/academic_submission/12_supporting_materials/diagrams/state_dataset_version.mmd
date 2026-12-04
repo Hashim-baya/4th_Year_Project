@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Uploaded
+    Uploaded --> Validating : validate
+    Validating --> Validated : success
+    Validating --> ValidationFailed : engine error
+    ValidationFailed --> Validating : retry
+    Validated --> Superseded : cleaning committed (child version created)
+    Validated --> InUse : features / models built
+    InUse --> Superseded : newer version created
+    Superseded --> InUse : reverted to (head moved back)
+    Uploaded --> SoftDeleted : delete
+    Validated --> SoftDeleted : delete
+    InUse --> SoftDeleted : delete (blocked if active model depends on it)
+    SoftDeleted --> [*] : purge after retention period
