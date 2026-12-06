@@ -335,13 +335,7 @@ for i, (n, h, b) in enumerate(outs):
 text(s, 0.6, 6.45, 12.1, 0.45, "Not included: automatic allocation, school rankings, causal effect estimates or claims about real Kenyan schools",
      size=14, italic=True, color=MUTED)
 
-# 14 Next steps ---------------------------------------------------------------------------------
-s = new("Next steps and items for confirmation",
-        notes="Phase C (data science notebooks) can start now. Application development waits for the tested analytics core and the repaired Python environment.")
-card(s, 0.6, 1.5, 5.95, 3.9, "Next steps", "1. Start Phase C: notebook 01 (data understanding)\n2. Structured literature search and full-text reading; Chapter 2 draft\n3. Map the relative-week plan to the academic calendar\n4. Repair the Python 3.12/3.13 environment before application development (T1)", size=15)
-card(s, 6.75, 1.5, 5.95, 3.9, "To confirm with the supervisor / university", "• Egerton University ethics procedure for usability sessions (E1)\n• Report and proposal formatting guidelines (proposed defaults used)\n• Open reference points (Coleman et al., 1966; Harris et al., 2020; SUS source)", size=15)
-
-# 15 Close --------------------------------------------------------------------------------------
+# 14 Close --------------------------------------------------------------------------------------
 s = new(dark=True, notes="Invite questions and comments.")
 text(s, 0.8, 2.3, 11.5, 1.2, "Thank you", size=48, font=HEAD, bold=True, color=WHITE)
 text(s, 0.8, 3.6, 11.5, 0.8, "Questions and comments", size=24, color=ICE)

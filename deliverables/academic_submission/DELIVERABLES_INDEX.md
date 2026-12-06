@@ -30,7 +30,7 @@ The approved documents in `pre_development/`, `dataset/documentation/` and `docs
 
 | Item | File |
 |---|---|
-| Lecturer-ready presentation, 15 slides with speaker notes | [Project_Presentation.pptx](11_presentation/Project_Presentation.pptx) |
+| Lecturer-ready presentation, 14 slides with speaker notes | [Project_Presentation.pptx](11_presentation/Project_Presentation.pptx) |
 | PDF export (exported with Microsoft PowerPoint) | [Project_Presentation.pdf](11_presentation/Project_Presentation.pdf) |
 
 ## 3. Supporting materials (`12_supporting_materials/`)
