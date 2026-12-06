@@ -2,7 +2,7 @@
 
 **Project:** School-Level Performance and Resource Allocation Analytics System (SPRAAS), Egerton University
 **Student:** Hashim Baya Nassoro · **Registration Number:** S13/02928/23
-**Faculty / Department:** Faculty of Science · Department of Computer Science
+**Faculty / Department:** Faculty of Science · Department of Computer Science · **Degree:** BSc Computer Science
 **Supervisor:** Dr. Bosire
 **Prepared:** 2026-12-04, from the supervisor-approved pre-development documentation (branch `pre-development`); identity details added 2026-12-06
 **Status:** documentation only. No application code has been written, and nothing has been deployed.
@@ -66,9 +66,9 @@ These are **proposed formatting defaults**. They are not official Egerton Univer
 
 ## 5. Identity details, signatures and remaining highlighted items
 
-**Identity details.** Every title page, the proposal's and report template's declaration and supervisor's approval pages, the concept note, the project summary, the supervisor review checklist and presentation slide 1 use the confirmed details: Hashim Baya Nassoro, S13/02928/23, Faculty of Science, Department of Computer Science, supervisor Dr. Bosire. They are defined once in `_source/tools/build_docs.py` (title pages) and written in the document sources, so a rebuild keeps them.
+**Identity details.** Every title page, the proposal's and report template's declaration and supervisor's approval pages, the concept note, the project summary, the supervisor review checklist and presentation slide 1 use the confirmed details: Hashim Baya Nassoro, S13/02928/23, Faculty of Science, Department of Computer Science, BSc Computer Science, supervisor Dr. Bosire. They are defined once in `_source/tools/build_docs.py` (title pages) and written in the document sources, so a rebuild keeps them.
 
-**Deliberately omitted (not supplied or not verified):** the degree programme name, a submission date, and any approval date or approval reference. The title-page statements describe the submission as "in partial fulfilment of its [the department's] academic requirements" instead of naming a degree.
+**Deliberately omitted (not supplied or not verified):** a submission date, and any approval date or approval reference. The degree programme (BSc Computer Science) was confirmed on 2026-12-06 and appears on every title page and in the proposal and report statements.
 
 **To be completed by hand on the printed copies:**
 

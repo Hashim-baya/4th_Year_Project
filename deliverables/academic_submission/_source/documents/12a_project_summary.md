@@ -15,6 +15,7 @@ Table: Project summary
 | Title | School-Level Performance and Resource Allocation Analytics System (SPRAAS) |
 | Student | Hashim Baya Nassoro (Registration Number S13/02928/23) |
 | Institution | Department of Computer Science, Faculty of Science, Egerton University |
+| Degree programme | BSc Computer Science |
 | Supervisor | Dr. Bosire |
 | Type | Final-year Computer Science project combining Software Engineering and Data Science |
 | Status | Pre-development complete; scope, objectives, requirements (SRS v1.1), synthetic-dataset approach and underperformance definition approved by the supervisor. No application code has been written |

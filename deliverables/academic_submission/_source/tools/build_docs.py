@@ -52,6 +52,7 @@ REG_NO = "S13/02928/23"
 FACULTY = "Faculty of Science"
 DEPARTMENT = "Department of Computer Science"
 SUPERVISOR = "Dr. Bosire"
+DEGREE = "BSc Computer Science"
 
 MANIFEST = {}
 for d in json.loads((DIAG / "diagram_manifest.json").read_text(encoding="utf-8"))["diagrams"]:
@@ -898,6 +899,7 @@ class Builder:
         block("REGISTRATION NUMBER", REG_NO)
         block("FACULTY", FACULTY.upper())
         block("DEPARTMENT", DEPARTMENT.upper())
+        block("DEGREE PROGRAMME", "BSc " + DEGREE[4:].upper())
         block("PROJECT SUPERVISOR", SUPERVISOR.upper(), after=6)
         if m.get("statement"):
             tp(m["statement"], 11, False, 6, before=40, italic=True)

@@ -2,7 +2,7 @@
 doc_type: Research Project Proposal
 out: 01_project_proposal/Project_Proposal
 chapter_label: yes
-statement: A research project proposal submitted to the Department of Computer Science, Faculty of Science, Egerton University, in partial fulfilment of its academic requirements
+statement: A research project proposal submitted to the Department of Computer Science, Faculty of Science, Egerton University, in partial fulfilment of the requirements for the award of the degree of BSc Computer Science
 ---
 
 # Declaration

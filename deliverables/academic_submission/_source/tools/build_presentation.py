@@ -159,7 +159,7 @@ text(s, 0.8, 1.8, 11.5, 2.0, "School-Level Performance and Resource Allocation A
 text(s, 0.8, 3.9, 11.0, 0.9, "A decision-support system for analysing school resources, predicting performance and flagging schools for review",
      size=18, color=ICE, italic=True)
 text(s, 0.8, 5.0, 11.5, 1.6, ["Presented by: Hashim Baya Nassoro · Registration number S13/02928/23",
-                              "Department of Computer Science · Faculty of Science",
+                              "BSc Computer Science · Department of Computer Science · Faculty of Science",
                               "Supervisor: Dr. Bosire"],
      size=14, color=WHITE)
 
