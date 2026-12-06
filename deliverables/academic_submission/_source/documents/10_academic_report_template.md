@@ -3,7 +3,6 @@ doc_type: Final Year Project Report
 out: 10_academic_report_template/Academic_Report_Template
 chapter_label: yes
 statement: A project report submitted to the Department of Computer Science, Faculty of Science, Egerton University, in partial fulfilment of the requirements for the award of the degree of BSc Computer Science
-version: Report template · Sections highlighted in [square brackets] are to be written after the data science experiments and the system implementation have been completed. No result in this template has been produced yet.
 ---
 
 # Declaration

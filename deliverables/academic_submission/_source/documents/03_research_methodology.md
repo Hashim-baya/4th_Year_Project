@@ -1,7 +1,6 @@
 ---
 doc_type: Research Methodology
 out: 03_research_methodology/Research_Methodology
-version: Document 3 of the academic submission package · Sources: pre_development/02_research, pre_development/07_data_science, dataset/documentation
 ---
 
 # Document Information

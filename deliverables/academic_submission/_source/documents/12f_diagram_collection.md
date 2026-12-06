@@ -1,7 +1,6 @@
 ---
 doc_type: Diagram Collection
 out: 12_supporting_materials/Diagram_Collection
-version: All diagrams rendered from the approved Mermaid and PlantUML sources · Editable sources (.mmd, .puml) and SVG/PDF/PNG exports are in 12_supporting_materials/diagrams
 ---
 
 # About the Diagrams

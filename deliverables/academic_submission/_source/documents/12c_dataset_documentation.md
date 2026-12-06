@@ -1,7 +1,6 @@
 ---
 doc_type: Dataset Documentation and Data Dictionary
 out: 12_supporting_materials/Dataset_Documentation_and_Data_Dictionary
-version: Sources: dataset/documentation (generation report, quality report, data dictionary)
 ---
 
 # Document Information
