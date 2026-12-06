@@ -2,37 +2,41 @@
 doc_type: Final Year Project Report
 out: 10_academic_report_template/Academic_Report_Template
 chapter_label: yes
-statement: A project report submitted to the [[Department — to be confirmed]] in partial fulfilment of the requirements for the award of the degree of [[Degree programme — to be confirmed]] of Egerton University
-version: EDITABLE TEMPLATE · Highlighted text in [square brackets] is a placeholder or an instruction to be replaced. Delete this line before submission.
+statement: A project report submitted to the Department of Computer Science, Faculty of Science, Egerton University, in partial fulfilment of its academic requirements
+version: Report template · Sections highlighted in [square brackets] are to be written after the data science experiments and the system implementation have been completed. No result in this template has been produced yet.
 ---
 
 # Declaration
 
-[[Insert the declaration wording required by the department: a statement that the report is the student's original work and has not been presented for a degree in any other university.]]
+I, **Hashim Baya Nassoro**, Registration Number **S13/02928/23**, hereby declare that this project, titled **School-Level Performance and Resource Allocation Analytics System**, is my original academic work and has been prepared in partial fulfilment of the academic requirements of the Department of Computer Science, Faculty of Science.
 
-Student: [[Student's full name]] Registration number: [[Registration number]]
+I confirm that this work has not been submitted to any other institution for the award of a degree, diploma or other academic qualification. All sources of information used in preparing this work have been appropriately acknowledged and referenced.
 
-Signature: [[to be signed by hand]] Date: [[date]]
+I understand that plagiarism, fabrication of research findings and misrepresentation of information constitute academic misconduct.
 
-# Approval
+**Student Name:** Hashim Baya Nassoro
 
-[[Insert the approval wording required by the department.]]
+**Registration Number:** S13/02928/23
 
-Supervisor: [[Supervisor's name and title]] Signature: [[to be signed by hand]] Date: [[date]]
+Signature: ______________________________ Date: ____________________
 
-# Dedication
+# Supervisor's Approval
 
-[[Optional. Delete this page if not used.]]
+This project report is submitted for academic review under the supervision of Dr. Bosire, Department of Computer Science, Faculty of Science.
+
+**Supervisor:** Dr. Bosire
+
+Signature: ______________________________ Date: ____________________
 
 # Acknowledgements
 
-[[Acknowledge the supervisor, the department and others who supported the project.]]
+I thank my supervisor, Dr. Bosire, for guidance throughout this project, and the Department of Computer Science, Faculty of Science, Egerton University. [[Add any further acknowledgements at the end of the project.]]
 
 # Abstract
 
-[[Write 250–350 words, or the limit set by the department, after the results are available: the problem; the general objective; the methods (design-science research, CRISP-DM, the synthetic dataset, Linear and Logistic Regression, grouped and temporal validation); the key results from Chapter 5; the contribution; and the statement that the data is synthetic, so the results demonstrate the method and the system rather than findings about real Kenyan schools.]]
+[[To be written after the results are available (250–350 words, or the limit set by the department): the problem; the general objective; the methods (design-science research, CRISP-DM, the synthetic dataset, Linear and Logistic Regression, grouped and temporal validation); the key results from Chapter 5; the contribution; and the statement that the data is synthetic, so the results demonstrate the method and the system rather than findings about real Kenyan schools.]]
 
-**Keywords:** [[3–6 keywords]]
+**Keywords:** educational data mining; decision-support system; resource allocation; Linear Regression; Logistic Regression; data quality; synthetic data; SDG 4
 
 ::toc
 ::lof
@@ -185,7 +189,7 @@ Table: Comparison of related systems and studies
 
 ## Conceptual Framework
 
-[[Insert Figure 2.x (12_supporting_materials/diagrams/conceptual_framework.png) and explain it, following CONCEPTUAL_FRAMEWORK.md.]]
+[[To be written: Figure 2.x (12_supporting_materials/diagrams/conceptual_framework.png) and explain it, following CONCEPTUAL_FRAMEWORK.md.]]
 
 ## Summary
 
@@ -346,7 +350,7 @@ Table: Achievement of the specific objectives (to be completed)
 
 # References {-}
 
-[[Insert the APA 7 reference list of the works actually cited in the final report, copied from the verified entries in docs/REFERENCES.md. Include only works that are cited in the text.]]
+[[To be written: the APA 7 reference list of the works actually cited in the final report, copied from the verified entries in docs/REFERENCES.md. Include only works that are cited in the text.]]
 
 ::appendices
 

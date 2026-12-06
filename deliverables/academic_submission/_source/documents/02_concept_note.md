@@ -1,7 +1,7 @@
 ---
 doc_type: Concept Note
 out: 02_concept_note/Concept_Note
-statement: Concept note for a final-year research project, Egerton University
+statement: Concept note for a final-year research project, Department of Computer Science, Faculty of Science, Egerton University
 compact: yes
 ---
 
@@ -11,7 +11,7 @@ compact: yes
 
 **School-Level Performance and Resource Allocation Analytics System** (SPRAAS)
 
-An optional descriptive subtitle, to be used only if the department requires one: *A Regression-Based Decision-Support Platform for Identifying Resource Disparities and Schools at Risk of Underperformance*.
+Prepared by Hashim Baya Nassoro (Registration Number S13/02928/23), Department of Computer Science, Faculty of Science, under the supervision of Dr. Bosire.
 
 # Background
 

@@ -158,8 +158,9 @@ text(s, 0.8, 1.8, 11.5, 2.0, "School-Level Performance and Resource Allocation A
      bold=True, color=WHITE)
 text(s, 0.8, 3.9, 11.0, 0.9, "A decision-support system for analysing school resources, predicting performance and flagging schools for review",
      size=18, color=ICE, italic=True)
-text(s, 0.8, 5.2, 11.0, 1.2, ["Presented by: [Student's full name] · [Registration number]",
-                              "Supervisor: [Supervisor's name and title] · [Faculty and department to be confirmed] · [Date]"],
+text(s, 0.8, 5.0, 11.5, 1.6, ["Presented by: Hashim Baya Nassoro · Registration number S13/02928/23",
+                              "Department of Computer Science · Faculty of Science",
+                              "Supervisor: Dr. Bosire"],
      size=14, color=WHITE)
 
 # 2 Problem -----------------------------------------------------------------------------
@@ -338,7 +339,7 @@ text(s, 0.6, 6.45, 12.1, 0.45, "Not included: automatic allocation, school ranki
 s = new("Next steps and items for confirmation",
         notes="Phase C (data science notebooks) can start now. Application development waits for the tested analytics core and the repaired Python environment.")
 card(s, 0.6, 1.5, 5.95, 3.9, "Next steps", "1. Start Phase C: notebook 01 (data understanding)\n2. Structured literature search and full-text reading; Chapter 2 draft\n3. Map the relative-week plan to the academic calendar\n4. Repair the Python 3.12/3.13 environment before application development (T1)", size=15)
-card(s, 6.75, 1.5, 5.95, 3.9, "To confirm with the supervisor / university", "• Egerton University ethics procedure for usability sessions (E1)\n• Report and proposal formatting guidelines (proposed defaults used)\n• Title-page details and declaration wording\n• Whether to use the optional descriptive subtitle\n• Open reference points (Coleman et al., 1966; Harris et al., 2020; SUS source)", size=15)
+card(s, 6.75, 1.5, 5.95, 3.9, "To confirm with the supervisor / university", "• Egerton University ethics procedure for usability sessions (E1)\n• Report and proposal formatting guidelines (proposed defaults used)\n• Open reference points (Coleman et al., 1966; Harris et al., 2020; SUS source)", size=15)
 
 # 15 Close --------------------------------------------------------------------------------------
 s = new(dark=True, notes="Invite questions and comments.")
@@ -349,7 +350,7 @@ text(s, 0.8, 4.8, 11.5, 0.9, "Synthetic data notice: all data in this project is
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.core_properties.title = "School-Level Performance and Resource Allocation Analytics System — Project Presentation"
-prs.core_properties.author = "[Student's full name]"
+prs.core_properties.author = "Hashim Baya Nassoro"
 prs.core_properties.last_modified_by = ""
 prs.save(OUT)
 print("saved", OUT, count, "slides")
