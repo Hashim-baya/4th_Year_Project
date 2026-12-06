@@ -1,0 +1,40 @@
+# Phase C — Data Science notebooks
+
+> **SYNTHETIC EDUCATIONAL DATA — GENERATED FOR ACADEMIC RESEARCH, DATA SCIENCE EXPERIMENTATION AND SYSTEM DEVELOPMENT.**
+
+These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md §8.0](../pre_development/07_data_science/DATA_SCIENCE_METHODOLOGY.md). They are added one at a time, each after the previous one has been reviewed.
+
+| # | Notebook | Status |
+|---|---|---|
+| 01 | [`01_data_understanding.ipynb`](01_data_understanding.ipynb) | Complete; awaiting review |
+| 02 | `02_data_cleaning.ipynb` | Not started (waits for review of 01) |
+
+## Environment
+
+| Item | Value |
+|---|---|
+| Python used for execution | 3.15.2 (Windows 10) |
+| Packages | Pinned in [`requirements.txt`](requirements.txt) |
+| Random seed | 20251203 (the dataset generator's seed; used only for row sampling in figures) |
+
+**Python version note.** The development-environment plan names Python 3.12 or newer. On the machine where notebook 01 was run, the Python 3.12 installation is damaged: its `python.exe` and `pythonw.exe` are 0-byte files, so Windows reports "not a valid Win32 application". Python 3.13 is not installed. The notebook was therefore executed with the working Python 3.15.2 installation. The damaged 3.12 installation can be repaired with the official installer's **Repair** option; nothing was changed on the system for this notebook.
+
+## Running a notebook
+
+From the repository root, with the packages installed:
+
+```bash
+cd notebooks
+jupyter lab                      # interactive
+# or, non-interactively, re-execute from a clean kernel and save the outputs:
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 01_data_understanding.ipynb
+```
+
+Notebook 01 takes about 3 minutes. It holds the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
+
+## Rules followed
+
+- The raw dataset is read, never written; each notebook verifies its checksum at the start and the end.
+- The reference dataset and the injection log are used only for verification and scoring, never to choose cleaning rules.
+- No imputation, cleaning or model training happens before the notebook whose purpose it is.
+- Results describe synthetic data and must not be presented as Kenyan education statistics. No causal claims are made.
