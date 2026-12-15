@@ -8,6 +8,7 @@ These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md 
 |---|---|---|
 | 01 | [`01_data_understanding.ipynb`](01_data_understanding.ipynb) | Complete; awaiting review |
 | 02 | [`02_data_cleaning.ipynb`](02_data_cleaning.ipynb) | Complete; review decisions implemented (its Section 1.4 and 8.2) |
+| 02b | [`02b_funding_unit_corrections.ipynb`](02b_funding_unit_corrections.ipynb) | Complete; reviewer approval of the five corrections pending (produces `cleaned_v2` from `cleaned_v1`) |
 | 03 | `03_exploratory_analysis.ipynb` | Complete; awaiting review (reads `work/cleaned_v1.parquet` only; writes no files) |
 
 ## Environment
@@ -33,11 +34,13 @@ jupyter lab                      # interactive
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 01_data_understanding.ipynb
 ```
 
-Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes and notebook 03 about 2.5 minutes. Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
+Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes, notebook 02b about 30 seconds and notebook 03 about 2.5 minutes. Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
 
 ## Outputs
 
 Notebook 02 writes to `work/` at the repository root. The cleaned dataset is written twice, as `cleaned_v1.parquet` (the file later notebooks read) and `cleaned_v1.csv`. The two are verified identical, both regenerate byte for byte, and both are left out of git (about 39 MB as CSV); their MD5s are printed in the notebook. The small committed logs are: `cleaning_log_v1.csv`, `category_mappings_v1.csv`, `duplicate_resolution_v1.csv`, `school_id_recovery_v1.csv`, `cleaning_exceptions_v1.csv`, `underperformance_cutoffs_v1.csv`, `label_changes_v1.csv`, `cleaning_scores_v1.csv` and `cleaning_column_agreement_v1.csv`.
+
+Notebook 02b writes `cleaned_v2.parquet` and `cleaned_v2.csv` (also left out of git; MD5s `6ebc594c18b16f45ebaefe24598f95eb` and `2bc4956602165259732954e3b6b05996`). The v2 files are `cleaned_v1` with five cells corrected: two confirmed funding unit errors. The committed log `funding_corrections_v2.csv` records each change. `cleaned_v1` is never modified and remains the baseline (Parquet MD5 `275a9e5a0ffc65f87b5aaedd5df5a89a`, CSV MD5 `7f9a73021ecadf2a4b635309fab966c1`).
 
 ## Rules followed
 
