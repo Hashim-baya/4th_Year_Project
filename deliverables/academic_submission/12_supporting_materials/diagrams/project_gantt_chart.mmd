@@ -1,0 +1,31 @@
+gantt
+    %% third value = end week (dateFormat X)
+    title School Performance & Resource Allocation Analytics — Estimated Plan
+    dateFormat  X
+    axisFormat  W%s
+    section A Research & documentation
+    Proposal, literature review, SRS sign-off      :a1, 0, 4
+    section B Dataset preparation
+    Dataset generation, validation, docs (done)    :done, b1, 0, 1
+    Real-data sourcing decision                    :b2, 1, 4
+    section C Data science research
+    Cleaning & EDA notebooks                       :c1, 4, 7
+    Feature engineering & models                   :c2, 7, 10
+    Evaluation & findings write-up                 :c3, 10, 11
+    section D/E Backend & database
+    Project setup, schema, dataset APIs            :d1, 9, 11
+    Validation & cleaning services                 :d2, 11, 14
+    EDA, features, ML, prediction, reports APIs    :d3, 14, 18
+    section F Frontend
+    Layout, dashboard, dataset pages               :f1, 12, 15
+    Cleaning, EDA, training, prediction, reports UI:f2, 15, 20
+    section G Integration
+    End-to-end integration                         :g1, 18, 21
+    section H Testing
+    System, performance, security, usability tests :h1, 21, 24
+    section I Deployment
+    Deployment & monitoring                        :i1, 23, 25
+    section J Documentation & defence
+    Final report, user manual                      :j1, 22, 29
+    Presentation & defence preparation             :j2, 29, 31
+    Buffer                                         :crit, buf, 29, 32

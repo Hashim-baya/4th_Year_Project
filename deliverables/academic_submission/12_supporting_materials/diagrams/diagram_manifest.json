@@ -1,0 +1,372 @@
+{
+  "renderer": "matplotlib (diagrams.py); nodes, edges and labels parsed from the approved Mermaid/PlantUML sources",
+  "diagrams": [
+    {
+      "name": "stakeholder_power_interest_grid",
+      "source_file": "pre_development/01_project_initiation/STAKEHOLDER_ANALYSIS.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Stakeholder power\u2013interest grid (positions are qualitative judgements).",
+      "files": [
+        "stakeholder_power_interest_grid.mmd",
+        "stakeholder_power_interest_grid.png",
+        "stakeholder_power_interest_grid.svg",
+        "stakeholder_power_interest_grid.pdf"
+      ]
+    },
+    {
+      "name": "conceptual_framework",
+      "source_file": "pre_development/02_research/CONCEPTUAL_FRAMEWORK.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Conceptual framework: school resources (independent variables), context (control variables), the analytical process, the models, the dependent variables and the decision-support outputs.",
+      "files": [
+        "conceptual_framework.mmd",
+        "conceptual_framework.png",
+        "conceptual_framework.svg",
+        "conceptual_framework.pdf"
+      ]
+    },
+    {
+      "name": "project_gantt_chart",
+      "source_file": "pre_development/03_feasibility/PROJECT_TIMELINE.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Project Gantt chart (relative weeks; no calendar dates are assumed).",
+      "files": [
+        "project_gantt_chart.mmd",
+        "project_gantt_chart.png",
+        "project_gantt_chart.svg",
+        "project_gantt_chart.pdf"
+      ]
+    },
+    {
+      "name": "as_is_process",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_ANALYSIS.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Existing problem analysis.",
+      "files": [
+        "as_is_process.mmd",
+        "as_is_process.png",
+        "as_is_process.svg",
+        "as_is_process.pdf"
+      ]
+    },
+    {
+      "name": "functional_decomposition",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_ANALYSIS.md",
+      "block_index": 2,
+      "source_kind": "mermaid",
+      "caption": "Functional decomposition.",
+      "files": [
+        "functional_decomposition.mmd",
+        "functional_decomposition.png",
+        "functional_decomposition.svg",
+        "functional_decomposition.pdf"
+      ]
+    },
+    {
+      "name": "activity_validation_and_cleaning",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_DIAGRAMS.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Activity diagram \u2014 data preparation (validation and cleaning loop).",
+      "files": [
+        "activity_validation_and_cleaning.mmd",
+        "activity_validation_and_cleaning.png",
+        "activity_validation_and_cleaning.svg",
+        "activity_validation_and_cleaning.pdf"
+      ]
+    },
+    {
+      "name": "activity_model_training",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_DIAGRAMS.md",
+      "block_index": 2,
+      "source_kind": "mermaid",
+      "caption": "Activity diagram \u2014 modelling.",
+      "files": [
+        "activity_model_training.mmd",
+        "activity_model_training.png",
+        "activity_model_training.svg",
+        "activity_model_training.pdf"
+      ]
+    },
+    {
+      "name": "state_dataset_version",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_DIAGRAMS.md",
+      "block_index": 3,
+      "source_kind": "mermaid",
+      "caption": "State diagram \u2014 dataset version.",
+      "files": [
+        "state_dataset_version.mmd",
+        "state_dataset_version.png",
+        "state_dataset_version.svg",
+        "state_dataset_version.pdf"
+      ]
+    },
+    {
+      "name": "state_model",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_DIAGRAMS.md",
+      "block_index": 4,
+      "source_kind": "mermaid",
+      "caption": "State diagram \u2014 training job.",
+      "files": [
+        "state_model.mmd",
+        "state_model.png",
+        "state_model.svg",
+        "state_model.pdf"
+      ]
+    },
+    {
+      "name": "system_workflow",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_WORKFLOW.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "End-to-end workflow.",
+      "files": [
+        "system_workflow.mmd",
+        "system_workflow.png",
+        "system_workflow.svg",
+        "system_workflow.pdf"
+      ]
+    },
+    {
+      "name": "workflow_sequence_overview",
+      "source_file": "pre_development/05_system_analysis/SYSTEM_WORKFLOW.md",
+      "block_index": 2,
+      "source_kind": "mermaid",
+      "caption": "Swimlane view (who does what).",
+      "files": [
+        "workflow_sequence_overview.mmd",
+        "workflow_sequence_overview.png",
+        "workflow_sequence_overview.svg",
+        "workflow_sequence_overview.pdf"
+      ]
+    },
+    {
+      "name": "system_architecture",
+      "source_file": "pre_development/06_system_design/ARCHITECTURE_DIAGRAMS.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "System architecture.",
+      "files": [
+        "system_architecture.mmd",
+        "system_architecture.png",
+        "system_architecture.svg",
+        "system_architecture.pdf"
+      ]
+    },
+    {
+      "name": "module_dependency_rules",
+      "source_file": "pre_development/06_system_design/ARCHITECTURE_DIAGRAMS.md",
+      "block_index": 2,
+      "source_kind": "mermaid",
+      "caption": "Back-end module dependency rules.",
+      "files": [
+        "module_dependency_rules.mmd",
+        "module_dependency_rules.png",
+        "module_dependency_rules.svg",
+        "module_dependency_rules.pdf"
+      ]
+    },
+    {
+      "name": "dfd_context_level0",
+      "source_file": "pre_development/06_system_design/DATA_FLOW_DIAGRAMS.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Context-level DFD (Level 0).",
+      "files": [
+        "dfd_context_level0.mmd",
+        "dfd_context_level0.png",
+        "dfd_context_level0.svg",
+        "dfd_context_level0.pdf"
+      ]
+    },
+    {
+      "name": "dfd_level1",
+      "source_file": "pre_development/06_system_design/DATA_FLOW_DIAGRAMS.md",
+      "block_index": 2,
+      "source_kind": "mermaid",
+      "caption": "Level 1 DFD.",
+      "files": [
+        "dfd_level1.mmd",
+        "dfd_level1.png",
+        "dfd_level1.svg",
+        "dfd_level1.pdf"
+      ]
+    },
+    {
+      "name": "entity_relationship_diagram",
+      "source_file": "pre_development/06_system_design/DATABASE_DESIGN.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "ER diagram.",
+      "files": [
+        "entity_relationship_diagram.mmd",
+        "entity_relationship_diagram.png",
+        "entity_relationship_diagram.svg",
+        "entity_relationship_diagram.pdf",
+        "entity_relationship_diagram_detailed.png",
+        "entity_relationship_diagram_detailed.svg",
+        "entity_relationship_diagram_detailed.pdf"
+      ]
+    },
+    {
+      "name": "deployment_view",
+      "source_file": "pre_development/06_system_design/SYSTEM_ARCHITECTURE.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Deployment view (target).",
+      "files": [
+        "deployment_view.mmd",
+        "deployment_view.png",
+        "deployment_view.svg",
+        "deployment_view.pdf"
+      ]
+    },
+    {
+      "name": "uml_use_case",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 1,
+      "source_kind": "plantuml",
+      "caption": "Use case diagram (PlantUML).",
+      "files": [
+        "uml_use_case.puml",
+        "uml_use_case.png",
+        "uml_use_case.svg",
+        "uml_use_case.pdf"
+      ]
+    },
+    {
+      "name": "use_case_mermaid_approximation",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 2,
+      "source_kind": "mermaid",
+      "caption": "Use case diagram (Mermaid approximation).",
+      "files": [
+        "use_case_mermaid_approximation.mmd",
+        "use_case_mermaid_approximation.png",
+        "use_case_mermaid_approximation.svg",
+        "use_case_mermaid_approximation.pdf"
+      ]
+    },
+    {
+      "name": "uml_activity",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 3,
+      "source_kind": "mermaid",
+      "caption": "Activity diagram \u2014 complete analytical workflow.",
+      "files": [
+        "uml_activity.mmd",
+        "uml_activity.png",
+        "uml_activity.svg",
+        "uml_activity.pdf"
+      ]
+    },
+    {
+      "name": "sequence_upload_and_validate",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 4,
+      "source_kind": "mermaid",
+      "caption": "Sequence diagram \u2014 dataset upload and validation.",
+      "files": [
+        "sequence_upload_and_validate.mmd",
+        "sequence_upload_and_validate.png",
+        "sequence_upload_and_validate.svg",
+        "sequence_upload_and_validate.pdf"
+      ]
+    },
+    {
+      "name": "sequence_train_model",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 5,
+      "source_kind": "mermaid",
+      "caption": "Sequence diagram \u2014 model training.",
+      "files": [
+        "sequence_train_model.mmd",
+        "sequence_train_model.png",
+        "sequence_train_model.svg",
+        "sequence_train_model.pdf"
+      ]
+    },
+    {
+      "name": "sequence_predict",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 6,
+      "source_kind": "mermaid",
+      "caption": "Sequence diagram \u2014 prediction and classification.",
+      "files": [
+        "sequence_predict.mmd",
+        "sequence_predict.png",
+        "sequence_predict.svg",
+        "sequence_predict.pdf"
+      ]
+    },
+    {
+      "name": "uml_component",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 7,
+      "source_kind": "mermaid",
+      "caption": "Component diagram.",
+      "files": [
+        "uml_component.mmd",
+        "uml_component.png",
+        "uml_component.svg",
+        "uml_component.pdf"
+      ]
+    },
+    {
+      "name": "uml_class",
+      "source_file": "pre_development/06_system_design/UML_DIAGRAMS.md",
+      "block_index": 8,
+      "source_kind": "mermaid",
+      "caption": "Class diagram (domain and analytics core).",
+      "files": [
+        "uml_class.mmd",
+        "uml_class.png",
+        "uml_class.svg",
+        "uml_class.pdf"
+      ]
+    },
+    {
+      "name": "data_science_workflow",
+      "source_file": "pre_development/07_data_science/DATA_SCIENCE_METHODOLOGY.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Data science research workflow (Phase C). Dashed arrows are iteration paths.",
+      "files": [
+        "data_science_workflow.mmd",
+        "data_science_workflow.png",
+        "data_science_workflow.svg",
+        "data_science_workflow.pdf"
+      ]
+    },
+    {
+      "name": "sitemap",
+      "source_file": "pre_development/08_ui_ux/SITEMAP.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Sitemap.",
+      "files": [
+        "sitemap.mmd",
+        "sitemap.png",
+        "sitemap.svg",
+        "sitemap.pdf"
+      ]
+    },
+    {
+      "name": "dataset_generation_pipeline",
+      "source_file": "dataset/documentation/DATASET_GENERATION_REPORT.md",
+      "block_index": 1,
+      "source_kind": "mermaid",
+      "caption": "Dataset generation pipeline.",
+      "files": [
+        "dataset_generation_pipeline.mmd",
+        "dataset_generation_pipeline.png",
+        "dataset_generation_pipeline.svg",
+        "dataset_generation_pipeline.pdf"
+      ]
+    }
+  ]
+}

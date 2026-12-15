@@ -1,0 +1,41 @@
+flowchart LR
+    subgraph IV["Independent variables: school resources"]
+        T["Teaching resources<br/>• pupil-teacher ratio<br/>• trained-teacher ratio<br/>• teacher availability<br/>• experience"]
+        L["Learning materials<br/>• textbook-to-pupil ratio<br/>• materials adequacy"]
+        I["Infrastructure<br/>• classrooms & condition<br/>• electricity, water, sanitation<br/>• library, labs, ICT<br/>→ infrastructure score"]
+        F["Finance<br/>• funding per pupil<br/>• budget allocation shares"]
+    end
+    subgraph CV["Contextual / control variables"]
+        G["Geography<br/>county, region,<br/>urban/rural, remoteness"]
+        S["School characteristics<br/>level, ownership, type,<br/>enrollment size"]
+        P["Prior performance<br/>(previous-year score)<br/>— forecasting scenario only"]
+    end
+    subgraph MOD["Analytical process: data pipeline"]
+        Q["Data quality<br/>validation & cleaning"]
+        FE["Feature engineering<br/>ratios, composites,<br/>encodings"]
+    end
+    subgraph DV["Dependent variables"]
+        Y["Mean examination score<br/>(continuous)"]
+        U["Underperformance status<br/>(bottom quartile of<br/>year × level cohort)"]
+    end
+    subgraph M["Analytical models"]
+        LR["Linear Regression<br/>→ predicted score"]
+        LG["Logistic Regression<br/>→ risk probability & class"]
+    end
+    subgraph O["Decision-support outputs"]
+        D["Disparity summaries · school comparison ·<br/>risk lists · reports — for HUMAN review"]
+    end
+    UNOBS(["Unobserved factors<br/>leadership, intake, community<br/>(not in data)"])
+
+    T & L & I & F --> Q
+    G & S & P --> Q
+    Q --> FE
+    FE --> LR & LG
+    Y -. "trains" .-> LR
+    U -. "trains" .-> LG
+    LR --> D
+    LG --> D
+    FE --> D
+    UNOBS -. "influence" .-> Y
+    G -. "associated with" .-> T & I & F
+    Y -->|"cohort 25th percentile rule"| U

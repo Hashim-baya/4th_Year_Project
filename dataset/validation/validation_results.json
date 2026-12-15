@@ -1,0 +1,938 @@
+{
+  "checks": [
+    {
+      "dataset": "reference",
+      "section": "Dimensions",
+      "check": "Row count within 50,000-150,000 (+ duplicates for raw)",
+      "status": "PASS",
+      "detail": "100,000 rows x 61 columns",
+      "count": 100000,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Schema",
+      "check": "All schema columns present, no extras",
+      "status": "PASS",
+      "detail": "missing=none; extra=none",
+      "count": null,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Schema",
+      "check": "Column order matches schema",
+      "status": "PASS",
+      "detail": "",
+      "count": null,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Data types",
+      "check": "Numeric columns parse as numbers",
+      "status": "PASS",
+      "detail": "all numeric values parse",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Missing values",
+      "check": "No nulls in non-nullable columns",
+      "status": "PASS",
+      "detail": "none",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Missing values",
+      "check": "Total missing cells",
+      "status": "INFO",
+      "detail": "4,398 cells (0.07%); columns with nulls: 2",
+      "count": 4398,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Duplicates",
+      "check": "Exact duplicate rows",
+      "status": "PASS",
+      "detail": "0 rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Duplicates",
+      "check": "Duplicate (school_id, academic_year) keys",
+      "status": "PASS",
+      "detail": "0 rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Duplicates",
+      "check": "Repeated record_id",
+      "status": "PASS",
+      "detail": "0 rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Valid ranges",
+      "check": "Numeric values within schema ranges",
+      "status": "PASS",
+      "detail": "all in range",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Categorical values",
+      "check": "Categorical values in allowed sets",
+      "status": "PASS",
+      "detail": "all canonical",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Categorical values",
+      "check": "underperformance_status coded 0/1",
+      "status": "PASS",
+      "detail": "0 non-0/1 values",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Identifiers",
+      "check": "Identifier formats (REC-NNNNNNN, SCH-NNNNNN)",
+      "status": "PASS",
+      "detail": "all valid",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Identifiers",
+      "check": "academic_year is a plain 4-digit year",
+      "status": "PASS",
+      "detail": "0 non-standard values",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "male + female = total_enrollment",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "trained_teachers <= total_teachers",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "untrained = total - trained",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "teachers_with_degree <= trained_teachers",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "students_with_special_needs <= total_enrollment",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "classrooms_in_good_condition <= total_classrooms",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "needing_repair = total - good",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "laboratory flag consistent with count",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "library 'No' implies access 'No library'",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "internet requires electricity",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "computer lab requires >= 1 computer",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "total_textbooks = sum of subjects",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "expenditure <= budget",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "infrastructure + materials budget <= budget",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "urban_rural consistent with geographical_location",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "region = region of county",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Logical relationships",
+      "check": "sub_county belongs to county",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "pupil_teacher_ratio = enrollment / teachers",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "textbook_to_pupil_ratio = core books / (3 x enrollment)",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "pupils_per_classroom = enrollment / classrooms",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "funding_per_pupil = budget / enrollment",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "trained_teacher_ratio = trained / total",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "infrastructure_score = documented formula",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "resource_availability_score = documented formula",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "resource_adequacy_indicator matches score band",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Derived variables",
+      "check": "performance_category matches score band",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Panel consistency",
+      "check": "Static attributes constant within school_id",
+      "status": "PASS",
+      "detail": "education_level: 0 schools; school_ownership: 0 schools; county: 0 schools; school_name: 0 schools",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Panel consistency",
+      "check": "previous_year_mean_score equals prior-year score",
+      "status": "PASS",
+      "detail": "0 mismatches among consecutive school-years",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Panel consistency",
+      "check": "enrollment_growth_rate equals year-on-year change",
+      "status": "PASS",
+      "detail": "0 mismatches",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "reference",
+      "section": "Target",
+      "check": "underperformance_status reproduces the cohort 25th-percentile rule",
+      "status": "PASS",
+      "detail": "0 mismatches",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Dimensions",
+      "check": "Row count within 50,000-150,000 (+ duplicates for raw)",
+      "status": "PASS",
+      "detail": "101,000 rows x 61 columns",
+      "count": 101000,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Schema",
+      "check": "All schema columns present, no extras",
+      "status": "PASS",
+      "detail": "missing=none; extra=none",
+      "count": null,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Schema",
+      "check": "Column order matches schema",
+      "status": "PASS",
+      "detail": "",
+      "count": null,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Data types",
+      "check": "Numeric columns parse as numbers",
+      "status": "DETECTED",
+      "detail": "academic_year: 338; total_enrollment: 1010; total_teachers: 201; teacher_experience_average: 202; teacher_availability: 1010; computer_count: 301; sanitation_facilities: 302; textbooks_english: 203; annual_school_budget: 3231; mean_exam_score: 300; underperformance_status: 677",
+      "count": 7775,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Missing values",
+      "check": "No nulls in non-nullable columns",
+      "status": "DETECTED",
+      "detail": "school_id: 202",
+      "count": 202,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Missing values",
+      "check": "Total missing cells",
+      "status": "INFO",
+      "detail": "56,590 cells (0.92%); columns with nulls: 31",
+      "count": 56590,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Duplicates",
+      "check": "Exact duplicate rows",
+      "status": "DETECTED",
+      "detail": "800 rows",
+      "count": 800,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Duplicates",
+      "check": "Duplicate (school_id, academic_year) keys",
+      "status": "DETECTED",
+      "detail": "998 rows",
+      "count": 998,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Duplicates",
+      "check": "Repeated record_id",
+      "status": "DETECTED",
+      "detail": "1,000 rows",
+      "count": 1000,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Valid ranges",
+      "check": "Numeric values within schema ranges",
+      "status": "DETECTED",
+      "detail": "total_enrollment: 62; total_teachers: 80; teacher_experience_average: 153; teacher_availability: 101; computer_count: 102; sanitation_facilities: 101; total_textbooks: 5; annual_school_budget: 31; pupil_teacher_ratio: 80; textbook_to_pupil_ratio: 102; infrastructure_score: 100; mean_exam_score: 100",
+      "count": 1017,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Categorical values",
+      "check": "Categorical values in allowed sets",
+      "status": "DETECTED",
+      "detail": "education_level: 2017; school_type: 2521; school_ownership: 3029; county: 3534; region: 1517; urban_rural: 3022; school_building_condition: 2019; laboratory_available: 4048; library_available: 4042; library_access: 1513; electricity_available: 4047; internet_available: 4038; computer_lab_available: 4043; water_access: 2540; learning_materials_availability: 2024; funding_source_category: 1513; resource_adequacy_indicator: 1009; performance_category: 1012",
+      "count": 47488,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Categorical values",
+      "check": "Non-canonical values fixable by trim + case-folding alone",
+      "status": "INFO",
+      "detail": "26,992 of 47,488; the rest need a mapping table (abbreviations, misspellings, binary codes)",
+      "count": null,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Categorical values",
+      "check": "underperformance_status coded 0/1",
+      "status": "DETECTED",
+      "detail": "1,011 non-0/1 values",
+      "count": 1011,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Identifiers",
+      "check": "Identifier formats (REC-NNNNNNN, SCH-NNNNNN)",
+      "status": "DETECTED",
+      "detail": "school_id: 504",
+      "count": 504,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Identifiers",
+      "check": "academic_year is a plain 4-digit year",
+      "status": "DETECTED",
+      "detail": "605 non-standard values",
+      "count": 605,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "male + female = total_enrollment",
+      "status": "DETECTED",
+      "detail": "668 violating rows",
+      "count": 668,
+      "injected": 500
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "trained_teachers <= total_teachers",
+      "status": "DETECTED",
+      "detail": "425 violating rows",
+      "count": 425,
+      "injected": 300
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "untrained = total - trained",
+      "status": "DETECTED",
+      "detail": "576 violating rows",
+      "count": 576,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "teachers_with_degree <= trained_teachers",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "students_with_special_needs <= total_enrollment",
+      "status": "DETECTED",
+      "detail": "49 violating rows",
+      "count": 49,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "classrooms_in_good_condition <= total_classrooms",
+      "status": "DETECTED",
+      "detail": "299 violating rows",
+      "count": 299,
+      "injected": 300
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "needing_repair = total - good",
+      "status": "DETECTED",
+      "detail": "299 violating rows",
+      "count": 299,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "laboratory flag consistent with count",
+      "status": "DETECTED",
+      "detail": "301 violating rows",
+      "count": 301,
+      "injected": 300
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "library 'No' implies access 'No library'",
+      "status": "DETECTED",
+      "detail": "193 violating rows",
+      "count": 193,
+      "injected": 200
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "internet requires electricity",
+      "status": "DETECTED",
+      "detail": "193 violating rows",
+      "count": 193,
+      "injected": 200
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "computer lab requires >= 1 computer",
+      "status": "DETECTED",
+      "detail": "148 violating rows",
+      "count": 148,
+      "injected": 150
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "total_textbooks = sum of subjects",
+      "status": "DETECTED",
+      "detail": "432 violating rows",
+      "count": 432,
+      "injected": 400
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "expenditure <= budget",
+      "status": "DETECTED",
+      "detail": "363 violating rows",
+      "count": 363,
+      "injected": 300
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "infrastructure + materials budget <= budget",
+      "status": "DETECTED",
+      "detail": "73 violating rows",
+      "count": 73,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "urban_rural consistent with geographical_location",
+      "status": "DETECTED",
+      "detail": "206 violating rows",
+      "count": 206,
+      "injected": 200
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "region = region of county",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Logical relationships",
+      "check": "sub_county belongs to county",
+      "status": "DETECTED",
+      "detail": "291 violating rows",
+      "count": 291,
+      "injected": 300
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "pupil_teacher_ratio = enrollment / teachers",
+      "status": "DETECTED",
+      "detail": "857 violating rows",
+      "count": 857,
+      "injected": 580
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "textbook_to_pupil_ratio = core books / (3 x enrollment)",
+      "status": "DETECTED",
+      "detail": "315 violating rows",
+      "count": 315,
+      "injected": 100
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "pupils_per_classroom = enrollment / classrooms",
+      "status": "DETECTED",
+      "detail": "172 violating rows",
+      "count": 172,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "funding_per_pupil = budget / enrollment",
+      "status": "DETECTED",
+      "detail": "703 violating rows",
+      "count": 703,
+      "injected": 400
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "trained_teacher_ratio = trained / total",
+      "status": "DETECTED",
+      "detail": "576 violating rows",
+      "count": 576,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "infrastructure_score = documented formula",
+      "status": "DETECTED",
+      "detail": "874 violating rows",
+      "count": 874,
+      "injected": 100
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "resource_availability_score = documented formula",
+      "status": "DETECTED",
+      "detail": "759 violating rows",
+      "count": 759,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "resource_adequacy_indicator matches score band",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Derived variables",
+      "check": "performance_category matches score band",
+      "status": "PASS",
+      "detail": "0 violating rows",
+      "count": 0,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Panel consistency",
+      "check": "Static attributes constant within school_id",
+      "status": "DETECTED",
+      "detail": "education_level: 1828 schools; school_ownership: 2628 schools; county: 2753 schools; school_name: 955 schools",
+      "count": 8164,
+      "injected": null
+    },
+    {
+      "dataset": "raw",
+      "section": "Raw vs reference",
+      "check": "Extra rows in raw = inserted duplicates",
+      "status": "INFO",
+      "detail": "1,000 extra rows; record_ids missing from raw: 0",
+      "count": null,
+      "injected": null
+    }
+  ],
+  "target": {
+    "score_describe": {
+      "count": 100000.0,
+      "mean": 51.4,
+      "std": 11.7,
+      "min": 0.0,
+      "25%": 43.42,
+      "50%": 51.32,
+      "75%": 59.3,
+      "max": 96.88
+    },
+    "score_skew": 0.019,
+    "score_histogram": {
+      "0-10": 24,
+      "10-20": 291,
+      "20-30": 2935,
+      "30-40": 13302,
+      "40-50": 28965,
+      "50-60": 31258,
+      "60-70": 17386,
+      "70-80": 5118,
+      "80-90": 698,
+      "90-100": 23
+    },
+    "underperformance_rate": 0.2498,
+    "underperformance_by_year_level": {
+      "Primary": {
+        "2015": 0.25,
+        "2016": 0.25,
+        "2017": 0.25,
+        "2018": 0.249,
+        "2019": 0.25,
+        "2020": 0.25,
+        "2021": 0.25,
+        "2022": 0.25,
+        "2023": 0.25,
+        "2024": 0.25
+      },
+      "Secondary": {
+        "2015": 0.25,
+        "2016": 0.249,
+        "2017": 0.25,
+        "2018": 0.249,
+        "2019": 0.25,
+        "2020": 0.25,
+        "2021": 0.25,
+        "2022": 0.25,
+        "2023": 0.25,
+        "2024": 0.25
+      }
+    },
+    "performance_category": {
+      "Average": 45710,
+      "Good": 31899,
+      "Below average": 16552,
+      "Excellent": 5839
+    }
+  },
+  "models": {
+    "features": [
+      "pupil_teacher_ratio",
+      "textbook_to_pupil_ratio",
+      "pupils_per_classroom",
+      "trained_teacher_ratio",
+      "infrastructure_score",
+      "teacher_availability",
+      "teacher_experience_average",
+      "funding_per_pupil",
+      "total_enrollment",
+      "school_ownership_Public",
+      "urban_rural_Urban",
+      "education_level_Secondary",
+      "region_Coast",
+      "region_Eastern",
+      "region_Nairobi",
+      "region_North Eastern",
+      "region_Nyanza",
+      "region_Rift Valley",
+      "region_Western"
+    ],
+    "n_rows": 100000,
+    "n_groups": 11081,
+    "max_abs_feature_target_corr": {
+      "infrastructure_score": 0.663,
+      "pupil_teacher_ratio": 0.658,
+      "pupils_per_classroom": 0.624,
+      "textbook_to_pupil_ratio": 0.602,
+      "funding_per_pupil": 0.499
+    },
+    "linear_regression_groupkfold": {
+      "R2": 0.6406,
+      "MAE": 5.5971,
+      "RMSE": 7.0114
+    },
+    "mean_baseline_groupkfold": {
+      "R2": -0.0002,
+      "MAE": 9.3605,
+      "RMSE": 11.6968
+    },
+    "logistic_regression_groupkfold": {
+      "ROC_AUC": 0.8931,
+      "precision": 0.579,
+      "recall": 0.8106,
+      "F1": 0.6755,
+      "accuracy": 0.8054
+    },
+    "majority_class_accuracy": 0.7502,
+    "linear_regression_temporal_with_lag": {
+      "R2": 0.7205,
+      "MAE": 4.9245,
+      "train_rows": 65933,
+      "test_rows": 31868
+    }
+  },
+  "injection_log": {
+    "total": 114740,
+    "by_type": {
+      "missing_mcar": 44900,
+      "categorical_variant": 25500,
+      "binary_variant": 21000,
+      "missing_target": 4500,
+      "thousands_separator": 3000,
+      "missing_mar": 2000,
+      "spelling_variant": 1500,
+      "text_in_numeric": 1400,
+      "percent_suffix": 1300,
+      "currency_prefix": 1000,
+      "whitespace_case": 1000,
+      "sum_mismatch": 900,
+      "component_exceeds_total": 900,
+      "stale_derived_value": 900,
+      "exact_duplicate": 800,
+      "year_format": 600,
+      "flag_count_conflict": 500,
+      "identifier_format": 500,
+      "dependency_conflict": 350,
+      "subcounty_county_mismatch": 300,
+      "out_of_range": 300,
+      "sentinel_value": 300,
+      "geo_conflict": 200,
+      "missing_identifier": 200,
+      "conflicting_duplicate": 200,
+      "outlier_unit_error": 160,
+      "outlier_extra_zero": 120,
+      "negative_value": 100,
+      "invalid_ratio": 100,
+      "impossible_zero": 80,
+      "division_by_zero": 80,
+      "outlier_spike": 50
+    }
+  }
+}

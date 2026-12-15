@@ -1,0 +1,1929 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "school_performance_resource_allocation",
+  "declaration": "SYNTHETIC EDUCATIONAL DATA — GENERATED FOR ACADEMIC RESEARCH, DATA SCIENCE EXPERIMENTATION AND SYSTEM DEVELOPMENT.",
+  "record_granularity": "One row = one school in one academic year (school-year observation).",
+  "primary_key": [
+    "school_id",
+    "academic_year"
+  ],
+  "group_key_for_splitting": "school_id",
+  "time_key": "academic_year",
+  "targets": {
+    "regression": "mean_exam_score",
+    "classification": "underperformance_status"
+  },
+  "underperformance_definition": {
+    "rule": "mean_exam_score < 25th percentile of the same academic_year x education_level cohort",
+    "quantile": 0.25,
+    "official_standard": false
+  },
+  "benchmarks_synthetic": {
+    "pupil_teacher_ratio": 40.0,
+    "pupils_per_classroom": 45.0,
+    "pupils_per_sanitation_unit": 30.0,
+    "textbook_to_pupil_ratio": 1.0
+  },
+  "water_access_weights": {
+    "Piped": 1.0,
+    "Borehole": 1.0,
+    "Rainwater harvesting": 0.6,
+    "Water vendor": 0.3,
+    "No source": 0.0
+  },
+  "geography": {
+    "county_region": {
+      "Mombasa": "Coast",
+      "Kwale": "Coast",
+      "Kilifi": "Coast",
+      "Tana River": "Coast",
+      "Lamu": "Coast",
+      "Taita-Taveta": "Coast",
+      "Garissa": "North Eastern",
+      "Wajir": "North Eastern",
+      "Mandera": "North Eastern",
+      "Marsabit": "Eastern",
+      "Isiolo": "Eastern",
+      "Meru": "Eastern",
+      "Tharaka-Nithi": "Eastern",
+      "Embu": "Eastern",
+      "Kitui": "Eastern",
+      "Machakos": "Eastern",
+      "Makueni": "Eastern",
+      "Nyandarua": "Central",
+      "Nyeri": "Central",
+      "Kirinyaga": "Central",
+      "Murang'a": "Central",
+      "Kiambu": "Central",
+      "Turkana": "Rift Valley",
+      "West Pokot": "Rift Valley",
+      "Samburu": "Rift Valley",
+      "Trans Nzoia": "Rift Valley",
+      "Uasin Gishu": "Rift Valley",
+      "Elgeyo-Marakwet": "Rift Valley",
+      "Nandi": "Rift Valley",
+      "Baringo": "Rift Valley",
+      "Laikipia": "Rift Valley",
+      "Nakuru": "Rift Valley",
+      "Narok": "Rift Valley",
+      "Kajiado": "Rift Valley",
+      "Kericho": "Rift Valley",
+      "Bomet": "Rift Valley",
+      "Kakamega": "Western",
+      "Vihiga": "Western",
+      "Bungoma": "Western",
+      "Busia": "Western",
+      "Siaya": "Nyanza",
+      "Kisumu": "Nyanza",
+      "Homa Bay": "Nyanza",
+      "Migori": "Nyanza",
+      "Kisii": "Nyanza",
+      "Nyamira": "Nyanza",
+      "Nairobi": "Nairobi"
+    },
+    "sub_counties": {
+      "Mombasa": [
+        "Mombasa SC-01",
+        "Mombasa SC-02",
+        "Mombasa SC-03"
+      ],
+      "Kwale": [
+        "Kwale SC-01",
+        "Kwale SC-02",
+        "Kwale SC-03",
+        "Kwale SC-04"
+      ],
+      "Kilifi": [
+        "Kilifi SC-01",
+        "Kilifi SC-02",
+        "Kilifi SC-03",
+        "Kilifi SC-04",
+        "Kilifi SC-05"
+      ],
+      "Tana River": [
+        "Tana River SC-01",
+        "Tana River SC-02",
+        "Tana River SC-03",
+        "Tana River SC-04",
+        "Tana River SC-05",
+        "Tana River SC-06"
+      ],
+      "Lamu": [
+        "Lamu SC-01",
+        "Lamu SC-02",
+        "Lamu SC-03",
+        "Lamu SC-04",
+        "Lamu SC-05",
+        "Lamu SC-06",
+        "Lamu SC-07"
+      ],
+      "Taita-Taveta": [
+        "Taita-Taveta SC-01",
+        "Taita-Taveta SC-02",
+        "Taita-Taveta SC-03",
+        "Taita-Taveta SC-04",
+        "Taita-Taveta SC-05",
+        "Taita-Taveta SC-06",
+        "Taita-Taveta SC-07",
+        "Taita-Taveta SC-08"
+      ],
+      "Garissa": [
+        "Garissa SC-01",
+        "Garissa SC-02",
+        "Garissa SC-03"
+      ],
+      "Wajir": [
+        "Wajir SC-01",
+        "Wajir SC-02",
+        "Wajir SC-03",
+        "Wajir SC-04"
+      ],
+      "Mandera": [
+        "Mandera SC-01",
+        "Mandera SC-02",
+        "Mandera SC-03",
+        "Mandera SC-04",
+        "Mandera SC-05"
+      ],
+      "Marsabit": [
+        "Marsabit SC-01",
+        "Marsabit SC-02",
+        "Marsabit SC-03",
+        "Marsabit SC-04",
+        "Marsabit SC-05",
+        "Marsabit SC-06"
+      ],
+      "Isiolo": [
+        "Isiolo SC-01",
+        "Isiolo SC-02",
+        "Isiolo SC-03",
+        "Isiolo SC-04",
+        "Isiolo SC-05",
+        "Isiolo SC-06",
+        "Isiolo SC-07"
+      ],
+      "Meru": [
+        "Meru SC-01",
+        "Meru SC-02",
+        "Meru SC-03",
+        "Meru SC-04",
+        "Meru SC-05",
+        "Meru SC-06",
+        "Meru SC-07",
+        "Meru SC-08"
+      ],
+      "Tharaka-Nithi": [
+        "Tharaka-Nithi SC-01",
+        "Tharaka-Nithi SC-02",
+        "Tharaka-Nithi SC-03"
+      ],
+      "Embu": [
+        "Embu SC-01",
+        "Embu SC-02",
+        "Embu SC-03",
+        "Embu SC-04"
+      ],
+      "Kitui": [
+        "Kitui SC-01",
+        "Kitui SC-02",
+        "Kitui SC-03",
+        "Kitui SC-04",
+        "Kitui SC-05"
+      ],
+      "Machakos": [
+        "Machakos SC-01",
+        "Machakos SC-02",
+        "Machakos SC-03",
+        "Machakos SC-04",
+        "Machakos SC-05",
+        "Machakos SC-06"
+      ],
+      "Makueni": [
+        "Makueni SC-01",
+        "Makueni SC-02",
+        "Makueni SC-03",
+        "Makueni SC-04",
+        "Makueni SC-05",
+        "Makueni SC-06",
+        "Makueni SC-07"
+      ],
+      "Nyandarua": [
+        "Nyandarua SC-01",
+        "Nyandarua SC-02",
+        "Nyandarua SC-03",
+        "Nyandarua SC-04",
+        "Nyandarua SC-05",
+        "Nyandarua SC-06",
+        "Nyandarua SC-07",
+        "Nyandarua SC-08"
+      ],
+      "Nyeri": [
+        "Nyeri SC-01",
+        "Nyeri SC-02",
+        "Nyeri SC-03"
+      ],
+      "Kirinyaga": [
+        "Kirinyaga SC-01",
+        "Kirinyaga SC-02",
+        "Kirinyaga SC-03",
+        "Kirinyaga SC-04"
+      ],
+      "Murang'a": [
+        "Murang'a SC-01",
+        "Murang'a SC-02",
+        "Murang'a SC-03",
+        "Murang'a SC-04",
+        "Murang'a SC-05"
+      ],
+      "Kiambu": [
+        "Kiambu SC-01",
+        "Kiambu SC-02",
+        "Kiambu SC-03",
+        "Kiambu SC-04",
+        "Kiambu SC-05",
+        "Kiambu SC-06"
+      ],
+      "Turkana": [
+        "Turkana SC-01",
+        "Turkana SC-02",
+        "Turkana SC-03",
+        "Turkana SC-04",
+        "Turkana SC-05",
+        "Turkana SC-06",
+        "Turkana SC-07"
+      ],
+      "West Pokot": [
+        "West Pokot SC-01",
+        "West Pokot SC-02",
+        "West Pokot SC-03",
+        "West Pokot SC-04",
+        "West Pokot SC-05",
+        "West Pokot SC-06",
+        "West Pokot SC-07",
+        "West Pokot SC-08"
+      ],
+      "Samburu": [
+        "Samburu SC-01",
+        "Samburu SC-02",
+        "Samburu SC-03"
+      ],
+      "Trans Nzoia": [
+        "Trans Nzoia SC-01",
+        "Trans Nzoia SC-02",
+        "Trans Nzoia SC-03",
+        "Trans Nzoia SC-04"
+      ],
+      "Uasin Gishu": [
+        "Uasin Gishu SC-01",
+        "Uasin Gishu SC-02",
+        "Uasin Gishu SC-03",
+        "Uasin Gishu SC-04",
+        "Uasin Gishu SC-05"
+      ],
+      "Elgeyo-Marakwet": [
+        "Elgeyo-Marakwet SC-01",
+        "Elgeyo-Marakwet SC-02",
+        "Elgeyo-Marakwet SC-03",
+        "Elgeyo-Marakwet SC-04",
+        "Elgeyo-Marakwet SC-05",
+        "Elgeyo-Marakwet SC-06"
+      ],
+      "Nandi": [
+        "Nandi SC-01",
+        "Nandi SC-02",
+        "Nandi SC-03",
+        "Nandi SC-04",
+        "Nandi SC-05",
+        "Nandi SC-06",
+        "Nandi SC-07"
+      ],
+      "Baringo": [
+        "Baringo SC-01",
+        "Baringo SC-02",
+        "Baringo SC-03",
+        "Baringo SC-04",
+        "Baringo SC-05",
+        "Baringo SC-06",
+        "Baringo SC-07",
+        "Baringo SC-08"
+      ],
+      "Laikipia": [
+        "Laikipia SC-01",
+        "Laikipia SC-02",
+        "Laikipia SC-03"
+      ],
+      "Nakuru": [
+        "Nakuru SC-01",
+        "Nakuru SC-02",
+        "Nakuru SC-03",
+        "Nakuru SC-04"
+      ],
+      "Narok": [
+        "Narok SC-01",
+        "Narok SC-02",
+        "Narok SC-03",
+        "Narok SC-04",
+        "Narok SC-05"
+      ],
+      "Kajiado": [
+        "Kajiado SC-01",
+        "Kajiado SC-02",
+        "Kajiado SC-03",
+        "Kajiado SC-04",
+        "Kajiado SC-05",
+        "Kajiado SC-06"
+      ],
+      "Kericho": [
+        "Kericho SC-01",
+        "Kericho SC-02",
+        "Kericho SC-03",
+        "Kericho SC-04",
+        "Kericho SC-05",
+        "Kericho SC-06",
+        "Kericho SC-07"
+      ],
+      "Bomet": [
+        "Bomet SC-01",
+        "Bomet SC-02",
+        "Bomet SC-03",
+        "Bomet SC-04",
+        "Bomet SC-05",
+        "Bomet SC-06",
+        "Bomet SC-07",
+        "Bomet SC-08"
+      ],
+      "Kakamega": [
+        "Kakamega SC-01",
+        "Kakamega SC-02",
+        "Kakamega SC-03"
+      ],
+      "Vihiga": [
+        "Vihiga SC-01",
+        "Vihiga SC-02",
+        "Vihiga SC-03",
+        "Vihiga SC-04"
+      ],
+      "Bungoma": [
+        "Bungoma SC-01",
+        "Bungoma SC-02",
+        "Bungoma SC-03",
+        "Bungoma SC-04",
+        "Bungoma SC-05"
+      ],
+      "Busia": [
+        "Busia SC-01",
+        "Busia SC-02",
+        "Busia SC-03",
+        "Busia SC-04",
+        "Busia SC-05",
+        "Busia SC-06"
+      ],
+      "Siaya": [
+        "Siaya SC-01",
+        "Siaya SC-02",
+        "Siaya SC-03",
+        "Siaya SC-04",
+        "Siaya SC-05",
+        "Siaya SC-06",
+        "Siaya SC-07"
+      ],
+      "Kisumu": [
+        "Kisumu SC-01",
+        "Kisumu SC-02",
+        "Kisumu SC-03",
+        "Kisumu SC-04",
+        "Kisumu SC-05",
+        "Kisumu SC-06",
+        "Kisumu SC-07",
+        "Kisumu SC-08"
+      ],
+      "Homa Bay": [
+        "Homa Bay SC-01",
+        "Homa Bay SC-02",
+        "Homa Bay SC-03"
+      ],
+      "Migori": [
+        "Migori SC-01",
+        "Migori SC-02",
+        "Migori SC-03",
+        "Migori SC-04"
+      ],
+      "Kisii": [
+        "Kisii SC-01",
+        "Kisii SC-02",
+        "Kisii SC-03",
+        "Kisii SC-04",
+        "Kisii SC-05"
+      ],
+      "Nyamira": [
+        "Nyamira SC-01",
+        "Nyamira SC-02",
+        "Nyamira SC-03",
+        "Nyamira SC-04",
+        "Nyamira SC-05",
+        "Nyamira SC-06"
+      ],
+      "Nairobi": [
+        "Nairobi SC-01",
+        "Nairobi SC-02",
+        "Nairobi SC-03",
+        "Nairobi SC-04",
+        "Nairobi SC-05",
+        "Nairobi SC-06",
+        "Nairobi SC-07"
+      ]
+    },
+    "note": "Counties and former-province regions are real names; sub-county labels are synthetic."
+  },
+  "columns": [
+    {
+      "name": "record_id",
+      "data_type": "string",
+      "definition": "Unique identifier of one school-year record in the generated reference data.",
+      "category": "Identification",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": null,
+      "pattern": "^REC-\\d{7}$",
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Unique in the reference dataset",
+        "Exact-duplicate rows in the raw file repeat the record_id"
+      ],
+      "origin": "identifier",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use only for traceability (joining raw rows to the reference/injection log). Never a feature."
+    },
+    {
+      "name": "record_provenance",
+      "data_type": "category",
+      "definition": "Constant provenance marker declaring every row synthetic.",
+      "category": "Identification",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "SYNTHETIC"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Must equal 'SYNTHETIC'"
+      ],
+      "origin": "identifier",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Keep in every derived file so synthetic data cannot be mistaken for real data."
+    },
+    {
+      "name": "school_id",
+      "data_type": "string",
+      "definition": "Stable synthetic school identifier, constant across academic years.",
+      "category": "Identification",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": null,
+      "pattern": "^SCH-\\d{6}$",
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Format SCH-NNNNNN",
+        "(school_id, academic_year) must be unique after de-duplication",
+        "Static school attributes (education_level, county, ownership) should be constant per school_id"
+      ],
+      "origin": "identifier",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Group key for GroupKFold / group-based train-test splitting. Do not use as a predictor."
+    },
+    {
+      "name": "school_name",
+      "data_type": "string",
+      "definition": "Synthetic school name built from invented syllables; any resemblance to a real school is coincidental.",
+      "category": "Identification",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Non-empty",
+        "Constant per school_id"
+      ],
+      "origin": "identifier",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Display only."
+    },
+    {
+      "name": "academic_year",
+      "data_type": "integer",
+      "definition": "Academic (calendar) year of the observation.",
+      "category": "Identification",
+      "unit": "year",
+      "valid_range": {
+        "min": 2015,
+        "max": 2024
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Integer between 2015 and 2024"
+      ],
+      "origin": "identifier",
+      "model_training_use": "conditional",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use for temporal splits and trend analysis. May be included as a numeric trend term; never one-hot encode for forecasting unseen years."
+    },
+    {
+      "name": "education_level",
+      "data_type": "category",
+      "definition": "Level of education offered by the school.",
+      "category": "Identification",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Primary",
+        "Secondary"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "One of allowed values",
+        "Constant per school_id"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "One-hot encode; also used to define underperformance cohorts."
+    },
+    {
+      "name": "school_type",
+      "data_type": "category",
+      "definition": "Residential arrangement of the school.",
+      "category": "Identification",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Day",
+        "Boarding",
+        "Day and Boarding"
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~0.8% missing in raw file (MCAR).",
+      "validation_rules": [
+        "One of allowed values"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "One-hot encode; impute 'Unknown' or mode within education_level."
+    },
+    {
+      "name": "school_ownership",
+      "data_type": "category",
+      "definition": "Ownership/management category.",
+      "category": "Identification",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Public",
+        "Private"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "One of allowed values",
+        "Constant per school_id"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "One-hot encode. Note strong association with funding_per_pupil."
+    },
+    {
+      "name": "county",
+      "data_type": "category",
+      "definition": "Kenyan county in which the school is (synthetically) located.",
+      "category": "Geography",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Mombasa",
+        "Kwale",
+        "Kilifi",
+        "Tana River",
+        "Lamu",
+        "Taita-Taveta",
+        "Garissa",
+        "Wajir",
+        "Mandera",
+        "Marsabit",
+        "Isiolo",
+        "Meru",
+        "Tharaka-Nithi",
+        "Embu",
+        "Kitui",
+        "Machakos",
+        "Makueni",
+        "Nyandarua",
+        "Nyeri",
+        "Kirinyaga",
+        "Murang'a",
+        "Kiambu",
+        "Turkana",
+        "West Pokot",
+        "Samburu",
+        "Trans Nzoia",
+        "Uasin Gishu",
+        "Elgeyo-Marakwet",
+        "Nandi",
+        "Baringo",
+        "Laikipia",
+        "Nakuru",
+        "Narok",
+        "Kajiado",
+        "Kericho",
+        "Bomet",
+        "Kakamega",
+        "Vihiga",
+        "Bungoma",
+        "Busia",
+        "Siaya",
+        "Kisumu",
+        "Homa Bay",
+        "Migori",
+        "Kisii",
+        "Nyamira",
+        "Nairobi"
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~0.4% missing in raw file.",
+      "validation_rules": [
+        "One of the 47 county names",
+        "Must match region via COUNTY_REGION",
+        "sub_county must belong to county"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use for grouping/geographic comparison. As a model feature use target encoding inside CV folds or region instead (47 levels)."
+    },
+    {
+      "name": "sub_county",
+      "data_type": "category",
+      "definition": "SYNTHETIC sub-county label of the form '<County> SC-NN'. Not a real administrative name.",
+      "category": "Geography",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1% missing in raw file.",
+      "validation_rules": [
+        "Must start with the canonical county name",
+        "Must be one of SUB_COUNTIES[county]"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use for drill-down. High cardinality: avoid one-hot in models."
+    },
+    {
+      "name": "region",
+      "data_type": "category",
+      "definition": "Former-province grouping of the county (analytical grouping only; provinces were replaced by counties in 2013).",
+      "category": "Geography",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Central",
+        "Coast",
+        "Eastern",
+        "Nairobi",
+        "North Eastern",
+        "Nyanza",
+        "Rift Valley",
+        "Western"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Must equal COUNTY_REGION[county]"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Low-cardinality geographic feature (8 levels); one-hot encode."
+    },
+    {
+      "name": "geographical_location",
+      "data_type": "category",
+      "definition": "Settlement type of the school's location.",
+      "category": "Geography",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Urban centre",
+        "Peri-urban",
+        "Rural",
+        "Remote rural"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Urban centre / Peri-urban imply urban_rural = Urban",
+        "Rural / Remote rural imply urban_rural = Rural"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "One-hot encode (4 levels) or ordinal (Urban centre > Peri-urban > Rural > Remote rural)."
+    },
+    {
+      "name": "urban_rural",
+      "data_type": "category",
+      "definition": "Binary urban/rural classification.",
+      "category": "Geography",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Urban",
+        "Rural"
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~0.6% missing in raw file.",
+      "validation_rules": [
+        "Consistent with geographical_location"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Redundant with geographical_location; keep only one in linear models to avoid collinearity."
+    },
+    {
+      "name": "total_enrollment",
+      "data_type": "integer",
+      "definition": "Total number of enrolled learners (school-level aggregate).",
+      "category": "Enrollment",
+      "unit": "learners",
+      "valid_range": {
+        "min": 1,
+        "max": 10000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~0.3% missing in raw file.",
+      "validation_rules": [
+        "> 0",
+        "= male_enrollment + female_enrollment"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Core denominator for ratios. Investigate extreme values (10x data-entry errors)."
+    },
+    {
+      "name": "male_enrollment",
+      "data_type": "integer",
+      "definition": "Number of male learners.",
+      "category": "Enrollment",
+      "unit": "learners",
+      "valid_range": {
+        "min": 0,
+        "max": 10000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "male + female = total"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use via female_share if gender balance is analysed."
+    },
+    {
+      "name": "female_enrollment",
+      "data_type": "integer",
+      "definition": "Number of female learners.",
+      "category": "Enrollment",
+      "unit": "learners",
+      "valid_range": {
+        "min": 0,
+        "max": 10000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "male + female = total"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "As above."
+    },
+    {
+      "name": "enrollment_growth_rate",
+      "data_type": "float",
+      "definition": "Percentage change in total enrollment relative to the previous academic year.",
+      "category": "Enrollment",
+      "unit": "%",
+      "valid_range": {
+        "min": -90,
+        "max": 500
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "Structurally missing in a school's opening year (no previous enrollment).",
+      "validation_rules": [
+        "= 100*(enr_t - enr_{t-1})/enr_{t-1}"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Feature with care; impute structural nulls with 0 plus an indicator 'is_new_school'."
+    },
+    {
+      "name": "students_with_special_needs",
+      "data_type": "integer",
+      "definition": "Aggregate count of learners with identified special needs (no individual data).",
+      "category": "Enrollment",
+      "unit": "learners",
+      "valid_range": {
+        "min": 0,
+        "max": 10000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~5% missing in raw file (MCAR).",
+      "validation_rules": [
+        "<= total_enrollment"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Feature as share of enrollment; impute median share."
+    },
+    {
+      "name": "total_teachers",
+      "data_type": "integer",
+      "definition": "Number of teachers in post.",
+      "category": "Teaching resources",
+      "unit": "teachers",
+      "valid_range": {
+        "min": 1,
+        "max": 500
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~0.5% missing in raw file.",
+      "validation_rules": [
+        ">= 1",
+        "= trained_teachers + untrained_teachers"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Component of pupil_teacher_ratio."
+    },
+    {
+      "name": "trained_teachers",
+      "data_type": "integer",
+      "definition": "Teachers holding a recognised teaching qualification.",
+      "category": "Teaching resources",
+      "unit": "teachers",
+      "valid_range": {
+        "min": 0,
+        "max": 500
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1% missing in raw file.",
+      "validation_rules": [
+        "<= total_teachers"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use via trained_teacher_ratio."
+    },
+    {
+      "name": "untrained_teachers",
+      "data_type": "integer",
+      "definition": "Teachers without a recognised teaching qualification.",
+      "category": "Teaching resources",
+      "unit": "teachers",
+      "valid_range": {
+        "min": 0,
+        "max": 500
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "= total_teachers - trained_teachers"
+      ],
+      "origin": "derived",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Redundant (perfectly collinear with total and trained). Exclude from linear models."
+    },
+    {
+      "name": "teachers_with_degree",
+      "data_type": "integer",
+      "definition": "Aggregate count of teachers holding a bachelor's degree or higher (qualification distribution).",
+      "category": "Teaching resources",
+      "unit": "teachers",
+      "valid_range": {
+        "min": 0,
+        "max": 500
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~3% missing in raw file.",
+      "validation_rules": [
+        "<= trained_teachers"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use as share of total teachers."
+    },
+    {
+      "name": "teacher_experience_average",
+      "data_type": "float",
+      "definition": "Mean years of teaching experience of staff.",
+      "category": "Teaching resources",
+      "unit": "years",
+      "valid_range": {
+        "min": 0,
+        "max": 40
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~4% missing (MCAR) in raw file.",
+      "validation_rules": [
+        "0 <= value <= 40"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Feature; impute median by education_level."
+    },
+    {
+      "name": "teacher_availability",
+      "data_type": "float",
+      "definition": "Average percentage of scheduled teaching days on which teachers were present.",
+      "category": "Teaching resources",
+      "unit": "%",
+      "valid_range": {
+        "min": 0,
+        "max": 100
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~2% missing in raw file.",
+      "validation_rules": [
+        "0 <= value <= 100"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Feature."
+    },
+    {
+      "name": "total_classrooms",
+      "data_type": "integer",
+      "definition": "Number of classrooms in use.",
+      "category": "Infrastructure",
+      "unit": "classrooms",
+      "valid_range": {
+        "min": 1,
+        "max": 300
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~0.8% missing in raw file.",
+      "validation_rules": [
+        ">= 1",
+        "= classrooms_in_good_condition + classrooms_needing_repair"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Component of pupils_per_classroom."
+    },
+    {
+      "name": "classrooms_in_good_condition",
+      "data_type": "integer",
+      "definition": "Classrooms assessed as in good condition.",
+      "category": "Infrastructure",
+      "unit": "classrooms",
+      "valid_range": {
+        "min": 0,
+        "max": 300
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "<= total_classrooms"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use via good-classroom share (inside infrastructure_score)."
+    },
+    {
+      "name": "classrooms_needing_repair",
+      "data_type": "integer",
+      "definition": "Classrooms needing repair.",
+      "category": "Infrastructure",
+      "unit": "classrooms",
+      "valid_range": {
+        "min": 0,
+        "max": 300
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "= total_classrooms - classrooms_in_good_condition"
+      ],
+      "origin": "derived",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Redundant with the two columns above."
+    },
+    {
+      "name": "school_building_condition",
+      "data_type": "category",
+      "definition": "Overall building condition rating.",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Good",
+        "Fair",
+        "Poor"
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1.5% missing in raw file.",
+      "validation_rules": [
+        "One of allowed values"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Ordinal encode Poor=0, Fair=1, Good=2."
+    },
+    {
+      "name": "laboratory_available",
+      "data_type": "category",
+      "definition": "Whether the school has at least one science laboratory.",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Yes",
+        "No"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "'No' implies laboratory_count = 0",
+        "'Yes' implies laboratory_count >= 1"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Binary encode."
+    },
+    {
+      "name": "laboratory_count",
+      "data_type": "integer",
+      "definition": "Number of science laboratories.",
+      "category": "Infrastructure",
+      "unit": "laboratories",
+      "valid_range": {
+        "min": 0,
+        "max": 20
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Consistent with laboratory_available"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Feature or use the flag only."
+    },
+    {
+      "name": "library_available",
+      "data_type": "category",
+      "definition": "Whether the school has a library.",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Yes",
+        "No"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "'No' implies library_access = 'No library'"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Binary encode."
+    },
+    {
+      "name": "library_access",
+      "data_type": "category",
+      "definition": "Level of learner access to library resources.",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "No library",
+        "Limited",
+        "Full"
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1% missing in raw file.",
+      "validation_rules": [
+        "'No library' iff library_available = 'No'"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Ordinal encode."
+    },
+    {
+      "name": "electricity_available",
+      "data_type": "category",
+      "definition": "Whether the school has electricity (grid or off-grid).",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Yes",
+        "No"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "'No' implies internet_available = 'No'",
+        "'No' implies computer_lab_available = 'No'"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Binary encode."
+    },
+    {
+      "name": "internet_available",
+      "data_type": "category",
+      "definition": "Whether the school has internet connectivity.",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Yes",
+        "No"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "'Yes' requires electricity_available = 'Yes'"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Binary encode."
+    },
+    {
+      "name": "computer_count",
+      "data_type": "integer",
+      "definition": "Number of working computers for learners.",
+      "category": "Infrastructure",
+      "unit": "computers",
+      "valid_range": {
+        "min": 0,
+        "max": 1000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~3% missing in raw file.",
+      "validation_rules": [
+        ">= 0",
+        ">= 1 when computer_lab_available = 'Yes'"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Feature (log1p) or per-pupil ratio."
+    },
+    {
+      "name": "computer_lab_available",
+      "data_type": "category",
+      "definition": "Whether the school has a computer laboratory.",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Yes",
+        "No"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "'Yes' requires computer_count >= 1 and electricity"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Binary encode."
+    },
+    {
+      "name": "sanitation_facilities",
+      "data_type": "integer",
+      "definition": "Number of usable toilet/latrine units.",
+      "category": "Infrastructure",
+      "unit": "units",
+      "valid_range": {
+        "min": 0,
+        "max": 1000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1.5% missing in raw file.",
+      "validation_rules": [
+        ">= 0"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use via pupils-per-unit adequacy (inside infrastructure_score)."
+    },
+    {
+      "name": "water_access",
+      "data_type": "category",
+      "definition": "Main source of water at the school.",
+      "category": "Infrastructure",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Piped",
+        "Borehole",
+        "Rainwater harvesting",
+        "Water vendor",
+        "No source"
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~2% missing in raw file.",
+      "validation_rules": [
+        "One of allowed values"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "One-hot or weighted (see infrastructure_score)."
+    },
+    {
+      "name": "total_textbooks",
+      "data_type": "integer",
+      "definition": "Total textbooks held (sum of the four subject columns).",
+      "category": "Learning materials",
+      "unit": "books",
+      "valid_range": {
+        "min": 0,
+        "max": 200000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "= mathematics + english + science + other"
+      ],
+      "origin": "derived",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Redundant; use textbook_to_pupil_ratio."
+    },
+    {
+      "name": "textbooks_mathematics",
+      "data_type": "integer",
+      "definition": "Mathematics textbooks.",
+      "category": "Learning materials",
+      "unit": "books",
+      "valid_range": {
+        "min": 0,
+        "max": 50000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        ">= 0"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Component of textbook_to_pupil_ratio."
+    },
+    {
+      "name": "textbooks_english",
+      "data_type": "integer",
+      "definition": "English textbooks.",
+      "category": "Learning materials",
+      "unit": "books",
+      "valid_range": {
+        "min": 0,
+        "max": 50000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        ">= 0"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "As above."
+    },
+    {
+      "name": "textbooks_science",
+      "data_type": "integer",
+      "definition": "Science textbooks.",
+      "category": "Learning materials",
+      "unit": "books",
+      "valid_range": {
+        "min": 0,
+        "max": 50000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~2% missing in raw file.",
+      "validation_rules": [
+        ">= 0"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "As above."
+    },
+    {
+      "name": "textbooks_other_subjects",
+      "data_type": "integer",
+      "definition": "Textbooks for all other subjects combined.",
+      "category": "Learning materials",
+      "unit": "books",
+      "valid_range": {
+        "min": 0,
+        "max": 150000
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~2.5% missing in raw file.",
+      "validation_rules": [
+        ">= 0"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Descriptive."
+    },
+    {
+      "name": "learning_materials_availability",
+      "data_type": "category",
+      "definition": "Self-reported adequacy of learning materials.",
+      "category": "Learning materials",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Adequate",
+        "Partially adequate",
+        "Inadequate"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "One of allowed values"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Ordinal encode."
+    },
+    {
+      "name": "funding_source_category",
+      "data_type": "category",
+      "definition": "Principal funding source.",
+      "category": "Finance",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Government",
+        "Government and community",
+        "Donor supported",
+        "Fees",
+        "Fees and sponsorship"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Public schools are expected to have a Government/Donor category (warning-level rule)"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "One-hot encode; collinear with ownership."
+    },
+    {
+      "name": "annual_school_budget",
+      "data_type": "float",
+      "definition": "Total annual school budget (SYNTHETIC values, nominal).",
+      "category": "Finance",
+      "unit": "KES",
+      "valid_range": {
+        "min": 1,
+        "max": 10000000000.0
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~2% missing; Missing At Random — 3x more likely for private schools.",
+      "validation_rules": [
+        "> 0",
+        ">= annual_resource_expenditure",
+        ">= infrastructure_budget + learning_materials_budget"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use via funding_per_pupil; log-transform."
+    },
+    {
+      "name": "annual_resource_expenditure",
+      "data_type": "float",
+      "definition": "Annual expenditure on resources (SYNTHETIC).",
+      "category": "Finance",
+      "unit": "KES",
+      "valid_range": {
+        "min": 0,
+        "max": 10000000000.0
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~2.5% missing.",
+      "validation_rules": [
+        "<= annual_school_budget"
+      ],
+      "origin": "original",
+      "model_training_use": "conditional",
+      "target_leakage_risk": "low",
+      "recommended_handling": "Recorded at year end; exclude when predicting the same year's results at the start of the year."
+    },
+    {
+      "name": "infrastructure_budget",
+      "data_type": "float",
+      "definition": "Budget allocated to infrastructure (SYNTHETIC).",
+      "category": "Finance",
+      "unit": "KES",
+      "valid_range": {
+        "min": 0,
+        "max": 10000000000.0
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~3% missing.",
+      "validation_rules": [
+        "<= annual_school_budget"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use as share of budget."
+    },
+    {
+      "name": "learning_materials_budget",
+      "data_type": "float",
+      "definition": "Budget allocated to learning materials (SYNTHETIC).",
+      "category": "Finance",
+      "unit": "KES",
+      "valid_range": {
+        "min": 0,
+        "max": 10000000000.0
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~3% missing.",
+      "validation_rules": [
+        "<= annual_school_budget"
+      ],
+      "origin": "original",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use as share of budget."
+    },
+    {
+      "name": "pupil_teacher_ratio",
+      "data_type": "float",
+      "definition": "total_enrollment / total_teachers.",
+      "category": "Derived indicators",
+      "unit": "learners per teacher",
+      "valid_range": {
+        "min": 0.5,
+        "max": 300
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1.5% missing in raw file.",
+      "validation_rules": [
+        "= total_enrollment / total_teachers (tolerance 0.01)"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Recompute from cleaned components rather than trusting the supplied value."
+    },
+    {
+      "name": "textbook_to_pupil_ratio",
+      "data_type": "float",
+      "definition": "(textbooks_mathematics + textbooks_english + textbooks_science) / (3 * total_enrollment): core-subject books per learner per subject.",
+      "category": "Derived indicators",
+      "unit": "books per learner per subject",
+      "valid_range": {
+        "min": 0,
+        "max": 10
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Recomputable from components"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Recompute after cleaning."
+    },
+    {
+      "name": "pupils_per_classroom",
+      "data_type": "float",
+      "definition": "total_enrollment / total_classrooms.",
+      "category": "Derived indicators",
+      "unit": "learners per classroom",
+      "valid_range": {
+        "min": 0.5,
+        "max": 500
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Recomputable from components"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Recompute after cleaning."
+    },
+    {
+      "name": "funding_per_pupil",
+      "data_type": "float",
+      "definition": "annual_school_budget / total_enrollment.",
+      "category": "Derived indicators",
+      "unit": "KES per learner",
+      "valid_range": {
+        "min": 0,
+        "max": 10000000.0
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "Missing where the budget is missing.",
+      "validation_rules": [
+        "= annual_school_budget / total_enrollment"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Log-transform; dominated by ownership — consider within-ownership standardisation."
+    },
+    {
+      "name": "trained_teacher_ratio",
+      "data_type": "float",
+      "definition": "trained_teachers / total_teachers.",
+      "category": "Derived indicators",
+      "unit": "proportion",
+      "valid_range": {
+        "min": 0,
+        "max": 1
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "0 <= value <= 1"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Recompute after cleaning."
+    },
+    {
+      "name": "infrastructure_score",
+      "data_type": "float",
+      "definition": "Composite 0-100: 25*good_classroom_share + 15*electricity + 15*water_weight + 15*min(1, 30*sanitation/enrollment) + 10*library + 10*laboratory + 5*internet + 5*computer_lab.",
+      "category": "Derived indicators",
+      "unit": "score (0-100)",
+      "valid_range": {
+        "min": 0,
+        "max": 100
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1% missing in raw file.",
+      "validation_rules": [
+        "0 <= value <= 100",
+        "Recomputable from components"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Recompute from cleaned components. Avoid entering it together with all its components in one linear model."
+    },
+    {
+      "name": "resource_availability_score",
+      "data_type": "float",
+      "definition": "Composite 0-100: 25*min(1, 40/PTR) + 25*min(1, textbook_to_pupil_ratio) + 25*min(1, 45/pupils_per_classroom) + 25*trained_teacher_ratio.",
+      "category": "Derived indicators",
+      "unit": "score (0-100)",
+      "valid_range": {
+        "min": 0,
+        "max": 100
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "0 <= value <= 100"
+      ],
+      "origin": "derived",
+      "model_training_use": "feature",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Use either the composite or its components in a given model, not both."
+    },
+    {
+      "name": "resource_adequacy_indicator",
+      "data_type": "category",
+      "definition": "Band of resource_availability_score: Adequate (>= 85), Moderate (70-84.99), Inadequate (< 70). Bands are synthetic analytical cut-offs chosen from the score distribution, not official norms.",
+      "category": "Derived indicators",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Adequate",
+        "Moderate",
+        "Inadequate"
+      ],
+      "pattern": null,
+      "nullable": false,
+      "null_note": "",
+      "validation_rules": [
+        "Consistent with resource_availability_score"
+      ],
+      "origin": "derived",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "none",
+      "recommended_handling": "Reporting/disparity label; redundant with the score in models."
+    },
+    {
+      "name": "previous_year_mean_score",
+      "data_type": "float",
+      "definition": "mean_exam_score of the same school in the previous academic year.",
+      "category": "Academic performance",
+      "unit": "score (0-100)",
+      "valid_range": {
+        "min": 0,
+        "max": 100
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "Structurally missing in a school's opening year; ~1% additional MCAR missing in raw file.",
+      "validation_rules": [
+        "Equals the previous year's mean_exam_score for the same school (reference data)"
+      ],
+      "origin": "original",
+      "model_training_use": "conditional",
+      "target_leakage_risk": "low",
+      "recommended_handling": "Legitimate for forecasting already-observed schools (temporal split). Exclude when the research question is generalisation to unseen schools or purely resource-based explanation."
+    },
+    {
+      "name": "mean_exam_score",
+      "data_type": "float",
+      "definition": "SYNTHETIC standardised mean examination score on a 0-100 scale. Not equivalent to any national examination grading system.",
+      "category": "Academic performance",
+      "unit": "score (0-100)",
+      "valid_range": {
+        "min": 0,
+        "max": 100
+      },
+      "allowed_values": null,
+      "pattern": null,
+      "nullable": true,
+      "null_note": "~1.5% missing in raw file (target missing).",
+      "validation_rules": [
+        "0 <= value <= 100"
+      ],
+      "origin": "target",
+      "model_training_use": "target",
+      "target_leakage_risk": "high",
+      "recommended_handling": "Linear Regression target. Rows with a missing target are excluded from supervised training (not imputed)."
+    },
+    {
+      "name": "performance_category",
+      "data_type": "category",
+      "definition": "Band of mean_exam_score: Excellent (>= 70), Good (55-69.99), Average (40-54.99), Below average (< 40).",
+      "category": "Academic performance",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        "Excellent",
+        "Good",
+        "Average",
+        "Below average"
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "Missing when mean_exam_score is missing.",
+      "validation_rules": [
+        "Consistent with mean_exam_score"
+      ],
+      "origin": "derived",
+      "model_training_use": "exclude",
+      "target_leakage_risk": "high",
+      "recommended_handling": "Descriptive only. NEVER a predictor (direct function of the target)."
+    },
+    {
+      "name": "underperformance_status",
+      "data_type": "integer",
+      "definition": "1 if mean_exam_score is below the 25th percentile of its (academic_year, education_level) cohort, else 0. A SYNTHETIC analytical definition, not an official designation.",
+      "category": "Classification target",
+      "unit": "—",
+      "valid_range": {
+        "min": null,
+        "max": null
+      },
+      "allowed_values": [
+        0,
+        1
+      ],
+      "pattern": null,
+      "nullable": true,
+      "null_note": "Missing when mean_exam_score is missing.",
+      "validation_rules": [
+        "Consistent with the cohort 25th percentile of mean_exam_score"
+      ],
+      "origin": "target",
+      "model_training_use": "target",
+      "target_leakage_risk": "high",
+      "recommended_handling": "Logistic Regression target. Never use mean_exam_score, performance_category or this column as inputs when predicting it."
+    }
+  ]
+}

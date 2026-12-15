@@ -1,0 +1,16 @@
+flowchart TD
+    start((Start)) --> sel[Select dataset version]
+    sel --> val[Run validation]
+    val --> res{Errors in<br/>analysis columns?}
+    res -- No --> warn{Warnings to<br/>address?}
+    res -- Yes --> pick[Choose cleaning operation]
+    warn -- No --> done((Ready for EDA))
+    warn -- Yes --> pick
+    pick --> prev[Preview affected rows]
+    prev --> ok{Accept?}
+    ok -- No --> pick
+    ok -- Yes --> queue[Add to pending list]
+    queue --> more{More operations?}
+    more -- Yes --> pick
+    more -- No --> commit[Commit → new version + log]
+    commit --> val

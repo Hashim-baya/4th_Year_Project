@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Queued
+    Queued --> Running
+    Running --> Succeeded
+    Running --> Failed
+    Failed --> Queued : retry
+    Succeeded --> Active : mark active
+    Active --> Archived : another model marked active
+    Succeeded --> Archived : archive

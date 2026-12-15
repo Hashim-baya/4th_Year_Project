@@ -1,0 +1,12 @@
+flowchart LR
+    AN[Analyst]
+    VW[Viewer]
+    AD[Administrator]
+    SYS((0<br/>School Performance &<br/>Resource Allocation<br/>Analytics System))
+
+    AN -- "CSV dataset, metadata,<br/>cleaning choices, feature &<br/>model configurations, report requests" --> SYS
+    SYS -- "inspection & validation results, cleaned data,<br/>EDA charts, model metrics, predictions,<br/>risk flags, comparisons, reports" --> AN
+    VW -- "view / filter requests,<br/>report requests" --> SYS
+    SYS -- "dashboards, comparisons,<br/>prediction views, PDF/CSV reports" --> VW
+    AD -- "user & role changes,<br/>settings" --> SYS
+    SYS -- "user lists, audit log,<br/>system status" --> AD

@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor U as Analyst/Viewer
+    participant UI as UI
+    participant API as FastAPI /predictions
+    participant PS as PredictionService
+    participant FS as FileStore
+    participant DB as PostgreSQL
+
+    U->>UI: select dataset version + model (or active model)
+    UI->>API: POST /api/v1/predictions {version_id, model_id}
+    API->>PS: run_prediction(...)
+    PS->>DB: load model metadata (features, task, threshold)
+    PS->>FS: load model.joblib + version parquet
+    PS->>PS: check required features, compute features, extrapolation check
+    alt missing features
+        PS-->>API: 422 missing columns
+    else ok
+        PS->>PS: predict (score) or predict_proba + threshold (class)
+        PS->>DB: INSERT prediction_run, bulk INSERT prediction_results
+        PS-->>API: run summary
+        API-->>UI: 201 {run_id, summary}
+        UI->>API: GET /api/v1/predictions/{run_id}/results?page=1&sort=-probability
+        API-->>UI: paginated results + metrics + limitations text
+        UI-->>U: ranked list / predicted vs actual
+    end

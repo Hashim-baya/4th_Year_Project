@@ -1,0 +1,10 @@
+flowchart LR
+    A["Static school attributes<br/>+ latent quality q, hidden<br/>+ latent resource index r"] --> B["Annual panel simulation<br/>vectorised over schools"]
+    B --> C[Derived indicators<br/>documented formulas]
+    C --> D[Exam score =<br/>resources + hidden factors + noise]
+    D --> E[Flatten active school-years,<br/>trim to N, define label]
+    E --> F[(Reference CSV)]
+    F --> G[Inject 32 issue types<br/>each cell ≤ 1 issue]
+    G --> H[Insert duplicates<br/>at random positions]
+    H --> I[(Raw CSV)]
+    G --> J[(Injection log)]

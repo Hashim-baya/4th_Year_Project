@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    actor A as Analyst
+    participant UI as Next.js UI
+    participant API as FastAPI /datasets
+    participant DS as DatasetService
+    participant FS as FileStore
+    participant DB as PostgreSQL
+    participant VS as ValidationService
+    participant VC as Validation core
+
+    A->>UI: choose file + metadata
+    UI->>API: POST /api/v1/datasets (multipart)
+    API->>API: auth + role check, size/type check
+    API->>DS: create_dataset(file, meta, user)
+    DS->>DS: parse CSV (sandboxed), detect encoding/delimiter, PII-column scan
+    alt parse or PII failure
+        DS-->>API: ValidationError
+        API-->>UI: 422 {error}
+        UI-->>A: show reason
+    else ok
+        DS->>FS: write version_1.parquet (+ SHA-256)
+        DS->>DB: INSERT dataset, dataset_version, audit_log
+        DS-->>API: dataset + version summary
+        API-->>UI: 201 Created
+        UI-->>A: inspection view
+    end
+    A->>UI: click Validate
+    UI->>API: POST /api/v1/versions/{vid}/validations
+    API->>VS: start_validation(vid, config)
+    VS->>DB: INSERT validation_run(status=running)
+    VS-->>API: run_id
+    API-->>UI: 202 Accepted {run_id}
+    VS->>FS: read version parquet
+    VS->>VC: run checks(df, schema, config)
+    VC-->>VS: issues + quality scores
+    VS->>DB: INSERT validation_issues, UPDATE run(status=completed)
+    loop poll every 2 s (or SSE)
+        UI->>API: GET /api/v1/validations/{run_id}
+        API-->>UI: status / results
+    end
+    UI-->>A: validation summary & issue list
