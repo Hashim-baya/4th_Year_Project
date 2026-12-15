@@ -1,4 +1,4 @@
-# Phase C notebooks: package versions used to execute 01_data_understanding.ipynb
+# Phase C notebooks: package versions used to execute the notebooks (01 and 02)
 # (Python 3.15.2, Windows 10). Install into a project virtual environment:
 #   python -m venv .venv
 #   .venv\Scripts\activate          (Windows)   |   source .venv/bin/activate   (Linux/macOS)
@@ -14,3 +14,4 @@ jupyterlab==4.6.6
 ipykernel==7.4.0
 nbformat==5.11.1
 nbconvert==7.17.2
+pyarrow==26.0.1          # Parquet output (notebook 02 onwards)

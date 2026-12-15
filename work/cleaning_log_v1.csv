@@ -19,9 +19,8 @@ S07,Recover/align region from county,region,modal region of each county,2,cells,
 S08,Recover blank school_id by unique name,school_id,unique name,146,cells,100200,100200
 S08,Recover blank school_id by name + level/county/ownership + free year,school_id,name + level/county/ownership + free year,55,cells,100200,100200
 S08,"Blank school_id that cannot be recovered (left missing, row kept)",school_id,no unique candidate,0,cells,100200,100200
-S09,Resolve conflicting key duplicate: R1 keep the copy consistent with trained + untrained,total_teachers (+ row removal),R1 keep the copy consistent with trained + untrained,194,key groups,100200,100000
-S09,"Resolve conflicting key duplicate: R2 components identical: keep the most complete copy, total = trained + untrained",total_teachers (+ row removal),"R2 components identical: keep the most complete copy, total = trained + untrained",3,key groups,100200,100000
-S09,"Resolve conflicting key duplicate: R3 undeterminable: keep the most complete copy, total_teachers -> missing",total_teachers (+ row removal),"R3 undeterminable: keep the most complete copy, total_teachers -> missing",3,key groups,100200,100000
+S09,Conflicting key duplicate: E1 exception: rule cannot identify a unique record; total_teachers -> missing,total_teachers (+ row removal),E1 exception: rule cannot identify a unique record; total_teachers -> missing,6,key groups,100200,100000
+S09,Conflicting key duplicate: R1 one copy satisfies total = trained + untrained: keep it,total_teachers (+ row removal),R1 one copy satisfies total = trained + untrained: keep it,194,key groups,100200,100000
 S10,Panel outlier: about 1000x the school median,annual_school_budget,divide by 1000,77,cells,100000,100000
 S10,Panel outlier: about 1/1000 of the school median,annual_school_budget,multiply by 1000,79,cells,100000,100000
 S10,Panel outlier: about 10x the school median,total_enrollment,divide by 10,120,cells,100000,100000
@@ -35,7 +34,7 @@ S12,Static attribute set to the school's modal value,county,strict majority acro
 S12,Static attribute set to the school's modal value,region,strict majority across the school's years; ties left unchanged,2,cells,100000,100000
 S12,Static attribute set to the school's modal value,geographical_location,strict majority across the school's years; ties left unchanged,0,cells,100000,100000
 S12,Static attribute set to the school's modal value,sub_county,strict majority across the school's years; ties left unchanged,1294,cells,100000,100000
-S13,total_teachers: missing; trained + untrained known,total_teachers,total = trained + untrained,771,cells,100000,100000
+S13,total_teachers: missing; trained + untrained known,total_teachers,total = trained + untrained,774,cells,100000,100000
 S13,trained_teachers: missing; total known,trained_teachers,trained = total - untrained,991,cells,100000,100000
 S13,trained_teachers: trained > total,trained_teachers,trained = total - untrained,297,cells,100000,100000
 S13,total_enrollment: missing,total_enrollment,total = male + female,350,cells,100000,100000

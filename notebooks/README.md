@@ -7,8 +7,8 @@ These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md 
 | # | Notebook | Status |
 |---|---|---|
 | 01 | [`01_data_understanding.ipynb`](01_data_understanding.ipynb) | Complete; awaiting review |
-| 02 | [`02_data_cleaning.ipynb`](02_data_cleaning.ipynb) | Complete; awaiting review (items for review in its Section 8.2) |
-| 03 | `03_exploratory_analysis.ipynb` | Not started (waits for review of 02) |
+| 02 | [`02_data_cleaning.ipynb`](02_data_cleaning.ipynb) | Complete; review decisions implemented (its Section 1.4 and 8.2) |
+| 03 | `03_exploratory_analysis.ipynb` | Not started (preparation plan awaiting review) |
 
 ## Environment
 
@@ -20,9 +20,11 @@ These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md 
 
 **Python version note.** The development-environment plan names Python 3.12 or newer. On the machine where notebook 01 was run, the Python 3.12 installation is damaged: its `python.exe` and `pythonw.exe` are 0-byte files, so Windows reports "not a valid Win32 application". Python 3.13 is not installed. The notebook was therefore executed with the working Python 3.15.2 installation. The damaged 3.12 installation can be repaired with the official installer's **Repair** option; nothing was changed on the system for this notebook.
 
+**Project virtual environment.** From notebook 02 onwards the notebooks run in a project virtual environment, `.venv` at the repository root (not committed). It was created with Python 3.15.2 and populated from `requirements.txt`, which now includes `pyarrow` for Parquet output. No package was installed globally for it.
+
 ## Running a notebook
 
-From the repository root, with the packages installed:
+From the repository root, with the project virtual environment **activated** (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` elsewhere). Activation matters: the `jupyter` launcher finds its subcommands and the `python3` kernel on PATH, so without it a global installation may be used instead.
 
 ```bash
 cd notebooks
@@ -35,7 +37,7 @@ Notebook 01 takes about 3 minutes and notebook 02 about 2 minutes. It holds the 
 
 ## Outputs
 
-Notebook 02 writes to `work/` at the repository root: `cleaned_v1.csv` (about 40 MB, not committed because re-running the notebook reproduces it byte for byte; its MD5 is printed in the notebook) and small committed logs: `cleaning_log_v1.csv`, `category_mappings_v1.csv`, `duplicate_resolution_v1.csv`, `school_id_recovery_v1.csv`, `cleaning_scores_v1.csv` and `cleaning_column_agreement_v1.csv`. CSV is used instead of Parquet because `pyarrow` is not installed.
+Notebook 02 writes to `work/` at the repository root. The cleaned dataset is written twice, as `cleaned_v1.parquet` (the file later notebooks read) and `cleaned_v1.csv`. The two are verified identical, both regenerate byte for byte, and both are left out of git (about 39 MB as CSV); their MD5s are printed in the notebook. The small committed logs are: `cleaning_log_v1.csv`, `category_mappings_v1.csv`, `duplicate_resolution_v1.csv`, `school_id_recovery_v1.csv`, `cleaning_exceptions_v1.csv`, `underperformance_cutoffs_v1.csv`, `label_changes_v1.csv`, `cleaning_scores_v1.csv` and `cleaning_column_agreement_v1.csv`.
 
 ## Rules followed
 
