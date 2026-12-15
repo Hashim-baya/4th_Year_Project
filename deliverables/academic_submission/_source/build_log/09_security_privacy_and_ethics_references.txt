@@ -1,0 +1,6 @@
+Baker, R. S., & Hawn, A. (2022). Algorithmic bias in education. *International Journal of Artificial Intelligence in Education, 32*(4), 1052–1092. https://doi.org/10.1007/s40593-021-00285-9
+OWASP Foundation. (2025). *OWASP Top 10:2025*. https://owasp.org/Top10/2025/
+OWASP Foundation. (n.d.-a). *CSV injection*. Retrieved December 3, 2026, from https://owasp.org/www-community/attacks/CSV_Injection
+OWASP Foundation. (n.d.-b). *File upload cheat sheet*. OWASP Cheat Sheet Series. Retrieved December 3, 2026, from https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+Republic of Kenya. (2019). *Data Protection Act* (No. 24 of 2019). Kenya Law. https://new.kenyalaw.org/akn/ke/act/2019/24
+Slade, S., & Prinsloo, P. (2013). Learning analytics: Ethical issues and dilemmas. *American Behavioral Scientist, 57*(10), 1510–1529. https://doi.org/10.1177/0002764213479366

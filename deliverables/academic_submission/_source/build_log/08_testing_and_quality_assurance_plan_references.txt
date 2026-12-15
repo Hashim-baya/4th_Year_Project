@@ -1,0 +1,4 @@
+OWASP Foundation. (2025). *OWASP Top 10:2025*. https://owasp.org/Top10/2025/
+OWASP Foundation. (n.d.-a). *CSV injection*. Retrieved December 3, 2026, from https://owasp.org/www-community/attacks/CSV_Injection
+Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE, 10*(3), Article e0118432. https://doi.org/10.1371/journal.pone.0118432
+W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1* (W3C Recommendation, 5 June 2018). https://www.w3.org/TR/WCAG21/

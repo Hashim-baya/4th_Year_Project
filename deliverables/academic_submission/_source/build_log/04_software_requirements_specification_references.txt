@@ -1,0 +1,4 @@
+ISO/IEC/IEEE. (2018). *Systems and software engineering — Life cycle processes — Requirements engineering* (ISO/IEC/IEEE Standard No. 29148:2018). International Organization for Standardization.
+OWASP Foundation. (2025). *OWASP Top 10:2025*. https://owasp.org/Top10/2025/
+OWASP Foundation. (n.d.-a). *CSV injection*. Retrieved December 3, 2026, from https://owasp.org/www-community/attacks/CSV_Injection
+W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1* (W3C Recommendation, 5 June 2018). https://www.w3.org/TR/WCAG21/
