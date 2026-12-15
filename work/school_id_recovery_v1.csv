@@ -1,0 +1,202 @@
+raw_row,school_name,academic_year,candidates,recovered_id,rule
+65,Yobawa View Secondary School,2020,1,SCH-000008,unique name
+504,Panu Valley Secondary School,2019,1,SCH-000055,unique name
+1007,Maki Hills Secondary School,2022,1,SCH-000108,unique name
+1194,Kamonu Primary School,2022,1,SCH-000129,unique name
+1539,Welundi Junction Primary School,2024,1,SCH-000166,unique name
+1768,Tandika Secondary School,2018,1,SCH-000192,unique name
+2164,Welima Highway Secondary School,2020,1,SCH-000233,unique name
+2367,Ziliche View Primary School,2021,1,SCH-000254,unique name
+2868,Tache Primary School,2021,2,SCH-000310,name + level/county/ownership + free year
+2942,Lineka Junction Primary School,2024,1,SCH-000318,unique name
+3100,Ruka Central Primary School,2018,2,SCH-000335,name + level/county/ownership + free year
+3267,Kilimbe Central Secondary School,2022,1,SCH-000355,unique name
+3815,Gapa Primary School,2020,1,SCH-000415,unique name
+4585,Cheweto Primary School,2016,1,SCH-000500,unique name
+5144,Chekoga Springs Secondary School,2018,1,SCH-000565,unique name
+5273,Kopanu Hills Primary School,2019,1,SCH-000578,unique name
+5795,Walu Hills Secondary School,2019,1,SCH-000636,unique name
+5870,Luka Secondary School,2023,3,SCH-000643,name + level/county/ownership + free year
+5980,Sakambe Central Primary School,2015,1,SCH-000655,unique name
+5994,Koli Hills Primary School,2019,1,SCH-000656,unique name
+7175,Welu Primary School,2016,5,SCH-000787,name + level/county/ownership + free year
+7512,Wawa Central Secondary School,2017,3,SCH-000824,name + level/county/ownership + free year
+7777,Bayo Springs Primary School,2020,2,SCH-000854,name + level/county/ownership + free year
+9327,Gawa View Secondary School,2015,1,SCH-001026,unique name
+10406,Gaka Primary School,2024,4,SCH-001140,name + level/county/ownership + free year
+11366,Lukasa Highway Primary School,2020,1,SCH-001251,unique name
+11884,Chenulu Secondary School,2020,1,SCH-001309,unique name
+12518,Talu Hills Secondary School,2024,1,SCH-001382,unique name
+12666,Nuka Junction Primary School,2020,1,SCH-001400,unique name
+12746,Tata Valley Secondary School,2018,1,SCH-001409,unique name
+13438,Mberindi Hills Primary School,2019,1,SCH-001485,unique name
+13475,Rindinu Highway Secondary School,2017,1,SCH-001490,unique name
+13960,mbekoche primary school,2017,1,SCH-001542,unique name
+14202,Risa Valley Secondary School,2022,1,SCH-001568,unique name
+14217,Waru Junction Secondary School,2022,2,SCH-001570,name + level/county/ownership + free year
+14984,Riwe Primary School,2020,2,SCH-001664,name + level/county/ownership + free year
+15605,Taweyo Valley Secondary School,2023,1,SCH-001732,unique name
+16634,Weyo Highway Primary School,2016,1,SCH-001846,unique name
+17525,Cheyoma Springs Primary School,2023,1,SCH-001941,unique name
+18349,Kisasa Highway Primary School,2021,1,SCH-002033,unique name
+18565,Zindi Primary School,2024,4,SCH-002060,name + level/county/ownership + free year
+19151,Gata Central Primary School,2019,1,SCH-002123,unique name
+19257,Sawe Central Secondary School,2020,3,SCH-002134,name + level/county/ownership + free year
+19404,Sanu Central Primary School,2016,2,SCH-002149,name + level/county/ownership + free year
+20143,Kimo Highway Primary School,2019,2,SCH-002227,name + level/county/ownership + free year
+20253,Ziga Springs Primary School,2018,2,SCH-002239,name + level/county/ownership + free year
+20325,Cheruga Central Primary School,2023,1,SCH-002246,unique name
+20734,Neru Secondary School,2015,1,SCH-002290,unique name
+21107,Lilita Primary School,2023,1,SCH-002330,unique name
+21424,Luwali Highway Secondary School,2023,1,SCH-002366,unique name
+21663,Lindimbe Valley Secondary School,2019,1,SCH-002393,unique name
+21743,Sakolu Primary School,2020,1,SCH-002401,unique name
+23052,Zitoto Primary School,2016,1,SCH-002542,unique name
+23195,Pagasa Primary School,2024,2,SCH-002557,name + level/county/ownership + free year
+23598,Mbeto Highway Primary School,2022,1,SCH-002602,unique name
+24588,Cheluyo Secondary School,2020,1,SCH-002715,unique name
+24796,Zika Primary School,2024,3,SCH-002738,name + level/county/ownership + free year
+24911,Basa Primary School,2024,5,SCH-002751,name + level/county/ownership + free year
+25344,Koliki Central Secondary School,2017,1,SCH-002798,unique name
+25874,Tomato Springs Primary School,2019,1,SCH-002854,unique name
+26092,Wemo View Primary School,2023,1,SCH-002878,unique name
+26244,Luzi Valley Primary School,2017,2,SCH-002896,name + level/county/ownership + free year
+26523,Yowe Hills Primary School,2015,2,SCH-002927,name + level/county/ownership + free year
+26705,Toki Secondary School,2016,3,SCH-002946,name + level/county/ownership + free year
+27433,Motoki Hills Primary School,2018,1,SCH-003027,unique name
+28065,Baba Valley Secondary School,2024,1,SCH-003099,unique name
+28077,Weru Primary School,2016,3,SCH-003101,name + level/county/ownership + free year
+29137,Cheto Secondary School,2016,1,SCH-003217,unique name
+29144,Cheto Secondary School,2023,1,SCH-003217,unique name
+29168,Liwa Secondary School,2017,3,SCH-003220,name + level/county/ownership + free year
+29440,Ruta Highway Primary School,2015,1,SCH-003251,unique name
+29886,Sachepa Primary School,2021,1,SCH-003297,unique name
+29888,Sachepa Primary School,2023,1,SCH-003297,unique name
+30228,Mbewata Hills Primary School,2017,1,SCH-003335,unique name
+30452,Kiwanu Hills Secondary School,2019,1,SCH-003360,unique name
+31168,Nenuru Highway Primary School,2018,1,SCH-003436,unique name
+31358,Tandiwa Central Secondary School,2024,1,SCH-003457,unique name
+31486,Riga Hills Primary School,2018,1,SCH-003471,unique name
+33218,Richelu Secondary School,2023,1,SCH-003656,unique name
+34218,Gagali Valley Primary School,2019,1,SCH-003765,unique name
+35222,Ndikali View Primary School,2019,1,SCH-003880,unique name
+35269,Kosama Primary School,2018,1,SCH-003885,unique name
+35450,Nemalu Springs Primary School,2024,1,SCH-003904,unique name
+35452,Nuba Junction Primary School,2016,2,SCH-003905,name + level/county/ownership + free year
+35540,Ndimbe View Primary School,2020,1,SCH-003914,unique name
+35574,Riki Central Secondary School,2019,1,SCH-003918,unique name
+35585,Kinu Primary School,2020,3,SCH-003919,name + level/county/ownership + free year
+37871,Bawa Primary School,2016,4,SCH-004169,name + level/county/ownership + free year
+38512,Tomari Central Primary School,2018,1,SCH-004238,unique name
+39906,Sari Secondary School,2022,2,SCH-004389,name + level/county/ownership + free year
+39977,Mbecheta Primary School,2019,1,SCH-004397,unique name
+40020,Tama Primary School,2021,5,SCH-004401,name + level/county/ownership + free year
+42218,Riyoli Central Primary School,2022,1,SCH-004640,unique name
+44447,Komali Hills Primary School,2016,1,SCH-004886,unique name
+44505,Ndindiwe View Primary School,2024,1,SCH-004891,unique name
+45275,Yoyo Central Primary School,2020,1,SCH-004977,unique name
+45923,Sama Springs Primary School,2021,2,SCH-005049,name + level/county/ownership + free year
+46288,neta view primary school,2021,2,SCH-005087,name + level/county/ownership + free year
+47118,Maki Valley Primary School,2016,2,SCH-005177,name + level/county/ownership + free year
+47283,Waba Valley Primary School,2015,1,SCH-005197,unique name
+47496,Lulu Springs Secondary School,2017,1,SCH-005220,unique name
+49365,Mombe Central Secondary School,2016,1,SCH-005424,unique name
+49726,Baluko Valley Primary School,2020,1,SCH-005463,unique name
+49928,Sasa Primary School,2020,4,SCH-005484,name + level/county/ownership + free year
+50202,Wewega Valley Primary School,2016,1,SCH-005513,unique name
+50491,Kazilu Secondary School,2018,1,SCH-005543,unique name
+50856,Gata View Primary School,2021,1,SCH-005583,unique name
+51301,Tapa Central Primary School,2017,2,SCH-005632,name + level/county/ownership + free year
+52045,Molu Central Primary School,2016,1,SCH-005715,unique name
+52571,Mayoka Secondary School,2020,1,SCH-005773,unique name
+52632,Waneki View Primary School,2019,1,SCH-005779,unique name
+53125,Ndipalu Central Primary School,2015,1,SCH-005836,unique name
+53431,Satolu Valley Secondary School,2018,1,SCH-005869,unique name
+53899,Kikasa Primary School,2018,2,SCH-005919,name + level/county/ownership + free year
+53945,Bayonu Primary School,2024,1,SCH-005924,unique name
+54152,Malilu Primary School,2019,1,SCH-005947,unique name
+54172,Ndima View Primary School,2019,2,SCH-005949,name + level/county/ownership + free year
+54656,Moto Springs Primary School,2024,2,SCH-006003,name + level/county/ownership + free year
+54815,Kopa Hills Primary School,2024,1,SCH-006019,unique name
+55102,Yota Hills Primary School,2020,2,SCH-006050,name + level/county/ownership + free year
+55129,Cheche Central Primary School,2017,1,SCH-006053,unique name
+56218,Yoruta Springs Primary School,2017,1,SCH-006176,unique name
+57924,Balimbe Valley Primary School,2021,1,SCH-006359,unique name
+60042,Wapama View Primary School,2021,1,SCH-006590,unique name
+60385,TOYONE HIGHWAY PRIMARY SCHOOL,2022,1,SCH-006626,unique name
+63054,Neli Primary School,2020,4,SCH-006932,name + level/county/ownership + free year
+63241,Morili Valley Primary School,2023,1,SCH-006954,unique name
+63521,Lutoga Primary School,2024,1,SCH-006983,unique name
+64066,Kito Secondary School,2020,1,SCH-007043,unique name
+64319,Yowa View Primary School,2021,5,SCH-007070,name + level/county/ownership + free year
+64584,Baru Primary School,2022,3,SCH-007098,name + level/county/ownership + free year
+64671,Riwe Hills Secondary School,2024,1,SCH-007108,unique name
+64940,Komota Valley Primary School,2020,1,SCH-007138,unique name
+65836,Wali Secondary School,2020,2,SCH-007234,name + level/county/ownership + free year
+65950,Tamamo Junction Primary School,2017,1,SCH-007246,unique name
+66310,Cheche Valley Primary School,2020,1,SCH-007285,unique name
+66356,Saru Hills Primary School,2017,1,SCH-007290,unique name
+67042,nulu hills primary school,2017,1,SCH-007367,unique name
+68316,Wewa Central Secondary School,2020,1,SCH-007506,unique name
+68390,Bayo Central Primary School,2019,1,SCH-007514,unique name
+68706,Sanuki Hills Primary School,2020,1,SCH-007549,unique name
+69225,Weruli Highway Primary School,2015,1,SCH-007608,unique name
+69886,Tandi Primary School,2015,2,SCH-007683,name + level/county/ownership + free year
+70229,Nunu Junction Secondary School,2020,1,SCH-007719,unique name
+70631,Tachezi View Primary School,2019,1,SCH-007762,unique name
+71118,Chendiba Primary School,2020,1,SCH-007813,unique name
+71144,Yolima View Secondary School,2024,1,SCH-007816,unique name
+71266,Yonu Primary School,2021,5,SCH-007831,name + level/county/ownership + free year
+72833,Maka Primary School,2018,3,SCH-008000,name + level/county/ownership + free year
+72911,Liru Primary School,2015,2,SCH-008009,name + level/county/ownership + free year
+73708,Nepa Hills Primary School,2019,1,SCH-008098,unique name
+74066,Nuba Highway Primary School,2020,1,SCH-008136,unique name
+74773,Luma Valley Primary School,2016,2,SCH-008211,name + level/county/ownership + free year
+74957,Nuruga View Primary School,2024,1,SCH-008230,unique name
+75909,Luzi Valley Primary School,2018,2,SCH-008334,name + level/county/ownership + free year
+75931,Nekomo Junction Primary School,2020,1,SCH-008336,unique name
+76075,Kotaru Secondary School,2020,1,SCH-008352,unique name
+76580,Weweko View Secondary School,2021,1,SCH-008407,unique name
+77528,Zika Springs Secondary School,2019,1,SCH-008509,unique name
+77538,Maga Primary School,2019,2,SCH-008510,name + level/county/ownership + free year
+78763,Nechenu Central Secondary School,2018,1,SCH-008646,unique name
+78952,Gagasa View Secondary School,2018,1,SCH-008665,unique name
+79677,Mbepama Highway Primary School,2024,1,SCH-008744,unique name
+80164,Gandi Highway Primary School,2015,1,SCH-008796,unique name
+80270,Koka Primary School,2016,4,SCH-008807,name + level/county/ownership + free year
+80365,Ruwanu Springs Primary School,2024,1,SCH-008819,unique name
+80809,Mozi View Primary School,2016,1,SCH-008866,unique name
+81953,Werita Central Secondary School,2017,1,SCH-008989,unique name
+83708,Towendi Hills Primary School,2015,1,SCH-009177,unique name
+83743,Manenu Central Secondary School,2020,1,SCH-009180,unique name
+84562,Yotaka Central Primary School,2017,1,SCH-009271,unique name
+85334,Ziri Primary School,2020,4,SCH-009351,name + level/county/ownership + free year
+87263,Ndima Secondary School,2023,2,SCH-009559,name + level/county/ownership + free year
+87548,Wache Valley Primary School,2021,1,SCH-009590,unique name
+87583,Wabaki Hills Primary School,2021,1,SCH-009594,unique name
+88054,Wako Springs Secondary School,2018,1,SCH-009646,unique name
+88941,Gatata Highway Primary School,2021,1,SCH-009743,unique name
+89219,Panu Junction Primary School,2022,1,SCH-009772,unique name
+90260,Gamo Primary School,2023,3,SCH-009892,name + level/county/ownership + free year
+90488,Kaki View Secondary School,2015,1,SCH-009920,unique name
+90674,Runu Hills Secondary School,2018,1,SCH-009939,unique name
+91890,Tolu Valley Secondary School,2017,2,SCH-010071,name + level/county/ownership + free year
+92134,Zilindi Secondary School,2018,1,SCH-010099,unique name
+92670,Zita Primary School,2023,4,SCH-010156,name + level/county/ownership + free year
+92991,Waruwa View Secondary School,2017,1,SCH-010190,unique name
+93484,Wesache Valley Primary School,2016,1,SCH-010244,unique name
+94043,Riwa Springs Secondary School,2015,1,SCH-010303,unique name
+94390,Riba Secondary School,2023,3,SCH-010340,name + level/county/ownership + free year
+94803,Lundili Highway Primary School,2015,1,SCH-010387,unique name
+95625,Bata Valley Secondary School,2018,1,SCH-010476,unique name
+95990,Weyo View Primary School,2016,1,SCH-010516,unique name
+96380,Wamo Junction Primary School,2021,1,SCH-010563,unique name
+97421,Kolipa Primary School,2020,1,SCH-010679,unique name
+97581,Pamoyo Primary School,2017,1,SCH-010697,unique name
+97806,Liwe Central Secondary School,2022,1,SCH-010722,unique name
+98359,Nebali Central Primary School,2015,1,SCH-010789,unique name
+99105,Togaru Hills Primary School,2019,1,SCH-010868,unique name
+99635,Nunu Primary School,2015,1,SCH-010932,unique name
+99667,Kazilu Secondary School,2018,1,SCH-005543,unique name
+100005,Yobache Highway Primary School,2023,1,SCH-010972,unique name
+100950,Nuba Junction Primary School,2021,2,SCH-011075,name + level/county/ownership + free year

@@ -1,0 +1,402 @@
+column,raw_value,canonical,rows,kind
+record_provenance,SYNTHETIC,SYNTHETIC,100200,unchanged
+education_level,Primary,Primary,64720,unchanged
+education_level,Secondary,Secondary,33478,unchanged
+education_level,Primary School,Primary,369,synonym
+education_level,primary,Primary,336,case/punctuation
+education_level,Pri.,Primary,320,synonym
+education_level,PRIMARY,Primary,291,case/punctuation
+education_level,SECONDARY,Secondary,181,case/punctuation
+education_level,Secondary School,Secondary,171,synonym
+education_level,secondary,Secondary,169,case/punctuation
+education_level,Sec,Secondary,165,synonym
+school_type,Day,Day,74296,unchanged
+school_type,Boarding,Boarding,12184,unchanged
+school_type,Day and Boarding,Day and Boarding,10517,unchanged
+school_type,day,Day,672,case/punctuation
+school_type,Day School,Day,647,synonym
+school_type,DAY,Day,614,case/punctuation
+school_type,BOARDING,Boarding,100,case/punctuation
+school_type,boarding,Boarding,99,case/punctuation
+school_type,Day & Boarding,Day and Boarding,94,synonym
+school_type,day and boarding,Day and Boarding,91,case/punctuation
+school_type,Day/Boarding,Day and Boarding,83,synonym
+school_ownership,Public,Public,80038,unchanged
+school_ownership,Private,Private,17790,unchanged
+school_ownership,public,Public,523,case/punctuation
+school_ownership,PUBLIC,Public,509,case/punctuation
+school_ownership,Pubic,Public,476,synonym
+school_ownership,Govt,Public,454,synonym
+school_ownership,Pvt,Private,151,synonym
+school_ownership,PRIVATE,Private,137,case/punctuation
+school_ownership,private,Private,122,case/punctuation
+county,Kirinyaga,Kirinyaga,4419,unchanged
+county,Turkana,Turkana,3398,unchanged
+county,Meru,Meru,3378,unchanged
+county,Homa Bay,Homa Bay,3212,unchanged
+county,Nyandarua,Nyandarua,2977,unchanged
+county,Isiolo,Isiolo,2969,unchanged
+county,Uasin Gishu,Uasin Gishu,2946,unchanged
+county,Kisumu,Kisumu,2881,unchanged
+county,West Pokot,West Pokot,2874,unchanged
+county,Wajir,Wajir,2841,unchanged
+county,Bungoma,Bungoma,2771,unchanged
+county,Kilifi,Kilifi,2611,unchanged
+county,Migori,Migori,2586,unchanged
+county,Makueni,Makueni,2575,unchanged
+county,Embu,Embu,2534,unchanged
+county,Mombasa,Mombasa,2434,unchanged
+county,Garissa,Garissa,2388,unchanged
+county,Kiambu,Kiambu,2203,unchanged
+county,Nandi,Nandi,2153,unchanged
+county,Elgeyo-Marakwet,Elgeyo-Marakwet,2134,unchanged
+county,Kisii,Kisii,2001,unchanged
+county,Vihiga,Vihiga,1960,unchanged
+county,Kericho,Kericho,1932,unchanged
+county,Kitui,Kitui,1890,unchanged
+county,Siaya,Siaya,1852,unchanged
+county,Lamu,Lamu,1796,unchanged
+county,Tharaka-Nithi,Tharaka-Nithi,1726,unchanged
+county,Nyamira,Nyamira,1712,unchanged
+county,Kajiado,Kajiado,1703,unchanged
+county,Laikipia,Laikipia,1699,unchanged
+county,Nairobi,Nairobi,1669,unchanged
+county,Murang'a,Murang'a,1664,unchanged
+county,Bomet,Bomet,1607,unchanged
+county,Kwale,Kwale,1561,unchanged
+county,Nakuru,Nakuru,1547,unchanged
+county,Narok,Narok,1502,unchanged
+county,Machakos,Machakos,1481,unchanged
+county,Baringo,Baringo,1454,unchanged
+county,Nyeri,Nyeri,1400,unchanged
+county,Kakamega,Kakamega,1395,unchanged
+county,Trans Nzoia,Trans Nzoia,1393,unchanged
+county,Marsabit,Marsabit,1342,unchanged
+county,Tana River,Tana River,1302,unchanged
+county,Samburu,Samburu,1114,unchanged
+county,Busia,Busia,863,unchanged
+county,Taita-Taveta,Taita-Taveta,725,unchanged
+county,Mandera,Mandera,712,unchanged
+county,Mombassa,Mombasa,173,synonym
+county,Homa-Bay,Homa Bay,115,case/punctuation
+county,Homabay,Homa Bay,114,case/punctuation
+county,Kakamenga,Kakamega,100,synonym
+county,Uasin-Gishu,Uasin Gishu,98,case/punctuation
+county,Uasingishu,Uasin Gishu,94,case/punctuation
+county,W. Pokot,West Pokot,92,synonym
+county,Westpokot,West Pokot,76,case/punctuation
+county,Elgeyo/Marakwet,Elgeyo-Marakwet,75,case/punctuation
+county,Trans-Nzoia,Trans Nzoia,58,case/punctuation
+county,Nairobi City,Nairobi,57,synonym
+county,Tanariver,Tana River,53,case/punctuation
+county,Tharaka,Tharaka-Nithi,50,synonym
+county,Elgeyo Marakwet,Elgeyo-Marakwet,46,case/punctuation
+county,Tana-River,Tana River,46,case/punctuation
+county,Tharaka Nithi,Tharaka-Nithi,42,case/punctuation
+county,MURANG'A,Murang'a,42,case/punctuation
+county,Nbi,Nairobi,38,synonym
+county,Transnzoia,Trans Nzoia,38,case/punctuation
+county,Muranga,Murang'a,34,case/punctuation
+county,Taita Taveta,Taita-Taveta,28,case/punctuation
+county,homa bay,Homa Bay,26,case/punctuation
+county,kirinyaga,Kirinyaga,24,case/punctuation
+county,Murang`a,Murang'a,24,case/punctuation
+county,migori,Migori,23,case/punctuation
+county,KIRINYAGA,Kirinyaga,23,case/punctuation
+county,BUNGOMA,Bungoma,21,case/punctuation
+county,WEST POKOT,West Pokot,20,case/punctuation
+county,KISUMU,Kisumu,20,case/punctuation
+county,UASIN GISHU,Uasin Gishu,19,case/punctuation
+county,HOMA BAY,Homa Bay,18,case/punctuation
+county,TURKANA,Turkana,18,case/punctuation
+county,turkana,Turkana,18,case/punctuation
+county,kilifi,Kilifi,17,case/punctuation
+county,WAJIR,Wajir,17,case/punctuation
+county,MERU,Meru,16,case/punctuation
+county,EMBU,Embu,16,case/punctuation
+county,wajir,Wajir,16,case/punctuation
+county,Taita/Taveta,Taita-Taveta,16,case/punctuation
+county,mombasa,Mombasa,15,case/punctuation
+county,nyandarua,Nyandarua,15,case/punctuation
+county,MOMBASA,Mombasa,15,case/punctuation
+county,nandi,Nandi,15,case/punctuation
+county,meru,Meru,15,case/punctuation
+county,west pokot,West Pokot,14,case/punctuation
+county,kericho,Kericho,14,case/punctuation
+county,KISII,Kisii,14,case/punctuation
+county,uasin gishu,Uasin Gishu,14,case/punctuation
+county,ISIOLO,Isiolo,14,case/punctuation
+county,KILIFI,Kilifi,14,case/punctuation
+county,ELGEYO-MARAKWET,Elgeyo-Marakwet,13,case/punctuation
+county,NAIROBI,Nairobi,13,case/punctuation
+county,NANDI,Nandi,13,case/punctuation
+county,lamu,Lamu,13,case/punctuation
+county,makueni,Makueni,13,case/punctuation
+county,LAIKIPIA,Laikipia,12,case/punctuation
+county,embu,Embu,12,case/punctuation
+county,THARAKA-NITHI,Tharaka-Nithi,12,case/punctuation
+county,bungoma,Bungoma,12,case/punctuation
+county,NYANDARUA,Nyandarua,12,case/punctuation
+county,murang'a,Murang'a,12,case/punctuation
+county,siaya,Siaya,12,case/punctuation
+county,KIAMBU,Kiambu,11,case/punctuation
+county,garissa,Garissa,11,case/punctuation
+county,MAKUENI,Makueni,11,case/punctuation
+county,trans nzoia,Trans Nzoia,11,case/punctuation
+county,kitui,Kitui,11,case/punctuation
+county,GARISSA,Garissa,10,case/punctuation
+county,kiambu,Kiambu,10,case/punctuation
+county,elgeyo-marakwet,Elgeyo-Marakwet,10,case/punctuation
+county,tana river,Tana River,10,case/punctuation
+county,nairobi,Nairobi,10,case/punctuation
+county,NAROK,Narok,10,case/punctuation
+county,kajiado,Kajiado,9,case/punctuation
+county,SAMBURU,Samburu,9,case/punctuation
+county,laikipia,Laikipia,9,case/punctuation
+county,tharaka-nithi,Tharaka-Nithi,9,case/punctuation
+county,KERICHO,Kericho,9,case/punctuation
+county,kisumu,Kisumu,9,case/punctuation
+county,TRANS NZOIA,Trans Nzoia,9,case/punctuation
+county,machakos,Machakos,8,case/punctuation
+county,KWALE,Kwale,8,case/punctuation
+county,kisii,Kisii,8,case/punctuation
+county,VIHIGA,Vihiga,8,case/punctuation
+county,BARINGO,Baringo,8,case/punctuation
+county,MARSABIT,Marsabit,8,case/punctuation
+county,bomet,Bomet,8,case/punctuation
+county,samburu,Samburu,7,case/punctuation
+county,MACHAKOS,Machakos,7,case/punctuation
+county,LAMU,Lamu,7,case/punctuation
+county,MIGORI,Migori,7,case/punctuation
+county,TAITA-TAVETA,Taita-Taveta,7,case/punctuation
+county,KAKAMEGA,Kakamega,7,case/punctuation
+county,nyamira,Nyamira,7,case/punctuation
+county,KITUI,Kitui,7,case/punctuation
+county,BOMET,Bomet,7,case/punctuation
+county,NYERI,Nyeri,7,case/punctuation
+county,marsabit,Marsabit,7,case/punctuation
+county,isiolo,Isiolo,7,case/punctuation
+county,nakuru,Nakuru,6,case/punctuation
+county,KAJIADO,Kajiado,6,case/punctuation
+county,taita-taveta,Taita-Taveta,5,case/punctuation
+county,kwale,Kwale,5,case/punctuation
+county,vihiga,Vihiga,5,case/punctuation
+county,nyeri,Nyeri,4,case/punctuation
+county,kakamega,Kakamega,4,case/punctuation
+county,narok,Narok,4,case/punctuation
+county,mandera,Mandera,4,case/punctuation
+county,SIAYA,Siaya,4,case/punctuation
+county,TANA RIVER,Tana River,4,case/punctuation
+county,BUSIA,Busia,4,case/punctuation
+county,MANDERA,Mandera,3,case/punctuation
+county,NYAMIRA,Nyamira,3,case/punctuation
+county,busia,Busia,2,case/punctuation
+county,baringo,Baringo,2,case/punctuation
+county,NAKURU,Nakuru,2,case/punctuation
+region,Rift Valley,Rift Valley,28241,unchanged
+region,Eastern,Eastern,18101,unchanged
+region,Nyanza,Nyanza,14573,unchanged
+region,Central,Central,12824,unchanged
+region,Coast,Coast,10831,unchanged
+region,Western,Western,7120,unchanged
+region,North Eastern,North Eastern,5964,unchanged
+region,Nairobi,Nairobi,1780,unchanged
+region,RIFT VALLEY,Rift Valley,107,case/punctuation
+region,rift valley,Rift Valley,103,case/punctuation
+region,EASTERN,Eastern,75,case/punctuation
+region,NYANZA,Nyanza,60,case/punctuation
+region,eastern,Eastern,56,case/punctuation
+region,central,Central,53,case/punctuation
+region,nyanza,Nyanza,47,case/punctuation
+region,COAST,Coast,45,case/punctuation
+region,CENTRAL,Central,45,case/punctuation
+region,coast,Coast,44,case/punctuation
+region,NORTH EASTERN,North Eastern,31,case/punctuation
+region,western,Western,31,case/punctuation
+region,north eastern,North Eastern,27,case/punctuation
+region,WESTERN,Western,25,case/punctuation
+region,nairobi,Nairobi,9,case/punctuation
+region,NAIROBI,Nairobi,8,case/punctuation
+geographical_location,Rural,Rural,53749,unchanged
+geographical_location,Remote rural,Remote rural,17472,unchanged
+geographical_location,Urban centre,Urban centre,15667,unchanged
+geographical_location,Peri-urban,Peri-urban,13312,unchanged
+urban_rural,Rural,Rural,69097,unchanged
+urban_rural,Urban,Urban,28254,unchanged
+urban_rural,RURAL,Rural,549,case/punctuation
+urban_rural,rural,Rural,547,case/punctuation
+urban_rural,Rur.,Rural,527,synonym
+urban_rural,urban,Urban,216,case/punctuation
+urban_rural,Urb,Urban,205,synonym
+urban_rural,URBAN,Urban,202,case/punctuation
+school_building_condition,Good,Good,41534,unchanged
+school_building_condition,Fair,Fair,36912,unchanged
+school_building_condition,Poor,Poor,18644,unchanged
+school_building_condition,good,Good,454,case/punctuation
+school_building_condition,GOOD,Good,419,case/punctuation
+school_building_condition,FAIR,Fair,252,case/punctuation
+school_building_condition,fair,Fair,224,case/punctuation
+school_building_condition,poor,Poor,134,case/punctuation
+school_building_condition,POOR,Poor,125,case/punctuation
+laboratory_available,No,No,64420,unchanged
+laboratory_available,Yes,Yes,32275,unchanged
+laboratory_available,false,No,361,synonym
+laboratory_available,0,No,352,synonym
+laboratory_available,n,No,334,synonym
+laboratory_available,False,No,326,synonym
+laboratory_available,no,No,324,case/punctuation
+laboratory_available,NO,No,313,case/punctuation
+laboratory_available,N,No,297,synonym
+laboratory_available,YES,Yes,187,case/punctuation
+laboratory_available,1,Yes,186,synonym
+laboratory_available,yes,Yes,174,case/punctuation
+laboratory_available,true,Yes,172,synonym
+laboratory_available,Y,Yes,167,synonym
+laboratory_available,y,Yes,161,synonym
+laboratory_available,True,Yes,151,synonym
+library_available,Yes,Yes,51004,unchanged
+library_available,No,No,45710,unchanged
+library_available,1,Yes,287,synonym
+library_available,y,Yes,276,synonym
+library_available,n,No,261,synonym
+library_available,yes,Yes,261,case/punctuation
+library_available,Y,Yes,260,synonym
+library_available,0,No,258,synonym
+library_available,True,Yes,249,synonym
+library_available,true,Yes,248,synonym
+library_available,YES,Yes,238,case/punctuation
+library_available,NO,No,236,case/punctuation
+library_available,no,No,233,case/punctuation
+library_available,false,No,233,synonym
+library_available,N,No,231,synonym
+library_available,False,No,215,synonym
+library_access,No library,No library,45980,unchanged
+library_access,Full,Full,33725,unchanged
+library_access,Limited,Limited,17989,unchanged
+library_access,full,Full,261,case/punctuation
+library_access,FULL,Full,255,case/punctuation
+library_access,no library,No library,246,case/punctuation
+library_access,No Library,No library,242,case/punctuation
+library_access,none,No library,237,synonym
+library_access,LIMITED,Limited,136,case/punctuation
+library_access,limited,Limited,127,case/punctuation
+electricity_available,Yes,Yes,71907,unchanged
+electricity_available,No,No,24803,unchanged
+electricity_available,True,Yes,397,synonym
+electricity_available,1,Yes,387,synonym
+electricity_available,Y,Yes,387,synonym
+electricity_available,YES,Yes,382,case/punctuation
+electricity_available,yes,Yes,370,case/punctuation
+electricity_available,true,Yes,360,synonym
+electricity_available,y,Yes,359,synonym
+electricity_available,false,No,133,synonym
+electricity_available,no,No,132,case/punctuation
+electricity_available,0,No,127,synonym
+electricity_available,NO,No,126,case/punctuation
+electricity_available,n,No,123,synonym
+electricity_available,N,No,113,synonym
+electricity_available,False,No,94,synonym
+internet_available,No,No,63738,unchanged
+internet_available,Yes,Yes,32987,unchanged
+internet_available,no,No,356,case/punctuation
+internet_available,NO,No,327,case/punctuation
+internet_available,False,No,321,synonym
+internet_available,0,No,317,synonym
+internet_available,N,No,317,synonym
+internet_available,n,No,316,synonym
+internet_available,false,No,301,synonym
+internet_available,y,Yes,185,synonym
+internet_available,yes,Yes,184,case/punctuation
+internet_available,1,Yes,180,synonym
+internet_available,True,Yes,179,synonym
+internet_available,true,Yes,169,synonym
+internet_available,Y,Yes,167,synonym
+internet_available,YES,Yes,156,case/punctuation
+computer_lab_available,No,No,70601,unchanged
+computer_lab_available,Yes,Yes,26078,unchanged
+computer_lab_available,False,No,396,synonym
+computer_lab_available,NO,No,396,case/punctuation
+computer_lab_available,false,No,393,synonym
+computer_lab_available,no,No,377,case/punctuation
+computer_lab_available,n,No,353,synonym
+computer_lab_available,0,No,349,synonym
+computer_lab_available,N,No,341,synonym
+computer_lab_available,yes,Yes,148,case/punctuation
+computer_lab_available,True,Yes,144,synonym
+computer_lab_available,Y,Yes,140,synonym
+computer_lab_available,y,Yes,130,synonym
+computer_lab_available,1,Yes,126,synonym
+computer_lab_available,true,Yes,121,synonym
+computer_lab_available,YES,Yes,107,case/punctuation
+water_access,Piped,Piped,29788,unchanged
+water_access,Borehole,Borehole,25771,unchanged
+water_access,Rainwater harvesting,Rainwater harvesting,20931,unchanged
+water_access,No source,No source,10380,unchanged
+water_access,Water vendor,Water vendor,8818,unchanged
+water_access,piped,Piped,258,case/punctuation
+water_access,Piped water,Piped,254,synonym
+water_access,PIPED,Piped,245,case/punctuation
+water_access,Bore hole,Borehole,233,case/punctuation
+water_access,BOREHOLE,Borehole,233,case/punctuation
+water_access,borehole,Borehole,232,case/punctuation
+water_access,rainwater harvesting,Rainwater harvesting,213,case/punctuation
+water_access,Rain water,Rainwater harvesting,185,synonym
+water_access,Rainwater,Rainwater harvesting,172,synonym
+water_access,none,No source,100,synonym
+water_access,no source,No source,79,case/punctuation
+water_access,No access,No source,79,synonym
+water_access,Water Vendor,Water vendor,78,case/punctuation
+water_access,Vendor,Water vendor,78,synonym
+water_access,water vendor,Water vendor,69,case/punctuation
+learning_materials_availability,Partially adequate,Partially adequate,46985,unchanged
+learning_materials_availability,Inadequate,Inadequate,34068,unchanged
+learning_materials_availability,Adequate,Adequate,17144,unchanged
+learning_materials_availability,partial,Partially adequate,329,synonym
+learning_materials_availability,Partially Adequate,Partially adequate,329,case/punctuation
+learning_materials_availability,Partially,Partially adequate,316,synonym
+learning_materials_availability,inadequate,Inadequate,247,case/punctuation
+learning_materials_availability,INADEQUATE,Inadequate,232,case/punctuation
+learning_materials_availability,In adequate,Inadequate,218,case/punctuation
+learning_materials_availability,ADEQUATE,Adequate,176,case/punctuation
+learning_materials_availability,adequate,Adequate,156,case/punctuation
+funding_source_category,Government,Government,48337,unchanged
+funding_source_category,Government and community,Government and community,28838,unchanged
+funding_source_category,Fees,Fees,14189,unchanged
+funding_source_category,Fees and sponsorship,Fees and sponsorship,3823,unchanged
+funding_source_category,Donor supported,Donor supported,3594,unchanged
+funding_source_category,government,Government,258,case/punctuation
+funding_source_category,Govt,Government,252,synonym
+funding_source_category,GOVERNMENT,Government,228,case/punctuation
+funding_source_category,government and community,Government and community,218,case/punctuation
+funding_source_category,Govt & community,Government and community,216,synonym
+funding_source_category,FEES,Fees,73,case/punctuation
+funding_source_category,fees,Fees,51,case/punctuation
+funding_source_category,Fees & sponsorship,Fees and sponsorship,32,synonym
+funding_source_category,fees and sponsorship,Fees and sponsorship,32,case/punctuation
+funding_source_category,Donor,Donor supported,31,synonym
+funding_source_category,donor supported,Donor supported,28,case/punctuation
+resource_adequacy_indicator,Adequate,Adequate,51790,unchanged
+resource_adequacy_indicator,Moderate,Moderate,37030,unchanged
+resource_adequacy_indicator,Inadequate,Inadequate,10378,unchanged
+resource_adequacy_indicator,adequate,Adequate,515,case/punctuation
+resource_adequacy_indicator,MODERATE,Moderate,209,case/punctuation
+resource_adequacy_indicator,moderate,Moderate,189,case/punctuation
+resource_adequacy_indicator,inadequate,Inadequate,89,case/punctuation
+performance_category,Average,Average,44681,unchanged
+performance_category,Good,Good,31164,unchanged
+performance_category,Below average,Below average,16137,unchanged
+performance_category,Excellent,Excellent,5713,unchanged
+performance_category,good,Good,298,case/punctuation
+performance_category,average,Average,254,case/punctuation
+performance_category,AVERAGE,Average,222,case/punctuation
+performance_category,below average,Below average,97,case/punctuation
+performance_category,Below Average,Below average,82,case/punctuation
+performance_category,excellent,Excellent,50,case/punctuation
+underperformance_status,0,0,73269,unchanged
+underperformance_status,1,1,24426,unchanged
+underperformance_status,No,0,260,synonym
+underperformance_status,0.0,0,255,synonym
+underperformance_status,FALSE,0,253,synonym
+underperformance_status,TRUE,1,81,synonym
+underperformance_status,1.0,1,78,synonym
+underperformance_status,Yes,1,76,synonym

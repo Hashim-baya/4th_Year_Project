@@ -7,7 +7,8 @@ These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md 
 | # | Notebook | Status |
 |---|---|---|
 | 01 | [`01_data_understanding.ipynb`](01_data_understanding.ipynb) | Complete; awaiting review |
-| 02 | `02_data_cleaning.ipynb` | Not started (waits for review of 01) |
+| 02 | [`02_data_cleaning.ipynb`](02_data_cleaning.ipynb) | Complete; awaiting review (items for review in its Section 8.2) |
+| 03 | `03_exploratory_analysis.ipynb` | Not started (waits for review of 02) |
 
 ## Environment
 
@@ -30,7 +31,11 @@ jupyter lab                      # interactive
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 01_data_understanding.ipynb
 ```
 
-Notebook 01 takes about 3 minutes. It holds the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
+Notebook 01 takes about 3 minutes and notebook 02 about 2 minutes. It holds the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
+
+## Outputs
+
+Notebook 02 writes to `work/` at the repository root: `cleaned_v1.csv` (about 40 MB, not committed because re-running the notebook reproduces it byte for byte; its MD5 is printed in the notebook) and small committed logs: `cleaning_log_v1.csv`, `category_mappings_v1.csv`, `duplicate_resolution_v1.csv`, `school_id_recovery_v1.csv`, `cleaning_scores_v1.csv` and `cleaning_column_agreement_v1.csv`. CSV is used instead of Parquet because `pyarrow` is not installed.
 
 ## Rules followed
 
