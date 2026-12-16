@@ -10,6 +10,7 @@ These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md 
 | 02 | [`02_data_cleaning.ipynb`](02_data_cleaning.ipynb) | Complete; review decisions implemented (its Section 1.4 and 8.2) |
 | 02b | [`02b_funding_unit_corrections.ipynb`](02b_funding_unit_corrections.ipynb) | Complete; reviewer approval of the five corrections pending (produces `cleaned_v2` from `cleaned_v1`) |
 | 03 | `03_exploratory_analysis.ipynb` | Review findings addressed; awaiting review (Sections 2–16 read `cleaned_v1`; Section 17 compares `cleaned_v2`; writes no files) |
+| 04 | [`04_feature_engineering.ipynb`](04_feature_engineering.ipynb) | Complete; awaiting review (reads `cleaned_v2` only; designs features, preprocessing and validation; trains no model) |
 
 ## Environment
 
@@ -34,13 +35,24 @@ jupyter lab                      # interactive
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 01_data_understanding.ipynb
 ```
 
-Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes, notebook 02b about 30 seconds and notebook 03 about 3 minutes. Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
+Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes, notebook 02b about 30 seconds, notebook 03 about 3 minutes and notebook 04 about 1 minute. Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
 
 ## Outputs
 
 Notebook 02 writes to `work/` at the repository root. The cleaned dataset is written twice, as `cleaned_v1.parquet` (the file later notebooks read) and `cleaned_v1.csv`. The two are verified identical, both regenerate byte for byte, and both are left out of git (about 39 MB as CSV); their MD5s are printed in the notebook. The small committed logs are: `cleaning_log_v1.csv`, `category_mappings_v1.csv`, `duplicate_resolution_v1.csv`, `school_id_recovery_v1.csv`, `cleaning_exceptions_v1.csv`, `underperformance_cutoffs_v1.csv`, `label_changes_v1.csv`, `cleaning_scores_v1.csv` and `cleaning_column_agreement_v1.csv`.
 
 Notebook 02b writes `cleaned_v2.parquet` and `cleaned_v2.csv` (also left out of git; MD5s `6ebc594c18b16f45ebaefe24598f95eb` and `2bc4956602165259732954e3b6b05996`). The v2 files are `cleaned_v1` with five cells corrected: two confirmed funding unit errors. The committed log `funding_corrections_v2.csv` records each change. `cleaned_v1` is never modified and remains the baseline (Parquet MD5 `275a9e5a0ffc65f87b5aaedd5df5a89a`, CSV MD5 `7f9a73021ecadf2a4b635309fab966c1`).
+
+Notebook 04 reads `cleaned_v2.parquet` only and writes new files; it overwrites nothing:
+
+| File | Label | In git | MD5 |
+|---|---|---|---|
+| `features_v1.parquet`, `features_v1.csv` | Exploratory derived data: all 100,000 rows with identifiers, targets, candidate columns and 9 row-wise features (logs, shares, the unverified-funding flag). No fitted parameters; **not model-ready** | No (regenerate; byte-identical on rerun) | `6b75a971baedfd1c39899d223be09b15`, `694b2a2d309af1c1d8c72ff554934dcb` |
+| `feature_dictionary_v1.csv` | Metadata: feature dictionary | Yes | `5eab1d74a4491fa46b46f73424798666` |
+| `feature_sets_v1.json` | Metadata: feature sets per task and scenario, and the unfitted preprocessing and validation design | Yes | `a3d45d9b473b8de3b77b9723f780212c` |
+| `split_assignment_v1.csv` | Metadata: proposed school-level hold-out, CV folds and county folds (seed 42) | Yes | `dcaa44350c5fe58c352cd05814a0c76b` |
+
+Imputation, scaling, encoding and the group-centring of funding are fitted inside each training fold in notebook 05; no transformed matrix is exported.
 
 ## Rules followed
 

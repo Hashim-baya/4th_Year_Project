@@ -19,3 +19,6 @@ Thumbs.db
 # Large reproducible data outputs (regenerate with notebooks/02_data_cleaning.ipynb)
 work/cleaned_v*.csv
 work/cleaned_v*.parquet
+# Large reproducible feature files (regenerate with notebooks/04_feature_engineering.ipynb)
+work/features_v*.csv
+work/features_v*.parquet
