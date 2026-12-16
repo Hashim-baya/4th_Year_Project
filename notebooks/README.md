@@ -9,7 +9,7 @@ These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md 
 | 01 | [`01_data_understanding.ipynb`](01_data_understanding.ipynb) | Complete; awaiting review |
 | 02 | [`02_data_cleaning.ipynb`](02_data_cleaning.ipynb) | Complete; review decisions implemented (its Section 1.4 and 8.2) |
 | 02b | [`02b_funding_unit_corrections.ipynb`](02b_funding_unit_corrections.ipynb) | Complete; reviewer approval of the five corrections pending (produces `cleaned_v2` from `cleaned_v1`) |
-| 03 | `03_exploratory_analysis.ipynb` | Complete; awaiting review (reads `work/cleaned_v1.parquet` only; writes no files) |
+| 03 | `03_exploratory_analysis.ipynb` | Review findings addressed; awaiting review (Sections 2–16 read `cleaned_v1`; Section 17 compares `cleaned_v2`; writes no files) |
 
 ## Environment
 
@@ -34,7 +34,7 @@ jupyter lab                      # interactive
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 01_data_understanding.ipynb
 ```
 
-Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes, notebook 02b about 30 seconds and notebook 03 about 2.5 minutes. Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
+Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes, notebook 02b about 30 seconds and notebook 03 about 3 minutes. Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
 
 ## Outputs
 
