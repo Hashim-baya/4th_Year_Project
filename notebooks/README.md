@@ -10,7 +10,8 @@ These notebooks implement the research workflow in [DATA_SCIENCE_METHODOLOGY.md 
 | 02 | [`02_data_cleaning.ipynb`](02_data_cleaning.ipynb) | Complete; review decisions implemented (its Section 1.4 and 8.2) |
 | 02b | [`02b_funding_unit_corrections.ipynb`](02b_funding_unit_corrections.ipynb) | Complete; reviewer approval of the five corrections pending (produces `cleaned_v2` from `cleaned_v1`) |
 | 03 | `03_exploratory_analysis.ipynb` | Review findings addressed; awaiting review (Sections 2–16 read `cleaned_v1`; Section 17 compares `cleaned_v2`; writes no files) |
-| 04 | [`04_feature_engineering.ipynb`](04_feature_engineering.ipynb) | Complete; awaiting review (reads `cleaned_v2` only; designs features, preprocessing and validation; trains no model) |
+| 04 | [`04_feature_engineering.ipynb`](04_feature_engineering.ipynb) | Complete; awaiting review (reads `cleaned_v2` only; designs features, preprocessing and validation; trains no model). Its helpers now live in `src/feature_engineering.py`; outputs unchanged |
+| 05 | [`05_linear_regression.ipynb`](05_linear_regression.ipynb) | Complete; awaiting review (baselines, OLS, Ridge, Lasso on scenario Q-A; OLS selected; uses `cleaned_v2`, whose correction approval is still **pending**) |
 
 ## Environment
 
@@ -35,7 +36,7 @@ jupyter lab                      # interactive
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 01_data_understanding.ipynb
 ```
 
-Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes, notebook 02b about 30 seconds, notebook 03 about 3 minutes and notebook 04 about 1 minute. Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
+Notebook 01 takes about 3 minutes, notebook 02 about 2 minutes, notebook 02b about 30 seconds, notebook 03 about 3 minutes, notebook 04 about 1 minute and notebook 05 about 6 minutes (nested cross-validation). Notebooks 01 and 02 hold the raw and reference files in memory as text, about 330 MB each, plus several working copies, so a machine with at least 4 GB of free memory is advisable. It finds the `dataset/` folder by walking up from the notebook's folder, so it must be run inside the repository.
 
 ## Outputs
 
@@ -53,6 +54,16 @@ Notebook 04 reads `cleaned_v2.parquet` only and writes new files; it overwrites 
 | `split_assignment_v1.csv` | Metadata: proposed school-level hold-out, CV folds and county folds (seed 42) | Yes | `dcaa44350c5fe58c352cd05814a0c76b` |
 
 Imputation, scaling, encoding and the group-centring of funding are fitted inside each training fold in notebook 05; no transformed matrix is exported.
+
+Notebook 05 writes two small results files (committed): `regression_results_v1.json` (configuration, search spaces, seeds, package versions, input checksums, cross-validated, test, county-held-out and sensitivity metrics; MD5 `a00469a7b56b77226631ffb2c68b8e6e`) and `regression_coefficients_v1.csv` (OLS coefficients with cluster-robust 95% CIs; MD5 `ee48f1135c4c8a5b69bb992b90989c54`). Both regenerate byte for byte. No fitted model object is saved.
+
+## Shared code and tests
+
+Feature construction and the unfitted preprocessing design live in [`../src/feature_engineering.py`](../src/feature_engineering.py), imported by notebooks 04 and 05 (each adds `src/` to `sys.path`). Its unit tests use only the standard library:
+
+```bash
+python -m unittest discover -s tests -v      # from the repository root, with the virtual environment active
+```
 
 ## Rules followed
 

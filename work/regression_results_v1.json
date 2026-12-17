@@ -1,0 +1,212 @@
+{
+  "status": "Notebook 05 results on synthetic data; awaiting review. Not a statistic about Kenyan schools.",
+  "input_md5": {
+    "work/cleaned_v2.parquet": "6ebc594c18b16f45ebaefe24598f95eb",
+    "work/features_v1.parquet": "6b75a971baedfd1c39899d223be09b15",
+    "work/feature_dictionary_v1.csv": "5eab1d74a4491fa46b46f73424798666",
+    "work/feature_sets_v1.json": "a3d45d9b473b8de3b77b9723f780212c",
+    "work/split_assignment_v1.csv": "dcaa44350c5fe58c352cd05814a0c76b",
+    "work/funding_corrections_v2.csv": "b912bd80b342b96cf76f37593ae2d3dc",
+    "dataset/raw/school_performance_resource_allocation_raw.csv": "d0c9e67b7e8d136d06593a067cfad58b",
+    "dataset/reference/school_performance_resource_allocation_reference.csv": "8e4e90a12202d84d9e3194305157c074",
+    "dataset/reference/data_quality_injection_log.csv": "29d003ca87c4c48668ed6af3804fdb8f"
+  },
+  "v2_correction_approval": "pending",
+  "package_versions": {
+    "python": "3.15.2",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "target": "mean_exam_score",
+  "scenario": "Q-A (unseen schools)",
+  "predictors": [
+    "teacher_experience_average",
+    "teacher_availability",
+    "log_pupil_teacher_ratio",
+    "textbook_to_pupil_ratio",
+    "log_pupils_per_classroom",
+    "trained_teacher_ratio",
+    "infrastructure_score",
+    "log_total_enrollment",
+    "log_funding_per_pupil",
+    "funding_per_pupil_unverified",
+    "school_ownership",
+    "education_level",
+    "geographical_location",
+    "region",
+    "academic_year"
+  ],
+  "fitted_columns": [
+    "num__teacher_experience_average",
+    "num__teacher_availability",
+    "num__log_pupil_teacher_ratio",
+    "num__textbook_to_pupil_ratio",
+    "num__log_pupils_per_classroom",
+    "num__trained_teacher_ratio",
+    "num__infrastructure_score",
+    "num__log_total_enrollment",
+    "missing__missingindicator_teacher_experience_average",
+    "missing__missingindicator_teacher_availability",
+    "funding__log_funding_per_pupil_centred",
+    "binary__funding_per_pupil_unverified",
+    "nominal__school_ownership_Public",
+    "nominal__education_level_Secondary",
+    "nominal__geographical_location_Remote rural",
+    "nominal__geographical_location_Rural",
+    "nominal__geographical_location_Urban centre",
+    "nominal__region_Coast",
+    "nominal__region_Eastern",
+    "nominal__region_Nairobi",
+    "nominal__region_North Eastern",
+    "nominal__region_Nyanza",
+    "nominal__region_Rift Valley",
+    "nominal__region_Western",
+    "year__academic_year_2016",
+    "year__academic_year_2017",
+    "year__academic_year_2018",
+    "year__academic_year_2019",
+    "year__academic_year_2020",
+    "year__academic_year_2021",
+    "year__academic_year_2022",
+    "year__academic_year_2023",
+    "year__academic_year_2024"
+  ],
+  "rows": {
+    "development": 78612,
+    "test": 19788,
+    "development_schools": 8858,
+    "test_schools": 2213
+  },
+  "cross_validation": "5 school-grouped folds from work/split_assignment_v1.csv (cv_fold); nested CV for Ridge and Lasso (inner: leave one remaining fold out); selection metric MAE",
+  "search_spaces": {
+    "Ridge alpha": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ],
+    "Lasso alpha": [
+      0.0001,
+      0.000316,
+      0.001,
+      0.003162,
+      0.01,
+      0.031623,
+      0.1,
+      0.316228,
+      1.0
+    ]
+  },
+  "selected_alphas": {
+    "Ridge": 10.0,
+    "Lasso": 0.001
+  },
+  "seeds": {
+    "split": 42,
+    "bootstrap": 20251203,
+    "bootstrap_replicates": 1000
+  },
+  "cv_metrics": {
+    "Baseline: training mean": {
+      "CV MAE": 9.339803,
+      "CV MAE SD": 0.146093,
+      "CV RMSE": 11.680033,
+      "CV RMSE SD": 0.172738,
+      "CV R2": -0.000612,
+      "CV R2 SD": 0.000524,
+      "train MAE": 9.338563,
+      "CV/train MAE gap (%)": 0.01328
+    },
+    "Baseline: level x ownership mean": {
+      "CV MAE": 8.28955,
+      "CV MAE SD": 0.120182,
+      "CV RMSE": 10.390726,
+      "CV RMSE SD": 0.156852,
+      "CV R2": 0.208001,
+      "CV R2 SD": 0.014604,
+      "train MAE": 8.285789,
+      "CV/train MAE gap (%)": 0.045387
+    },
+    "OLS": {
+      "CV MAE": 5.50651,
+      "CV MAE SD": 0.045825,
+      "CV RMSE": 6.904615,
+      "CV RMSE SD": 0.054635,
+      "CV R2": 0.650166,
+      "CV R2 SD": 0.010357,
+      "train MAE": 5.499537,
+      "CV/train MAE gap (%)": 0.126778
+    },
+    "Ridge": {
+      "CV MAE": 5.506497,
+      "CV MAE SD": 0.045861,
+      "CV RMSE": 6.904599,
+      "CV RMSE SD": 0.054636,
+      "CV R2": 0.650167,
+      "CV R2 SD": 0.010359,
+      "train MAE": 5.499543,
+      "CV/train MAE gap (%)": 0.126449
+    },
+    "Lasso": {
+      "CV MAE": 5.506452,
+      "CV MAE SD": 0.046082,
+      "CV RMSE": 6.904569,
+      "CV RMSE SD": 0.054709,
+      "CV R2": 0.65017,
+      "CV R2 SD": 0.010367,
+      "train MAE": 5.499566,
+      "CV/train MAE gap (%)": 0.125194
+    }
+  },
+  "selected_model": "OLS",
+  "test_metrics": {
+    "Baseline: training mean": {
+      "MAE": 9.425232,
+      "RMSE": 11.742481,
+      "R2": -0.000591
+    },
+    "Baseline: level x ownership mean": {
+      "MAE": 8.328898,
+      "RMSE": 10.432443,
+      "R2": 0.210215
+    },
+    "OLS": {
+      "MAE": 5.499581,
+      "RMSE": 6.873717,
+      "R2": 0.657137
+    }
+  },
+  "county_held_out_cv": {
+    "CV MAE": 5.65528,
+    "CV MAE SD": 0.15156,
+    "CV RMSE": 7.084678,
+    "CV RMSE SD": 0.170715,
+    "CV R2": 0.621347,
+    "CV R2 SD": 0.030425,
+    "train MAE": 5.483946,
+    "CV/train MAE gap (%)": 3.124294
+  },
+  "sensitivity_cv_mae_change": {
+    "PRIMARY (core design)": 0.0,
+    "Composite resource score (Option A) instead of the four ratios": 0.163185,
+    "Facility components instead of infrastructure_score": -0.001939,
+    "Uncentred (pooled) log funding": 0.000588,
+    "Unlogged pupil-teacher ratio": 0.02958,
+    "Unlogged pupils per classroom": 0.000309,
+    "Textbook ratio capped at 1.2": 0.0002,
+    "Unverified funding treated as missing (group-median imputed in-fold)": 5.1e-05,
+    "County instead of region": -0.239552,
+    "Optional shares added (special needs, female, degree)": 0.000776,
+    "Infrastructure: equal component weights": 0.033021,
+    "Infrastructure: first principal component (fitted in-fold)": 0.00588
+  }
+}
