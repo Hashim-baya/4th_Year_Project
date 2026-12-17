@@ -201,3 +201,53 @@ def build_preprocessor(num_with_indicator=NUM_WITH_INDICATOR, num_plain=NUM_PLAI
                        list(pca_columns)))
     blocks = [b for b in blocks if b[2]]          # drop empty blocks (e.g. no indicator columns)
     return ColumnTransformer(blocks, remainder="drop", verbose_feature_names_out=True)
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Documented alternatives of notebook 04 (sensitivity analyses of notebooks 05 and 06)
+# --------------------------------------------------------------------------------------------------------------
+DESIGN_KEYS = ("num_with_indicator", "num_plain", "funding", "binary", "nominal", "year", "pca_columns")
+RESOURCE_PARTS = ["log_pupil_teacher_ratio", "textbook_to_pupil_ratio", "log_pupils_per_classroom", "trained_teacher_ratio"]
+
+
+def _cap_tpr(f2):
+    f2["textbook_to_pupil_ratio"] = np.minimum(f2["textbook_to_pupil_ratio"], 1.2)
+
+
+def _unverified_missing(f2):
+    f2.loc[f2["funding_per_pupil_unverified"] == 1, "log_funding_per_pupil"] = np.nan
+
+
+def _equal_weight_infra(f2):
+    f2["infrastructure_score"] = infrastructure_score_from_components(
+        f2[FACILITY_COMPONENTS], {c: 100 / 8 for c in FACILITY_COMPONENTS})
+
+
+def sensitivity_variants() -> dict:
+    """name -> (build_preprocessor keyword arguments, row-wise mutation or None). Each changes ONE documented
+    aspect of the core design. The facility-component variants need the columns of infrastructure_components()."""
+    swap = lambda old, new: [new if c == old else c for c in NUM_PLAIN]
+    no_infra = [c for c in NUM_PLAIN if c != "infrastructure_score"]
+    return {
+        "Composite resource score (Option A) instead of the four ratios": (dict(num_plain=[c for c in NUM_PLAIN if c not in RESOURCE_PARTS] + ["resource_availability_score"]), None),
+        "Facility components instead of infrastructure_score": (dict(num_plain=no_infra + FACILITY_COMPONENTS), None),
+        "Uncentred (pooled) log funding": (dict(centre_funding=False), None),
+        "Unlogged pupil-teacher ratio": (dict(num_plain=swap("log_pupil_teacher_ratio", "pupil_teacher_ratio")), None),
+        "Unlogged pupils per classroom": (dict(num_plain=swap("log_pupils_per_classroom", "pupils_per_classroom")), None),
+        "Textbook ratio capped at 1.2": ({}, _cap_tpr),
+        "Unverified funding treated as missing (group-median imputed in-fold)": ({}, _unverified_missing),
+        "County instead of region": (dict(nominal=[c for c in NOMINAL if c != "region"] + ["county"]), None),
+        "Optional shares added (special needs, female, degree)": (dict(num_with_indicator=NUM_WITH_INDICATOR + ["special_needs_share", "degree_share"],
+                                                                      num_plain=NUM_PLAIN + ["female_share"]), None),
+        "Infrastructure: equal component weights": ({}, _equal_weight_infra),
+        "Infrastructure: first principal component (fitted in-fold)": (dict(num_plain=no_infra, pca_columns=FACILITY_COMPONENTS, pca_name="infra_pc1"), None),
+    }
+
+
+def variant_model_frame(frame: pd.DataFrame, design: dict, mutate=None) -> pd.DataFrame:
+    """Model frame of one variant: apply the row-wise mutation to a copy, then select the variant's raw inputs."""
+    f2 = frame.copy()
+    if mutate:
+        mutate(f2)
+    cols = model_input_columns(**{k: v for k, v in design.items() if k in DESIGN_KEYS})
+    return to_model_frame(f2, cols, nominal=design.get("nominal", NOMINAL), year=design.get("year", YEAR))
