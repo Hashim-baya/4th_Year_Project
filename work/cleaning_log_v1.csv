@@ -1,0 +1,65 @@
+step,description,columns,rule,changed,unit,rows_before,rows_after
+S01,Trim surrounding whitespace and collapse repeated internal spaces,all columns,strip(); r'\s+' -> ' '; empty -> missing,7095,cells,101000,101000
+S02,Standardise school_id to SCH-NNNNNN,school_id,digits -> 'SCH-' + zero-pad to 6,406,cells,101000,101000
+S02,Standardise academic_year to the first 4-digit year,academic_year,first (19|20)dd in the text,480,cells,101000,101000
+S03,Remove exact duplicate rows (all 61 columns identical),all columns,duplicated(keep='first'),800,rows,101000,100200
+S04,Placeholder tokens -> missing,"total_teachers, teacher_experience_average, computer_count, sanitation_facilities, textbooks_english, annual_school_budget","case-folded token in ['-', '?', 'n/a', 'nil', 'not reported', 'unknown']",1403,cells,100200,100200
+S04,Sentinel codes -999/9999 outside the schema range -> missing,"teacher_experience_average, computer_count, sanitation_facilities","value in {-999, 9999} and outside schema [min, max]",301,cells,100200,100200
+S04,'inf' (division by zero) -> missing,pupil_teacher_ratio,'inf',80,cells,100200,100200
+S05,Strip currency prefix,annual_school_budget,remove leading 'KES ',1003,cells,100200,100200
+S05,Strip percent suffix,"teacher_availability, mean_exam_score",remove trailing '%',1301,cells,100200,100200
+S05,Strip thousands separator,"total_enrollment, annual_school_budget","remove ','",3005,cells,100200,100200
+S05,Cast numeric columns to the schema type,35 numeric columns,"integer -> Int64, float -> float64",0,cells,100200,100200
+S06,Map category labels to canonical form (case/punctuation),"computer_lab_available, county, education_level, electricity_available, funding_source_category, internet_available, laboratory_available, learning_materials_availability, library_access, library_available, performance_category, region, resource_adequacy_indicator, school_building_condition, school_ownership, school_type, urban_rural, water_access",explicit mapping table (work/category_mappings_v1.csv),21921,cells,100200,100200
+S06,Map category labels to canonical form (synonym),"computer_lab_available, county, education_level, electricity_available, funding_source_category, internet_available, laboratory_available, learning_materials_availability, library_access, library_available, school_ownership, school_type, underperformance_status, urban_rural, water_access",explicit mapping table (work/category_mappings_v1.csv),19906,cells,100200,100200
+S07,Recover missing urban_rural from geographical_location,urban_rural,Urban centre/Peri-urban -> Urban; Rural/Remote rural -> Rural,603,cells,100200,100200
+S07,Replace urban_rural that contradicts geographical_location,urban_rural,same mapping,202,cells,100200,100200
+S07,Recover missing county from the sub_county prefix,county,'<County> SC-NN' -> County,398,cells,100200,100200
+S07,Recover/align region from county,region,modal region of each county,2,cells,100200,100200
+S08,Recover blank school_id by unique name,school_id,unique name,146,cells,100200,100200
+S08,Recover blank school_id by name + level/county/ownership + free year,school_id,name + level/county/ownership + free year,55,cells,100200,100200
+S08,"Blank school_id that cannot be recovered (left missing, row kept)",school_id,no unique candidate,0,cells,100200,100200
+S09,Conflicting key duplicate: E1 exception: rule cannot identify a unique record; total_teachers -> missing,total_teachers (+ row removal),E1 exception: rule cannot identify a unique record; total_teachers -> missing,6,key groups,100200,100000
+S09,Conflicting key duplicate: R1 one copy satisfies total = trained + untrained: keep it,total_teachers (+ row removal),R1 one copy satisfies total = trained + untrained: keep it,194,key groups,100200,100000
+S10,Panel outlier: about 1000x the school median,annual_school_budget,divide by 1000,77,cells,100000,100000
+S10,Panel outlier: about 1/1000 of the school median,annual_school_budget,multiply by 1000,79,cells,100000,100000
+S10,Panel outlier: about 10x the school median,total_enrollment,divide by 10,120,cells,100000,100000
+S10,Panel outlier: >= 5x the school median; total_textbooks - other subjects is plausible,textbooks_mathematics,replace with total_textbooks - other subjects,46,cells,100000,100000
+S10,Panel outlier: >= 5x the school median; no plausible replacement,textbooks_mathematics,set to missing,6,cells,100000,100000
+S11,Values outside the schema range -> missing (no guessing),"total_enrollment, total_teachers, teacher_experience_average, teacher_availability, total_textbooks, annual_school_budget, textbook_to_pupil_ratio, infrastructure_score, mean_exam_score",value < min or value > max (dataset_schema.json),587,cells,100000,100000
+S12,Static attribute set to the school's modal value,school_name,strict majority across the school's years; ties left unchanged,523,cells,100000,100000
+S12,Static attribute set to the school's modal value,education_level,strict majority across the school's years; ties left unchanged,0,cells,100000,100000
+S12,Static attribute set to the school's modal value,school_ownership,strict majority across the school's years; ties left unchanged,0,cells,100000,100000
+S12,Static attribute set to the school's modal value,county,strict majority across the school's years; ties left unchanged,4,cells,100000,100000
+S12,Static attribute set to the school's modal value,region,strict majority across the school's years; ties left unchanged,2,cells,100000,100000
+S12,Static attribute set to the school's modal value,geographical_location,strict majority across the school's years; ties left unchanged,0,cells,100000,100000
+S12,Static attribute set to the school's modal value,sub_county,strict majority across the school's years; ties left unchanged,1294,cells,100000,100000
+S13,total_teachers: missing; trained + untrained known,total_teachers,total = trained + untrained,774,cells,100000,100000
+S13,trained_teachers: missing; total known,trained_teachers,trained = total - untrained,991,cells,100000,100000
+S13,trained_teachers: trained > total,trained_teachers,trained = total - untrained,297,cells,100000,100000
+S13,total_enrollment: missing,total_enrollment,total = male + female,350,cells,100000,100000
+S13,male_enrollment: male + female != total (total checked against the panel in S10),male_enrollment,male = total - female,496,cells,100000,100000
+S13,total_classrooms: missing,total_classrooms,total = good + needing repair,800,cells,100000,100000
+S13,classrooms_in_good_condition: good + repair != total,classrooms_in_good_condition,good = total - needing repair,298,cells,100000,100000
+S13,textbooks_mathematics: the only missing component; total_textbooks known,textbooks_mathematics,component = total - other components,4,cells,100000,100000
+S13,textbooks_english: the only missing component; total_textbooks known,textbooks_english,component = total - other components,189,cells,100000,100000
+S13,textbooks_science: the only missing component; total_textbooks known,textbooks_science,component = total - other components,1942,cells,100000,100000
+S13,textbooks_other_subjects: the only missing component; total_textbooks known,textbooks_other_subjects,component = total - other components,2434,cells,100000,100000
+S13,total_textbooks: total != sum of the four components,total_textbooks,total = sum (derived),380,cells,100000,100000
+S13,annual_resource_expenditure: expenditure > budget (after S10),annual_resource_expenditure,set to missing,290,cells,100000,100000
+S14,Flag conflict resolved with the stored infrastructure_score as arbiter: laboratory_available vs laboratory_count,laboratory_available,alternative / current / undetermined = 274 / 0 / 26 (undetermined: alternative (unanimous evidence)),300,cells,100000,100000
+S14,Flag conflict resolved with the stored infrastructure_score as arbiter: library_available = No but library_access is not 'No library',library_available,alternative / current / undetermined = 0 / 188 / 12 (undetermined: current flag kept (unanimous evidence)),200,cells,100000,100000
+S14,Flag conflict resolved with the stored infrastructure_score as arbiter: internet = Yes but electricity = No,internet,alternative / current / undetermined = 191 / 0 / 9 (undetermined: alternative (unanimous evidence)),200,cells,100000,100000
+S14,Flag conflict resolved with the stored infrastructure_score as arbiter: computer lab = Yes but computer_count = 0,computer,alternative / current / undetermined = 0 / 145 / 5 (undetermined: current flag kept (unanimous evidence)),150,cells,100000,100000
+S15,Recompute derived indicator / label,pupil_teacher_ratio,total_enrollment / total_teachers,2086,cells,100000,100000
+S15,Recompute derived indicator / label,trained_teacher_ratio,trained_teachers / total_teachers,3,cells,100000,100000
+S15,Recompute derived indicator / label,pupils_per_classroom,total_enrollment / total_classrooms,6,cells,100000,100000
+S15,Recompute derived indicator / label,textbook_to_pupil_ratio,(mathematics + english + science textbooks) / (3 x enrollment),109,cells,100000,100000
+S15,Recompute derived indicator / label,funding_per_pupil,annual_school_budget / total_enrollment,395,cells,100000,100000
+S15,Recompute derived indicator / label,infrastructure_score,25 good-classroom share + 15 electricity + 15 water + 15 sanitation + 10 library + 10 lab + 5 internet + 5 computer lab,1061,cells,100000,100000
+S15,Recompute derived indicator / label,resource_availability_score,"25 min(1, 40/PTR) + 25 min(1, TPR) + 25 min(1, 45/PPC) + 25 TTR",13,cells,100000,100000
+S15,Recompute derived indicator / label,enrollment_growth_rate,100 (enrollment - previous year's) / previous year's,8,cells,100000,100000
+S15,Recompute derived indicator / label,previous_year_mean_score,previous year's mean_exam_score,904,cells,100000,100000
+S15,Recompute derived indicator / label,performance_category,band of mean_exam_score (70 / 55 / 40),0,cells,100000,100000
+S15,Recompute derived indicator / label,resource_adequacy_indicator,band of resource_availability_score (85 / 70),1,cells,100000,100000
+S15,Recompute derived indicator / label,underperformance_status,mean_exam_score < 25th percentile of its year x level cohort,55,cells,100000,100000

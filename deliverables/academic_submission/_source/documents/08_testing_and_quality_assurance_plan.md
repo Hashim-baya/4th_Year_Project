@@ -1,7 +1,6 @@
 ---
 doc_type: Testing and Quality Assurance Plan
 out: 08_testing_and_quality_assurance/Testing_and_Quality_Assurance_Plan
-version: Document 8 of the academic submission package · Sources: pre_development/10_testing, pre_development/07_data_science/MODEL_EVALUATION_PLAN.md, dataset/validation
 ---
 
 # Document Information

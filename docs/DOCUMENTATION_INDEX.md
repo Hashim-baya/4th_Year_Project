@@ -28,6 +28,12 @@
 | 13 Academic | [12_academic_documentation](../pre_development/12_academic_documentation/) | [Final report structure](../pre_development/12_academic_documentation/FINAL_REPORT_STRUCTURE.md) |
 | 14 Readiness | [13_readiness](../pre_development/13_readiness/) | [Readiness report](../pre_development/13_readiness/PRE_DEVELOPMENT_READINESS_REPORT.md) · [Audit report](../pre_development/13_readiness/DOCUMENTATION_AUDIT_REPORT.md) · [Completion report](../pre_development/13_readiness/PRE_DEVELOPMENT_COMPLETION_REPORT.md) |
 
+## Phase C (data science experimentation)
+| Document | Purpose |
+|---|---|
+| [PHASE_C_STATUS_AND_REMAINING_WORK.md](phase_c/PHASE_C_STATUS_AND_REMAINING_WORK.md) | Implementation status, verified results, outstanding work, required fixes and pending approvals for Notebooks 01–06 |
+| [notebooks/README.md](../notebooks/README.md) | Notebook execution order, outputs and export checksums |
+
 ## Dataset (Phase 7)
 | Item | Path |
 |---|---|

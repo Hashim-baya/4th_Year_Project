@@ -46,6 +46,13 @@ REPO = OUT.parent.parent
 DIAG = OUT / "12_supporting_materials" / "diagrams"
 FONT = "Times New Roman"
 PROJECT_TITLE = "School-Level Performance and Resource Allocation Analytics System"
+# Confirmed by the student (2026-12-06). Used on every title page.
+STUDENT = "Hashim Baya Nassoro"
+REG_NO = "S13/02928/23"
+FACULTY = "Faculty of Science"
+DEPARTMENT = "Department of Computer Science"
+SUPERVISOR = "Dr. Bosire"
+DEGREE = "BSc Computer Science"
 
 MANIFEST = {}
 for d in json.loads((DIAG / "diagram_manifest.json").read_text(encoding="utf-8"))["diagrams"]:
@@ -876,22 +883,28 @@ class Builder:
             add_inline(p, text, base_bold=bold, base_italic=italic, size=size)
             return p
 
+        # Confirmed identity details (STUDENT, REG_NO, FACULTY, DEPARTMENT, SUPERVISOR, see top of file).
         tp("EGERTON UNIVERSITY", 16, True, 4)
-        tp("[[Faculty — to be confirmed]]", 12, False, 2)
-        tp("[[Department — to be confirmed]]", 12, False, 30)
-        tp(m.get("doc_type", "").upper(), 14, True, 18, before=24)
-        tp(PROJECT_TITLE.upper(), 16, True, 6)
+        tp(m.get("doc_type", "").upper(), 14, True, 30, before=36)
+
+        def block(label, value, after=16, value_size=12):
+            tp(label, 10, True, 1)
+            tp(value, value_size, False, after)
+
+        block("PROJECT TITLE", "**" + PROJECT_TITLE.upper() + "**", after=6, value_size=14)
         if m.get("subtitle"):
             tp(m["subtitle"], 12, False, 6, italic=True)
-        tp("BY", 12, True, 4, before=36)
-        tp("[[Student's full name]]", 12, False, 2)
-        tp("[[Registration number]]", 12, False, 30)
+        tp("", 12, False, 14)
+        block("PREPARED BY", STUDENT.upper())
+        block("REGISTRATION NUMBER", REG_NO)
+        block("FACULTY", FACULTY.upper())
+        block("DEPARTMENT", DEPARTMENT.upper())
+        block("DEGREE PROGRAMME", "BSc " + DEGREE[4:].upper())
+        block("PROJECT SUPERVISOR", SUPERVISOR.upper(), after=6)
         if m.get("statement"):
-            tp(m["statement"], 12, False, 24, before=12)
-        tp("Supervisor: [[Supervisor's name and title]]", 12, False, 4, before=12)
-        tp("[[Month and year of submission]]", 12, False, 4, before=24)
+            tp(m["statement"], 11, False, 6, before=40, italic=True)
         if m.get("version"):
-            tp(m["version"], 10, False, 2, before=40, italic=True)
+            tp(m["version"], 10, False, 2, before=18, italic=True)
 
     # main loop ----------------------------------------------------------
     def build(self):
@@ -1058,7 +1071,7 @@ def build(path: Path):
     out = OUT / meta["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
     doc.core_properties.title = f"{meta.get('doc_type', '')}: {PROJECT_TITLE}"
-    doc.core_properties.author = "[Student's full name]"
+    doc.core_properties.author = STUDENT
     doc.core_properties.comments = "Generated from approved pre-development documentation."
     doc.save(str(out) + ".docx")
     um = unmatched_citations(b.text_for_refs)

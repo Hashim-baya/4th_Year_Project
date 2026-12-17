@@ -1,7 +1,6 @@
 ---
 doc_type: Security, Privacy and Research Ethics Plan
 out: 09_security_privacy_and_ethics/Security_Privacy_and_Research_Ethics
-version: Document 9 of the academic submission package · Source: pre_development/09_security/SECURITY_PRIVACY_AND_ETHICS.md
 ---
 
 # Document Information

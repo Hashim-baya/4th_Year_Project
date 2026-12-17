@@ -2,7 +2,6 @@
 doc_type: Software Requirements Specification
 subtitle: Approved baseline, version 1.1
 out: 04_software_requirements_specification/Software_Requirements_Specification
-version: Document 4 of the academic submission package · Source: pre_development/04_requirements (SRS v1.1, USE_CASES, RTM)
 ---
 
 # Document Information

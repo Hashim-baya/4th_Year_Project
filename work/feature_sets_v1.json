@@ -1,0 +1,349 @@
+{
+  "version": "features_v1",
+  "status": "proposed design; not yet reviewed; no model has been trained",
+  "input": {
+    "file": "work/cleaned_v2.parquet",
+    "md5": "6ebc594c18b16f45ebaefe24598f95eb",
+    "rows": 100000,
+    "columns": 62
+  },
+  "synthetic_data": "SYNTHETIC EDUCATIONAL DATA — GENERATED FOR ACADEMIC RESEARCH, DATA SCIENCE EXPERIMENTATION AND SYSTEM DEVELOPMENT.",
+  "targets": {
+    "regression": "mean_exam_score",
+    "classification": "underperformance_status",
+    "classification_rule": "mean_exam_score < 25th percentile of the same academic_year x education_level cohort"
+  },
+  "row_wise_features": {
+    "log_pupil_teacher_ratio": "ln(pupil_teacher_ratio)",
+    "log_pupils_per_classroom": "ln(pupils_per_classroom)",
+    "log_total_enrollment": "ln(total_enrollment)",
+    "log_funding_per_pupil": "ln(funding_per_pupil)",
+    "funding_per_pupil_unverified": "1 if the budget is missing or round(budget / enrolment, 2) differs from funding_per_pupil by > 0.011",
+    "special_needs_share": "students_with_special_needs / total_enrollment",
+    "female_share": "female_enrollment / total_enrollment",
+    "degree_share": "teachers_with_degree / total_teachers",
+    "good_classroom_share": "classrooms_in_good_condition / total_classrooms"
+  },
+  "feature_sets": {
+    "Q-A regression": {
+      "target": "mean_exam_score",
+      "predictors": [
+        "teacher_experience_average",
+        "teacher_availability",
+        "log_pupil_teacher_ratio",
+        "textbook_to_pupil_ratio",
+        "log_pupils_per_classroom",
+        "trained_teacher_ratio",
+        "infrastructure_score",
+        "log_total_enrollment",
+        "log_funding_per_pupil",
+        "funding_per_pupil_unverified",
+        "school_ownership",
+        "education_level",
+        "geographical_location",
+        "region",
+        "academic_year"
+      ],
+      "split": "school-grouped hold-out + StratifiedGroupKFold(5)"
+    },
+    "Q-A classification": {
+      "target": "underperformance_status",
+      "predictors": [
+        "teacher_experience_average",
+        "teacher_availability",
+        "log_pupil_teacher_ratio",
+        "textbook_to_pupil_ratio",
+        "log_pupils_per_classroom",
+        "trained_teacher_ratio",
+        "infrastructure_score",
+        "log_total_enrollment",
+        "log_funding_per_pupil",
+        "funding_per_pupil_unverified",
+        "school_ownership",
+        "education_level",
+        "geographical_location",
+        "region",
+        "academic_year"
+      ],
+      "split": "school-grouped hold-out + StratifiedGroupKFold(5)"
+    },
+    "Q-B regression (secondary)": {
+      "target": "mean_exam_score",
+      "predictors": [
+        "teacher_experience_average",
+        "teacher_availability",
+        "log_pupil_teacher_ratio",
+        "textbook_to_pupil_ratio",
+        "log_pupils_per_classroom",
+        "trained_teacher_ratio",
+        "infrastructure_score",
+        "log_total_enrollment",
+        "log_funding_per_pupil",
+        "funding_per_pupil_unverified",
+        "school_ownership",
+        "education_level",
+        "geographical_location",
+        "region",
+        "previous_year_mean_score",
+        "is_new_school"
+      ],
+      "split": "temporal: train 2015-2021, test 2022-2024; expanding-window folds"
+    },
+    "Q-B classification (secondary)": {
+      "target": "underperformance_status",
+      "predictors": [
+        "teacher_experience_average",
+        "teacher_availability",
+        "log_pupil_teacher_ratio",
+        "textbook_to_pupil_ratio",
+        "log_pupils_per_classroom",
+        "trained_teacher_ratio",
+        "infrastructure_score",
+        "log_total_enrollment",
+        "log_funding_per_pupil",
+        "funding_per_pupil_unverified",
+        "school_ownership",
+        "education_level",
+        "geographical_location",
+        "region",
+        "previous_year_mean_score",
+        "is_new_school"
+      ],
+      "split": "temporal: train 2015-2021, test 2022-2024; expanding-window folds"
+    }
+  },
+  "alternatives": {
+    "Option A (composite resources)": {
+      "replace": [
+        "log_pupil_teacher_ratio",
+        "textbook_to_pupil_ratio",
+        "log_pupils_per_classroom",
+        "trained_teacher_ratio"
+      ],
+      "with": [
+        "resource_availability_score"
+      ]
+    },
+    "Infrastructure components": {
+      "replace": [
+        "infrastructure_score"
+      ],
+      "with": [
+        "good_classroom_share",
+        "electricity_available_flag",
+        "library_available_flag",
+        "laboratory_available_flag",
+        "internet_available_flag",
+        "computer_lab_available_flag",
+        "water_weight",
+        "sanitation_adequacy"
+      ]
+    },
+    "Binary location": {
+      "replace": [
+        "geographical_location"
+      ],
+      "with": [
+        "urban_rural"
+      ]
+    },
+    "County geography (robustness)": {
+      "replace": [
+        "region"
+      ],
+      "with": [
+        "county"
+      ]
+    },
+    "Pooled funding": {
+      "replace": [
+        "log_funding_per_pupil (centred)"
+      ],
+      "with": [
+        "log_funding_per_pupil (pooled)"
+      ]
+    },
+    "Raw PTR": {
+      "replace": [
+        "log_pupil_teacher_ratio"
+      ],
+      "with": [
+        "pupil_teacher_ratio"
+      ]
+    },
+    "Raw PPC": {
+      "replace": [
+        "log_pupils_per_classroom"
+      ],
+      "with": [
+        "pupils_per_classroom"
+      ]
+    },
+    "Capped TPR": {
+      "replace": [
+        "textbook_to_pupil_ratio"
+      ],
+      "with": [
+        "min(textbook_to_pupil_ratio, 1.2)"
+      ]
+    }
+  },
+  "optional": [
+    "special_needs_share",
+    "female_share",
+    "degree_share",
+    "school_type",
+    "enrollment_growth_rate"
+  ],
+  "sensitivity_only": [
+    "annual_resource_expenditure"
+  ],
+  "never_predictors": [
+    "record_id",
+    "record_provenance",
+    "school_id",
+    "school_name",
+    "mean_exam_score",
+    "underperformance_status",
+    "performance_category",
+    "sub_county",
+    "resource_adequacy_indicator",
+    "split",
+    "cv_fold",
+    "annual_resource_expenditure"
+  ],
+  "never_together": [
+    [
+      "resource_availability_score",
+      "log_pupil_teacher_ratio"
+    ],
+    [
+      "resource_availability_score",
+      "pupil_teacher_ratio"
+    ],
+    [
+      "resource_availability_score",
+      "textbook_to_pupil_ratio"
+    ],
+    [
+      "resource_availability_score",
+      "pupils_per_classroom"
+    ],
+    [
+      "resource_availability_score",
+      "log_pupils_per_classroom"
+    ],
+    [
+      "resource_availability_score",
+      "trained_teacher_ratio"
+    ],
+    [
+      "infrastructure_score",
+      "good_classroom_share"
+    ],
+    [
+      "infrastructure_score",
+      "electricity_available_flag"
+    ],
+    [
+      "infrastructure_score",
+      "library_available_flag"
+    ],
+    [
+      "infrastructure_score",
+      "laboratory_available_flag"
+    ],
+    [
+      "infrastructure_score",
+      "internet_available_flag"
+    ],
+    [
+      "infrastructure_score",
+      "computer_lab_available_flag"
+    ],
+    [
+      "infrastructure_score",
+      "water_weight"
+    ],
+    [
+      "infrastructure_score",
+      "sanitation_adequacy"
+    ],
+    [
+      "urban_rural",
+      "geographical_location"
+    ],
+    [
+      "county",
+      "region"
+    ],
+    [
+      "pupil_teacher_ratio",
+      "log_pupil_teacher_ratio"
+    ],
+    [
+      "pupils_per_classroom",
+      "log_pupils_per_classroom"
+    ],
+    [
+      "annual_school_budget",
+      "log_funding_per_pupil"
+    ],
+    [
+      "funding_source_category",
+      "school_ownership"
+    ]
+  ],
+  "preprocessing": {
+    "numeric_median_plus_indicator": [
+      "teacher_experience_average",
+      "teacher_availability"
+    ],
+    "numeric_median": [
+      "log_pupil_teacher_ratio",
+      "textbook_to_pupil_ratio",
+      "log_pupils_per_classroom",
+      "trained_teacher_ratio",
+      "infrastructure_score",
+      "log_total_enrollment"
+    ],
+    "numeric_steps": [
+      "SimpleImputer(strategy='median')",
+      "StandardScaler()"
+    ],
+    "missing_indicator": "MissingIndicator(features='all') on teacher_experience_average, teacher_availability",
+    "funding": "GroupMedianCentering(value_col='log_funding_per_pupil', group_cols=(education_level, school_ownership)) -> StandardScaler()",
+    "binary_passthrough": [
+      "funding_per_pupil_unverified"
+    ],
+    "nominal": {
+      "columns": [
+        "school_ownership",
+        "education_level",
+        "geographical_location",
+        "region"
+      ],
+      "steps": [
+        "SimpleImputer(strategy='constant', fill_value='Unknown')",
+        "OneHotEncoder(drop='first', handle_unknown='ignore')"
+      ]
+    },
+    "year": {
+      "columns": [
+        "academic_year"
+      ],
+      "steps": [
+        "OneHotEncoder(drop='first', handle_unknown='ignore')"
+      ],
+      "scenario": "Q-A only"
+    },
+    "fitting_rule": "Every step is fitted on the training rows of each fold inside the model pipeline (L5, L6); nothing is fitted here."
+  },
+  "validation": {
+    "split_file": "work/split_assignment_v1.csv",
+    "q_a_test": "20% of schools per education level, numpy default_rng(42).choice on sorted school_id",
+    "q_a_cv": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) over training schools, stratified by education_level",
+    "county_robustness": "GroupKFold(n_splits=5) over training schools grouped by county (county_fold)",
+    "q_b": "train 2015-2021, test 2022-2024; expanding-window folds <=2018->2019, <=2019->2020, <=2020->2021"
+  }
+}

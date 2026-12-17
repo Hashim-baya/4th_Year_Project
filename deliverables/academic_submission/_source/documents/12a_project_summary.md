@@ -13,7 +13,10 @@ Table: Project summary
 | Item | Summary |
 |---|---|
 | Title | School-Level Performance and Resource Allocation Analytics System (SPRAAS) |
-| Institution | Egerton University ([[faculty and department to be confirmed]]) |
+| Student | Hashim Baya Nassoro (Registration Number S13/02928/23) |
+| Institution | Department of Computer Science, Faculty of Science, Egerton University |
+| Degree programme | BSc Computer Science |
+| Supervisor | Dr. Bosire |
 | Type | Final-year Computer Science project combining Software Engineering and Data Science |
 | Status | Pre-development complete; scope, objectives, requirements (SRS v1.1), synthetic-dataset approach and underperformance definition approved by the supervisor. No application code has been written |
 | Data | Supervisor-approved **synthetic** dataset: 100,000 school-year records, 11,081 schools, 47 Kenyan counties, 2015–2024, 61 columns; raw version with 32 documented data-quality issue types |
@@ -48,7 +51,6 @@ The approved SRS has 111 functional requirements (75 Must, 31 Should, 5 Could) a
 
 # Open Items
 
-- Faculty, department, degree, student and supervisor details for the title pages.
 - Egerton University report and proposal guidelines (formatting here uses proposed defaults).
 - **E1:** the Egerton University ethics procedure and approvals for usability sessions with participants (required before Phase H sessions).
 - **T1:** repair of the Python 3.12/3.13 installation before application development.

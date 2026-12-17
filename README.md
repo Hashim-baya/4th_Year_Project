@@ -12,7 +12,7 @@ A planned web-based **decision-support** platform for analysing school-level edu
 
 The system supports, and never automates, resource-allocation decisions.
 
-> **Current stage: pre-development finalised; next is Data Science experimentation.** This repository contains the approved pre-development package for an Egerton University final-year project: research, requirements, design, the data science methodology, and a validated synthetic dataset. The supervisor has approved the scope, objectives, requirements, the synthetic-dataset approach and the underperformance definition. **No application code (front end, back end, API, database migrations) has been written yet.** The next step is `notebooks/01_data_understanding.ipynb`. See the [readiness report](pre_development/13_readiness/PRE_DEVELOPMENT_READINESS_REPORT.md).
+> **Current stage: Phase C (data science experimentation) implemented on branch `phase-c/data-science`; ready for academic review subject to identified corrections.** Notebooks 01–06 cover cleaning, exploration, feature engineering, linear regression and logistic regression on the synthetic dataset. Several items are pending, including reviewer approval of the `cleaned_v2` funding corrections; the classifier is not approved for unsupervised or equitable screening. **No application code (front end, back end, API, database migrations) has been written yet.** See the [Phase C status and remaining work](docs/phase_c/PHASE_C_STATUS_AND_REMAINING_WORK.md) and the earlier [readiness report](pre_development/13_readiness/PRE_DEVELOPMENT_READINESS_REPORT.md).
 
 ## Synthetic data notice
 

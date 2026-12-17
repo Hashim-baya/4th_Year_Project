@@ -1,7 +1,6 @@
 ---
 doc_type: Project Implementation and Management Plan
 out: 07_project_management_plan/Implementation_and_Management_Plan
-version: Document 7 of the academic submission package · Sources: pre_development/03_feasibility/PROJECT_TIMELINE.md, pre_development/11_project_management
 ---
 
 # Document Information

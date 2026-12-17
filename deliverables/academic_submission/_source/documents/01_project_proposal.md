@@ -2,22 +2,30 @@
 doc_type: Research Project Proposal
 out: 01_project_proposal/Project_Proposal
 chapter_label: yes
-statement: A research project proposal submitted to the [[Department — to be confirmed]] in partial fulfilment of the requirements for the award of the degree of [[Degree programme — to be confirmed]] of Egerton University
+statement: A research project proposal submitted to the Department of Computer Science, Faculty of Science, Egerton University, in partial fulfilment of the requirements for the award of the degree of BSc Computer Science
 ---
 
 # Declaration
 
-[[Insert the declaration wording required by the department. A typical declaration states that the proposal is the student's original work and has not been presented for a degree in any other university.]]
+I, **Hashim Baya Nassoro**, Registration Number **S13/02928/23**, hereby declare that this project proposal, titled **School-Level Performance and Resource Allocation Analytics System**, is my original academic work and has been prepared in partial fulfilment of the academic requirements of the Department of Computer Science, Faculty of Science.
 
-Student: [[Student's full name]] Registration number: [[Registration number]]
+I confirm that this work has not been submitted to any other institution for the award of a degree, diploma or other academic qualification. All sources of information used in preparing this work have been appropriately acknowledged and referenced.
 
-Signature: [[to be signed by hand]] Date: [[date]]
+I understand that plagiarism, fabrication of research findings and misrepresentation of information constitute academic misconduct.
 
-**Supervisor's approval.** [[Insert the supervisor approval statement required by the department.]]
+**Student Name:** Hashim Baya Nassoro
 
-Supervisor: [[Supervisor's name and title]] Signature: [[to be signed by hand]] Date: [[date]]
+**Registration Number:** S13/02928/23
 
-> This page is a template. Its wording, the names and the dates must be completed by the student and the supervisor. No signature, name, registration number or date has been filled in on their behalf.
+Signature: ______________________________ Date: ____________________
+
+# Supervisor's Approval
+
+This project proposal is submitted for academic review under the supervision of Dr. Bosire, Department of Computer Science, Faculty of Science.
+
+**Supervisor:** Dr. Bosire
+
+Signature: ______________________________ Date: ____________________
 
 # Abstract
 
@@ -470,11 +478,9 @@ Table: Open items to be confirmed before submission
 
 | Item | Status | Action |
 |---|---|---|
-| Title page details (faculty, department, degree, student name and registration number, supervisor, date) | Placeholders | Student to complete |
-| Declaration and approval wording | Placeholder | Use the department's required wording |
+| Declaration and approval pages | Completed with the confirmed student and supervisor details; signatures and dates left for completion by hand | Sign and date the printed copy; adjust the wording if the department prescribes its own |
 | Egerton University formatting and proposal guidelines | Not yet obtained | This document uses proposed defaults (Times New Roman 12 pt, 1.5 spacing, 1-inch margins, APA 7); adjust to the official guidelines |
 | Ethics procedure for usability sessions (E1) | Not yet obtained | Obtain from the department or the university's research office before Phase H |
-| Optional descriptive subtitle | Not covered by the recorded approval | Use only if the department requires a more descriptive title |
 | Mapping of relative weeks to the academic calendar | Pending | Map once submission and defence dates are known |
 | SUS instrument and its benchmark of 68 | Source still to be found | Cite a verified source before the usability criterion is reported |
 | Coleman et al. (1966) co-author list; Harris et al. (2020) author order | Open bibliographic points | Confirm against the original records |

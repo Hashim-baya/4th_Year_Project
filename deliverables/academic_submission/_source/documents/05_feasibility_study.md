@@ -2,7 +2,6 @@
 doc_type: Feasibility Study
 out: 05_feasibility_study/Feasibility_Study
 compact: yes
-version: Document 5 of the academic submission package · Sources: pre_development/03_feasibility, pre_development/09_security, pre_development/11_project_management
 ---
 
 # Document Information

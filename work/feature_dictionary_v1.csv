@@ -1,0 +1,26 @@
+feature,original_source,dtype,transformation,stage,missing_treatment,task,leakage_risk,justification
+log_pupil_teacher_ratio,pupil_teacher_ratio,float64,ln(pupil_teacher_ratio),row-wise (exported),median of training fold,"Q-A, Q-B",none,Proportional effect; closer to linear (Section 8).
+textbook_to_pupil_ratio,textbook_to_pupil_ratio,float64,as stored,as stored,median of training fold,"Q-A, Q-B",none,Planned predictor; log over-corrects (skew -1.7).
+log_pupils_per_classroom,pupils_per_classroom,float64,ln(pupils_per_classroom),row-wise (exported),median of training fold,"Q-A, Q-B",none,"Convex relation, closer to linear in log (Section 8)."
+trained_teacher_ratio,trained_teacher_ratio,float64,as stored,as stored,median of training fold,"Q-A, Q-B",none,Planned predictor; bounded 0-1.
+infrastructure_score,infrastructure_score,float64,as stored (schema weights),as stored,median of training fold,"Q-A, Q-B",none,Planned infrastructure measure; weights are analytical assumptions.
+teacher_availability,teacher_availability,float64,as stored,as stored,median of training fold + missing indicator,"Q-A, Q-B",none,2.1% missing (> 2% rule).
+teacher_experience_average,teacher_experience_average,float64,as stored,as stored,median of training fold + missing indicator,"Q-A, Q-B",none,4.4% missing.
+log_total_enrollment,total_enrollment,float64,ln(total_enrollment),row-wise (exported),none needed (no missing),"Q-A, Q-B",none,School size; skew 2.45 -> -0.07.
+log_funding_per_pupil,funding_per_pupil,float64,ln(funding_per_pupil),row-wise (exported),none needed (no missing),"Q-A, Q-B",none,Skew 3.10 -> 0.44; proportional interpretation.
+log_funding_per_pupil_centred,"log_funding_per_pupil, education_level, school_ownership",float64,log_funding_per_pupil - median of its level x ownership group in the training fold,fitted on training folds (pipeline),missing -> 0 (group median),"Q-A, Q-B",none (L6: medians from training folds),Removes collinearity with ownership (VIF ~12 -> < 2).
+funding_per_pupil_unverified,"annual_school_budget, total_enrollment, funding_per_pupil",int64,"1 if the budget is missing or round(budget / enrolment, 2) differs from funding_per_pupil by > 0.011",row-wise (exported),none (0/1),"Q-A, Q-B",none,Flags stored values that cannot be checked.
+teacher_experience_average_missing,teacher_experience_average,bool,1 if missing,fitted on training folds (pipeline: MissingIndicator),-,"Q-A, Q-B",none,Keeps the information that a value was imputed.
+teacher_availability_missing,teacher_availability,bool,1 if missing,fitted on training folds (pipeline: MissingIndicator),-,"Q-A, Q-B",none,As above.
+school_ownership,school_ownership,category,"one-hot, drop first (Private reference)",fitted on training folds (pipeline),'Unknown' (none missing),"Q-A, Q-B",none,Context.
+education_level,education_level,category,"one-hot, drop first (Primary reference)",fitted on training folds (pipeline),'Unknown' (none missing),"Q-A, Q-B",none,Context; split stratum.
+geographical_location,geographical_location,category,"one-hot, drop first (Peri-urban reference)",fitted on training folds (pipeline),'Unknown' (none missing),"Q-A, Q-B",none,Replaces urban_rural.
+region,region (from county),category,"one-hot, drop first (Central reference)",fitted on training folds (pipeline),'Unknown' (none missing),"Q-A, Q-B",none,Preferred to county (plan §5).
+academic_year,academic_year,category,"one-hot, drop first (2015 reference)",fitted on training folds (pipeline),none missing,Q-A only,none,Year shifts; nominal funding growth.
+previous_year_mean_score,previous_year_mean_score,float64,as stored,as stored,median of training years + is_new_school (to be finalised in notebook 05),Q-B only,low (lagged target; temporal split only),Performance persistence (L4).
+is_new_school,is_new_school,int64,as stored,as stored,none (0/1),Q-B only,none,Structural missingness of the lag.
+special_needs_share,"students_with_special_needs, total_enrollment",float64,students_with_special_needs / total_enrollment,row-wise (exported),median + indicator if used,optional,none,Composition; 5% missing.
+female_share,"female_enrollment, total_enrollment",float64,female_enrollment / total_enrollment,row-wise (exported),none needed,optional,none,Composition (equity analyses).
+degree_share,"teachers_with_degree, total_teachers",float64,teachers_with_degree / total_teachers,row-wise (exported),median + indicator if used,optional,none,Qualification depth; 3% missing.
+good_classroom_share,"classrooms_in_good_condition, total_classrooms",float64,classrooms_in_good_condition / total_classrooms,row-wise (exported),median if used,alternative (infrastructure components),none,Never with infrastructure_score.
+resource_availability_score,resource_availability_score,float64,as stored,as stored,median of training fold,alternative (Option A),none,"Never with PTR, TPR, PPC or the trained ratio."

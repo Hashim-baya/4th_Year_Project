@@ -1,7 +1,6 @@
 ---
 doc_type: System Analysis and Design
 out: 06_system_analysis_and_design/System_Analysis_and_Design
-version: Document 6 of the academic submission package · Sources: pre_development/05_system_analysis, pre_development/06_system_design, pre_development/08_ui_ux
 fig_max_h: 8.2
 ---
 
